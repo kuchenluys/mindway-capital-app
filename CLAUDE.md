@@ -25,3 +25,5 @@
 3. Botón para abrir la app de escritorio de TradingView: solo si confirma que `tradingview://` abre la app en Chrome.
 4. Su curso de inversiones con IA: integrarlo con CamGen / Mindway cuando dé detalles.
 5. Páginas que aún usan datos de ejemplo: Dashboard, Cursos, Comunidad, Planes, Analytics, Contenido.
+6. CamGen: agregar una sección nueva de **creación con IA** (monetizar y automatizar canales de YouTube, publicidad, planos, etc.), separada de "Inversiones con IA" (que queda para trading). Le gustó cómo se ve la página de CamGen.
+7. Proyecto aparte (no es parte de esta app): automatizar su canal de YouTube de figuras/personajes hechos con IA (guion → imágenes → edición → subida programada, con su revisión antes de publicar). Lo retoma diciendo "empecemos con lo de YouTube".
