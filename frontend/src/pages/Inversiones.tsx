@@ -1,99 +1,117 @@
-import React, { useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import Card, { CardHeader } from '@components/Card';
 import Button from '@components/Button';
 import Input from '@components/Input';
 import TradingViewChart from '@components/TradingViewChart';
 import MarketData from '@components/MarketData';
 import TechnicalAnalysis from '@components/TechnicalAnalysis';
-import useWebSocket from '@hooks/useWebSocket';
+import { api, apiError } from '@services/api';
 
 interface Position {
   id: string;
   symbol: string;
   type: 'long' | 'short';
-  entry: number;
-  stop: number;
-  tp: number;
-  current?: number;
-  pips?: number;
+  entryPrice: string | number;
+  stopLoss: string | number;
+  takeProfit: string | number;
+  exitPrice?: string | number | null;
+  pips?: number | null;
+  profitLoss?: string | number | null;
   status: 'open' | 'closed' | 'pending';
-  createdAt: string;
+  notes?: string | null;
+  openedAt?: string;
+  createdAt?: string;
 }
 
+interface Stats {
+  openPositions: number;
+  totalTrades: number;
+  winRate: string;
+  totalPips: number;
+  riskReward: string;
+}
+
+const emptyForm = { symbol: '', type: 'long' as 'long' | 'short', entry: '', stop: '', tp: '', notes: '' };
+
 const Inversiones: React.FC = () => {
-  const { emit } = useWebSocket(import.meta.env.VITE_WEBSOCKET_URL || 'http://localhost:5000');
-
-  const [positions, setPositions] = useState<Position[]>([
-    {
-      id: '1',
-      symbol: 'XAUUSD',
-      type: 'short',
-      entry: 2450,
-      stop: 2470,
-      tp: 2420,
-      current: 2440,
-      pips: 100,
-      status: 'open',
-      createdAt: '2026-08-20',
-    },
-    {
-      id: '2',
-      symbol: 'EURUSD',
-      type: 'long',
-      entry: 1.0950,
-      stop: 1.0920,
-      tp: 1.1000,
-      current: 1.0960,
-      pips: 100,
-      status: 'open',
-      createdAt: '2026-08-22',
-    },
-  ]);
-
+  const [positions, setPositions] = useState<Position[]>([]);
+  const [stats, setStats] = useState<Stats | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
   const [showForm, setShowForm] = useState(false);
-  const [formData, setFormData] = useState({
-    symbol: '',
-    type: 'long' as 'long' | 'short',
-    entry: '',
-    stop: '',
-    tp: '',
-  });
+  const [saving, setSaving] = useState(false);
+  const [formData, setFormData] = useState(emptyForm);
+  const [closingId, setClosingId] = useState<string | null>(null);
+  const [exitPrice, setExitPrice] = useState('');
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    // Add new position
-    const newPosition: Position = {
-      id: String(positions.length + 1),
-      symbol: formData.symbol,
-      type: formData.type,
-      entry: parseFloat(formData.entry),
-      stop: parseFloat(formData.stop),
-      tp: parseFloat(formData.tp),
-      status: 'pending',
-      createdAt: new Date().toISOString().split('T')[0],
-    };
+  const load = useCallback(async () => {
+    try {
+      const [pos, st] = await Promise.all([api.get<Position[]>('/positions'), api.get<Stats>('/positions/stats')]);
+      setPositions(pos.data);
+      setStats(st.data);
+      setError(null);
+    } catch (err) {
+      setError(apiError(err));
+    } finally {
+      setLoading(false);
+    }
+  }, []);
 
-    setPositions([...positions, newPosition]);
+  useEffect(() => {
+    load();
+  }, [load]);
 
-    // Emit WebSocket event
-    emit('position:update', {
-      symbol: formData.symbol,
-      type: formData.type,
-      entry: parseFloat(formData.entry),
-      stop: parseFloat(formData.stop),
-      tp: parseFloat(formData.tp),
-      pips: 0
-    });
-
-    setFormData({ symbol: '', type: 'long', entry: '', stop: '', tp: '' });
-    setShowForm(false);
+  const flash = (msg: string) => {
+    setNotice(msg);
+    setTimeout(() => setNotice(null), 3000);
   };
 
-  const stats = {
-    openPositions: positions.filter((p) => p.status === 'open').length,
-    totalProfit: positions.reduce((sum, p) => sum + (p.pips || 0), 0),
-    winRate: '68%',
-    riskReward: '1:2.5',
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSaving(true);
+    try {
+      await api.post('/positions', {
+        symbol: formData.symbol.trim().toUpperCase(),
+        type: formData.type,
+        entryPrice: parseFloat(formData.entry),
+        stopLoss: parseFloat(formData.stop),
+        takeProfit: parseFloat(formData.tp),
+        notes: formData.notes || undefined,
+      });
+      setFormData(emptyForm);
+      setShowForm(false);
+      flash('✅ Posición guardada');
+      await load();
+    } catch (err) {
+      setError(apiError(err));
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleClose = async (id: string) => {
+    if (!exitPrice) return;
+    try {
+      await api.post(`/positions/${id}/close`, { exitPrice: parseFloat(exitPrice) });
+      setClosingId(null);
+      setExitPrice('');
+      flash('✅ Posición cerrada');
+      await load();
+    } catch (err) {
+      setError(apiError(err));
+    }
+  };
+
+  const handleDelete = async (id: string) => {
+    if (!window.confirm('¿Eliminar esta posición? No se puede deshacer.')) return;
+    try {
+      await api.delete(`/positions/${id}`);
+      flash('🗑️ Posición eliminada');
+      await load();
+    } catch (err) {
+      setError(apiError(err));
+    }
   };
 
   return (
@@ -104,13 +122,23 @@ const Inversiones: React.FC = () => {
         <p className="text-dark-400">Gestiona tus posiciones de trading</p>
       </div>
 
+      {error && (
+        <div className="p-4 bg-red-500/10 border border-red-500/20 rounded-lg text-red-400 text-sm flex justify-between">
+          <span>{error}</span>
+          <button onClick={() => setError(null)}>✕</button>
+        </div>
+      )}
+      {notice && (
+        <div className="p-4 bg-accent-500/10 border border-accent-500/20 rounded-lg text-accent-400 text-sm">{notice}</div>
+      )}
+
       {/* Stats */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         {[
-          { label: 'Posiciones Abiertas', value: stats.openPositions, icon: '📊' },
-          { label: 'Ganancias Totales', value: `${stats.totalProfit} pips`, icon: '📈' },
-          { label: 'Win Rate', value: stats.winRate, icon: '🎯' },
-          { label: 'Risk/Reward', value: stats.riskReward, icon: '⚖️' },
+          { label: 'Posiciones Abiertas', value: stats?.openPositions ?? 0, icon: '📊' },
+          { label: 'Pips (cerradas)', value: `${stats?.totalPips ?? 0} pips`, icon: '📈' },
+          { label: 'Win Rate', value: stats?.winRate ?? '0%', icon: '🎯' },
+          { label: 'Risk/Reward', value: stats?.riskReward ?? '—', icon: '⚖️' },
         ].map((stat, i) => (
           <Card key={i} hover>
             <div className="flex items-center justify-between">
@@ -171,7 +199,7 @@ const Inversiones: React.FC = () => {
               <Input
                 label="Entrada"
                 type="number"
-                step="0.0001"
+                step="any"
                 placeholder="2450"
                 value={formData.entry}
                 onChange={(e) => setFormData({ ...formData, entry: e.target.value })}
@@ -180,7 +208,7 @@ const Inversiones: React.FC = () => {
               <Input
                 label="Stop Loss"
                 type="number"
-                step="0.0001"
+                step="any"
                 placeholder="2470"
                 value={formData.stop}
                 onChange={(e) => setFormData({ ...formData, stop: e.target.value })}
@@ -189,7 +217,7 @@ const Inversiones: React.FC = () => {
               <Input
                 label="Take Profit"
                 type="number"
-                step="0.0001"
+                step="any"
                 placeholder="2420"
                 value={formData.tp}
                 onChange={(e) => setFormData({ ...formData, tp: e.target.value })}
@@ -197,11 +225,18 @@ const Inversiones: React.FC = () => {
               />
             </div>
 
+            <Input
+              label="Notas (opcional)"
+              placeholder="Motivo de la entrada, estrategia..."
+              value={formData.notes}
+              onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
+            />
+
             <div className="flex gap-3">
-              <Button type="submit" size="lg">
-                Abrir Posición
+              <Button type="submit" size="lg" loading={saving}>
+                Guardar Posición
               </Button>
-              <Button variant="ghost" onClick={() => setShowForm(false)}>
+              <Button type="button" variant="ghost" onClick={() => setShowForm(false)}>
                 Cancelar
               </Button>
             </div>
@@ -211,59 +246,104 @@ const Inversiones: React.FC = () => {
 
       {/* Positions Table */}
       <div className="space-y-3">
-        {positions.map((pos) => (
-          <Card key={pos.id} hover>
-            <div className="flex items-center justify-between">
-              <div className="flex-1">
-                <div className="flex items-center gap-3 mb-2">
-                  <div className="text-xl font-bold text-dark-100">{pos.symbol}</div>
-                  <span
-                    className={`text-sm px-3 py-1 rounded-full ${
-                      pos.type === 'long'
-                        ? 'bg-accent-500/20 text-accent-400'
-                        : 'bg-red-500/20 text-red-400'
-                    }`}
-                  >
-                    {pos.type === 'long' ? '📈 LONG' : '📉 SHORT'}
-                  </span>
-                  <span
-                    className={`text-sm px-3 py-1 rounded-full ${
-                      pos.status === 'open'
-                        ? 'bg-accent-500/20 text-accent-400'
-                        : 'bg-dark-700 text-dark-400'
-                    }`}
-                  >
-                    {pos.status === 'open' ? '🟢 Abierta' : '⚪ Cerrada'}
-                  </span>
-                </div>
-                <div className="grid grid-cols-4 gap-4 text-sm text-dark-400">
-                  <div>
-                    Entrada: <span className="text-dark-100 font-medium">{pos.entry}</span>
-                  </div>
-                  <div>
-                    Stop: <span className="text-dark-100 font-medium">{pos.stop}</span>
-                  </div>
-                  <div>
-                    TP: <span className="text-dark-100 font-medium">{pos.tp}</span>
-                  </div>
-                  <div>
-                    Actual: <span className="text-dark-100 font-medium">{pos.current}</span>
-                  </div>
-                </div>
-              </div>
-              <div className="text-right">
-                <div
-                  className={`text-2xl font-bold ${
-                    (pos.pips || 0) >= 0 ? 'text-accent-400' : 'text-red-400'
-                  }`}
-                >
-                  {(pos.pips || 0) >= 0 ? '+' : ''}{pos.pips} pips
-                </div>
-                <p className="text-xs text-dark-400">{pos.createdAt}</p>
-              </div>
-            </div>
+        <h2 className="text-2xl font-bold text-dark-100">📋 Mis Posiciones</h2>
+        {loading && <p className="text-dark-400">Cargando...</p>}
+        {!loading && positions.length === 0 && (
+          <Card>
+            <p className="text-dark-400 text-center py-6">
+              Todavía no tienes posiciones. Pulsa <strong>➕ Nueva Posición</strong> para registrar la primera.
+            </p>
           </Card>
-        ))}
+        )}
+        {positions.map((pos) => {
+          const pips = pos.pips ?? 0;
+          const date = (pos.openedAt || pos.createdAt || '').split('T')[0];
+          return (
+            <Card key={pos.id} hover>
+              <div className="flex items-center justify-between gap-4">
+                <div className="flex-1">
+                  <div className="flex items-center gap-3 mb-2 flex-wrap">
+                    <div className="text-xl font-bold text-dark-100">{pos.symbol}</div>
+                    <span
+                      className={`text-sm px-3 py-1 rounded-full ${
+                        pos.type === 'long' ? 'bg-accent-500/20 text-accent-400' : 'bg-red-500/20 text-red-400'
+                      }`}
+                    >
+                      {pos.type === 'long' ? '📈 LONG' : '📉 SHORT'}
+                    </span>
+                    <span
+                      className={`text-sm px-3 py-1 rounded-full ${
+                        pos.status === 'open' ? 'bg-accent-500/20 text-accent-400' : 'bg-dark-700 text-dark-400'
+                      }`}
+                    >
+                      {pos.status === 'open' ? '🟢 Abierta' : '⚪ Cerrada'}
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm text-dark-400">
+                    <div>
+                      Entrada: <span className="text-dark-100 font-medium">{Number(pos.entryPrice)}</span>
+                    </div>
+                    <div>
+                      Stop: <span className="text-dark-100 font-medium">{Number(pos.stopLoss)}</span>
+                    </div>
+                    <div>
+                      TP: <span className="text-dark-100 font-medium">{Number(pos.takeProfit)}</span>
+                    </div>
+                    <div>
+                      Salida:{' '}
+                      <span className="text-dark-100 font-medium">
+                        {pos.exitPrice != null ? Number(pos.exitPrice) : '—'}
+                      </span>
+                    </div>
+                  </div>
+                  {pos.notes && <p className="text-xs text-dark-400 mt-2">📝 {pos.notes}</p>}
+
+                  {closingId === pos.id && (
+                    <div className="flex items-end gap-2 mt-3">
+                      <Input
+                        label="Precio de salida"
+                        type="number"
+                        step="any"
+                        value={exitPrice}
+                        onChange={(e) => setExitPrice(e.target.value)}
+                        autoFocus
+                      />
+                      <Button size="sm" onClick={() => handleClose(pos.id)} disabled={!exitPrice}>
+                        Confirmar cierre
+                      </Button>
+                      <Button size="sm" variant="ghost" onClick={() => setClosingId(null)}>
+                        Cancelar
+                      </Button>
+                    </div>
+                  )}
+                </div>
+                <div className="text-right space-y-2">
+                  {pos.status === 'closed' ? (
+                    <div className={`text-2xl font-bold ${pips >= 0 ? 'text-accent-400' : 'text-red-400'}`}>
+                      {pips >= 0 ? '+' : ''}
+                      {pips} pips
+                    </div>
+                  ) : (
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      onClick={() => {
+                        setClosingId(pos.id);
+                        setExitPrice('');
+                      }}
+                    >
+                      Cerrar posición
+                    </Button>
+                  )}
+                  <p className="text-xs text-dark-400">{date}</p>
+                  <button className="text-xs text-red-400 hover:underline" onClick={() => handleDelete(pos.id)}>
+                    Eliminar
+                  </button>
+                </div>
+              </div>
+            </Card>
+          );
+        })}
       </div>
     </div>
   );

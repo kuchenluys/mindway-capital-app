@@ -60,6 +60,10 @@ export const login = async (req, res) => {
       return res.status(401).json({ message: 'Email o contraseña incorrectos' });
     }
 
+    if (user.isActive === false) {
+      return res.status(403).json({ message: 'Tu cuenta está desactivada. Contacta al administrador.' });
+    }
+
     user.lastLogin = new Date();
     await user.save();
 

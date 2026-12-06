@@ -1,11 +1,15 @@
 import express from 'express';
 import { protect, authorize } from '../middleware/auth.js';
+import * as userController from '../controllers/userController.js';
 
 const router = express.Router();
 
-router.get('/', protect, authorize('admin'), (req, res) => res.json({ users: [] }));
-router.get('/:id', protect, (req, res) => res.json({ user: {} }));
-router.put('/:id', protect, (req, res) => res.json({ message: 'Usuario actualizado' }));
-router.delete('/:id', protect, authorize('admin'), (req, res) => res.json({ message: 'Usuario eliminado' }));
+router.use(protect);
+
+router.get('/', authorize('admin'), userController.listUsers);
+router.post('/', authorize('admin'), userController.createUser);
+router.get('/:id', userController.getUser);
+router.put('/:id', userController.updateUser);
+router.delete('/:id', authorize('admin'), userController.deleteUser);
 
 export default router;

@@ -1,5 +1,8 @@
 
+import { useNavigate } from 'react-router-dom';
+
 export default function Welcome() {
+  const navigate = useNavigate();
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-900 via-slate-900 to-black text-white">
       {/* Header */}
@@ -19,7 +22,9 @@ export default function Welcome() {
           <p className="text-xl text-gray-300 mb-8">
             Predicciones, análisis técnico y comunidad de traders en una plataforma
           </p>
-          <button className="bg-blue-600 hover:bg-blue-700 px-8 py-3 rounded-lg font-semibold transition">
+          <button
+            onClick={() => navigate('/login')}
+            className="bg-blue-600 hover:bg-blue-700 px-8 py-3 rounded-lg font-semibold transition">
             Comenzar Gratis
           </button>
         </div>
