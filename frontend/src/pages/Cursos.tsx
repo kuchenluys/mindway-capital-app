@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import Card, { CardHeader, CardBody, CardFooter } from '@components/Card';
+import Card, { CardFooter } from '@components/Card';
 import Button from '@components/Button';
 
 interface Course {

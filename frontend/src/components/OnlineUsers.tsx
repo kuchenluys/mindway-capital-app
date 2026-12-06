@@ -10,7 +10,7 @@ interface OnlineUser {
 export const OnlineUsers: React.FC = () => {
   const [onlineUsers, setOnlineUsers] = useState<OnlineUser[]>([]);
   const { socket } = useWebSocket(
-    process.env.REACT_APP_WEBSOCKET_URL || 'http://localhost:5000'
+    import.meta.env.VITE_WEBSOCKET_URL || 'http://localhost:5000'
   );
 
   useEffect(() => {

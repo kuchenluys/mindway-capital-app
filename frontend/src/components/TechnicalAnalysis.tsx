@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Card } from '@components/Card';
-import tradingViewService, { ChartData } from '@services/tradingViewService';
+import Card from '@components/Card';
+import tradingViewService from '@services/tradingViewService';
 
 interface TechnicalIndicators {
   sma20: number;

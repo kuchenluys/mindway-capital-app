@@ -217,7 +217,7 @@ class GamificationService {
   ];
 
   // Calcular puntos por acción
-  calculatePoints(action: string, data?: any): number {
+  calculatePoints(action: string, _data?: any): number {
     const pointsMap: Record<string, number> = {
       'trade-completed': 10,
       'trade-won': 25,

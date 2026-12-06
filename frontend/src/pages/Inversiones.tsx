@@ -1,12 +1,11 @@
-import React, { useState, useEffect } from 'react';
-import Card, { CardHeader, CardBody, CardFooter } from '@components/Card';
+import React, { useState } from 'react';
+import Card, { CardHeader } from '@components/Card';
 import Button from '@components/Button';
 import Input from '@components/Input';
 import TradingViewChart from '@components/TradingViewChart';
 import MarketData from '@components/MarketData';
 import TechnicalAnalysis from '@components/TechnicalAnalysis';
 import useWebSocket from '@hooks/useWebSocket';
-import tradingViewService from '@services/tradingViewService';
 
 interface Position {
   id: string;
@@ -22,7 +21,7 @@ interface Position {
 }
 
 const Inversiones: React.FC = () => {
-  const { emit } = useWebSocket(process.env.REACT_APP_WEBSOCKET_URL || 'http://localhost:5000');
+  const { emit } = useWebSocket(import.meta.env.VITE_WEBSOCKET_URL || 'http://localhost:5000');
 
   const [positions, setPositions] = useState<Position[]>([
     {

@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import Card, { CardHeader, CardBody } from '@components/Card';
 import Button from '@components/Button';
-import Input from '@components/Input';
 
 interface Post {
   id: string;

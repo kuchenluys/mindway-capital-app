@@ -12,48 +12,40 @@ export const useAuth = () => {
 
   const login = useCallback(
     async (email: string, password: string) => {
-      try {
-        const response = await axios.post(`${API_URL}/auth/login`, {
-          email,
-          password,
-        });
+      const response = await axios.post(`${API_URL}/auth/login`, {
+        email,
+        password,
+      });
 
-        dispatch(
-          loginSuccess({
-            user: response.data.user,
-            token: response.data.token,
-          })
-        );
+      dispatch(
+        loginSuccess({
+          user: response.data.user,
+          token: response.data.token,
+        })
+      );
 
-        return response.data;
-      } catch (error) {
-        throw error;
-      }
+      return response.data;
     },
     [dispatch]
   );
 
   const register = useCallback(
     async (name: string, email: string, password: string) => {
-      try {
-        const response = await axios.post(`${API_URL}/auth/register`, {
-          name,
-          email,
-          password,
-          passwordConfirm: password,
-        });
+      const response = await axios.post(`${API_URL}/auth/register`, {
+        name,
+        email,
+        password,
+        passwordConfirm: password,
+      });
 
-        dispatch(
-          loginSuccess({
-            user: response.data.user,
-            token: response.data.token,
-          })
-        );
+      dispatch(
+        loginSuccess({
+          user: response.data.user,
+          token: response.data.token,
+        })
+      );
 
-        return response.data;
-      } catch (error) {
-        throw error;
-      }
+      return response.data;
     },
     [dispatch]
   );
