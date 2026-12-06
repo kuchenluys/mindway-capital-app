@@ -3,8 +3,8 @@ import { Link } from 'react-router-dom';
 import Card, { CardHeader, CardBody } from '@components/Card';
 
 // Unidad de IA dentro de Mindway Capital.
-// Para usar el logo real: guarda el PNG en frontend/public/camgen-logo.png
-const LOGO = '/camgen-logo.png';
+const LOGO = '/camgen-logo.jpg';
+const LOGO_FULL = '/camgen-full.jpg';
 
 const pillars = [
   {
@@ -33,13 +33,26 @@ const CamGen: React.FC = () => {
     <div className="space-y-6">
       <div className="flex items-center gap-4">
         {logoOk ? (
-          <img src={LOGO} alt="CamGen" className="w-16 h-16 rounded-xl object-contain" onError={() => setLogoOk(false)} />
+          <img src={LOGO} alt="CamGen" className="w-20 h-16 rounded-xl object-cover border border-dark-600" onError={() => setLogoOk(false)} />
         ) : (
           <span className="text-5xl" aria-label="CamGen">🦎</span>
         )}
         <div>
           <h1 className="text-4xl font-bold text-dark-100">CamGen · IA</h1>
-          <p className="text-dark-400">Agencia de inteligencia artificial · una unidad de Mindway Capital</p>
+          <p className="text-dark-400">Adaptive Generation Group · agencia de IA, una unidad de Mindway Capital</p>
+        </div>
+      </div>
+
+      <div className="rounded-xl overflow-hidden border border-dark-700 bg-black grid grid-cols-1 md:grid-cols-2 items-center">
+        <img src={LOGO_FULL} alt="CamGen · Adaptive Generation Group" className="w-full max-h-[420px] object-contain" />
+        <div className="p-8">
+          <p className="text-sm uppercase tracking-[0.3em] text-dark-400 mb-3">Adaptive Generation Group</p>
+          <p className="text-3xl md:text-4xl font-bold tracking-wide text-dark-100">
+            Adapt. <span className="text-sky-400">Generate.</span> Transform.
+          </p>
+          <p className="text-dark-300 mt-4">
+            Adáptate como el camaleón y genera lo nuevo: inteligencia artificial y tecnología al servicio de tu negocio y tus inversiones.
+          </p>
         </div>
       </div>
 

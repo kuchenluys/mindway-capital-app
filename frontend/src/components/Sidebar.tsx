@@ -67,7 +67,7 @@ const Sidebar: React.FC = () => {
                 : 'text-dark-300 hover:bg-dark-700'
             )}
           >
-            <span className="text-lg">🦎</span>
+            <img src="/camgen-logo.jpg" alt="" className="w-6 h-5 rounded object-cover" />
             <span className="text-sm font-medium">CamGen · IA</span>
           </Link>
         </div>
