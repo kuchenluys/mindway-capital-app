@@ -1,5 +1,6 @@
 import { Composition, Folder } from "remotion";
 import { HelloWorld } from "./HelloWorld";
+import { MindwayIntro } from "./MindwayIntro";
 import { Logo } from "./HelloWorld/Logo";
 import { Title } from "./HelloWorld/Title";
 
@@ -50,7 +51,14 @@ export const RemotionRoot: React.FC = () => {
           titleColor: "#000000",
         }}
       />
-
+      <Composition
+        id="MindwayIntro"
+        component={MindwayIntro}
+        durationInFrames={360}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
     </>
   );
 };
