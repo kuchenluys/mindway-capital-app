@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import Logo from '@components/Logo';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@hooks/useAuth';
 
@@ -45,7 +46,7 @@ const Login: React.FC = () => {
         <div className="bg-dark-800 border border-dark-700 rounded-2xl p-8 backdrop-blur-xl">
           {/* Header */}
           <div className="text-center mb-8">
-            <div className="text-4xl mb-3">💎</div>
+            <div className="mb-3 flex justify-center"><Logo size={72} /></div>
             <h1 className="text-3xl font-bold text-primary-500 mb-2">
               Mindway Capital
             </h1>

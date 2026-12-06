@@ -17,6 +17,8 @@
 - Interactive Brokers (menú 🏦): importa posiciones, operaciones, efectivo y patrimonio por Flex Web Service, solo lectura; token cifrado.
 - CamGen · IA (menú "Unidades"): unidad de IA de Mindway, con logo (`frontend/public/camgen-*.jpg`). Cam = camaleón (adaptación), Gen = génesis (generación). Lema: "Adapt. Generate. Transform." — Adaptive Generation Group.
 
+- Logo de Mindway (`frontend/public/mindway-logo.png`, componente `Logo`): gráfico rojo; las ondas son sus iniciales **LM** simulando un fractal del mercado. Reemplazó al 💎. Idea futura: darle efecto más 3D/llamativo.
+
 ## Pendientes
 1. Servicios reales de CamGen: hoy hay 3 de ejemplo ("por definir") en `frontend/src/pages/CamGen.tsx`. Preguntarle cuáles son.
 2. Primera prueba real de IBKR en su PC: crear su usuario (Usuarios → Nuevo, rol Admin), poner token y Query ID, "Sincronizar ahora".

@@ -1,5 +1,6 @@
 
 import { useNavigate } from 'react-router-dom';
+import Logo from '@components/Logo';
 
 export default function Welcome() {
   const navigate = useNavigate();
@@ -8,7 +9,7 @@ export default function Welcome() {
       {/* Header */}
       <header className="border-b border-blue-500/20">
         <div className="max-w-6xl mx-auto px-6 py-4">
-          <h1 className="text-3xl font-bold text-blue-400">💎 Mindway Capital</h1>
+          <h1 className="text-3xl font-bold text-blue-400 flex items-center gap-3"><Logo size={44} /> Mindway Capital</h1>
         </div>
       </header>
 
