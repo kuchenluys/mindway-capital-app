@@ -25,7 +25,7 @@ const Article = sequelize.define('Article', {
   },
   authorId: {
     type: DataTypes.UUID,
-    references: { model: 'Users', key: 'id' }
+    references: { model: 'users', key: 'id' }
   },
   section: {
     type: DataTypes.ENUM('inversiones', 'personal', 'biohacking', 'cursos', 'comunidad'),

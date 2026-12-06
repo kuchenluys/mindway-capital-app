@@ -10,12 +10,12 @@ const Enrollment = sequelize.define('Enrollment', {
   userId: {
     type: DataTypes.UUID,
     allowNull: false,
-    references: { model: 'Users', key: 'id' }
+    references: { model: 'users', key: 'id' }
   },
   courseId: {
     type: DataTypes.UUID,
     allowNull: false,
-    references: { model: 'Courses', key: 'id' }
+    references: { model: 'courses', key: 'id' }
   },
   progress: {
     type: DataTypes.INTEGER,

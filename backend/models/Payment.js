@@ -10,7 +10,7 @@ const Payment = sequelize.define('Payment', {
   userId: {
     type: DataTypes.UUID,
     allowNull: false,
-    references: { model: 'Users', key: 'id' }
+    references: { model: 'users', key: 'id' }
   },
   stripePaymentIntentId: {
     type: DataTypes.STRING,

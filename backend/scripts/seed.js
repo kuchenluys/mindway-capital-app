@@ -34,6 +34,15 @@ async function seed() {
       plan: 'free'
     });
 
+    // Cuenta que muestra la pantalla de login como "Credenciales de demo"
+    await User.create({
+      name: 'Usuario Demo',
+      email: 'demo@mindway.com',
+      password: 'demo123',
+      role: 'user',
+      plan: 'premium'
+    });
+
     console.log('✅ Usuarios creados');
 
     // Crear cursos

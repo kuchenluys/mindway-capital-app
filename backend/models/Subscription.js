@@ -10,7 +10,7 @@ const Subscription = sequelize.define('Subscription', {
   userId: {
     type: DataTypes.UUID,
     allowNull: false,
-    references: { model: 'Users', key: 'id' }
+    references: { model: 'users', key: 'id' }
   },
   stripeCustomerId: {
     type: DataTypes.STRING,

@@ -10,7 +10,7 @@ const Invoice = sequelize.define('Invoice', {
   userId: {
     type: DataTypes.UUID,
     allowNull: false,
-    references: { model: 'Users', key: 'id' }
+    references: { model: 'users', key: 'id' }
   },
   stripeInvoiceId: {
     type: DataTypes.STRING,
@@ -23,7 +23,7 @@ const Invoice = sequelize.define('Invoice', {
   },
   subscriptionId: {
     type: DataTypes.UUID,
-    references: { model: 'Subscriptions', key: 'id' }
+    references: { model: 'subscriptions', key: 'id' }
   },
   amount: {
     type: DataTypes.DECIMAL(10, 2),
