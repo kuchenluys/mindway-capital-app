@@ -149,7 +149,12 @@ export const fetchFlexStatement = async (
   { fetchImpl = fetch, wait = sleep, attempts = 8 } = {}
 ) => {
   const get = async (url) => {
-    const res = await fetchImpl(url, { headers: { 'User-Agent': USER_AGENT } });
+    let res;
+    try {
+      res = await fetchImpl(url, { headers: { 'User-Agent': USER_AGENT }, signal: AbortSignal.timeout(30000) });
+    } catch {
+      throw new FlexError('No se pudo conectar con Interactive Brokers. Revisa tu internet e intenta de nuevo.', 'NETWORK');
+    }
     if (!res.ok) throw new FlexError(`IBKR respondió HTTP ${res.status}`, `HTTP_${res.status}`);
     return res.text();
   };

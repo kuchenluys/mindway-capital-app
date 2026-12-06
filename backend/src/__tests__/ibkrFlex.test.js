@@ -82,6 +82,11 @@ describe('fetchFlexStatement', () => {
     expect(fetchImpl.mock.calls[1][0]).toMatch(/^https:\/\/ndcdyn\.interactivebrokers\.com\//);
   });
 
+  test('sin internet da un mensaje claro', async () => {
+    const fetchImpl = jest.fn().mockRejectedValue(new TypeError('fetch failed'));
+    await expect(fetchFlexStatement({ token: 'T', queryId: '1' }, { fetchImpl, wait: noWait })).rejects.toMatchObject({ code: 'NETWORK' });
+  });
+
   test('se rinde si nunca termina', async () => {
     const fetchImpl = jest.fn().mockReturnValueOnce(ok(sendOk)).mockReturnValue(ok(inProgress));
     await expect(fetchFlexStatement({ token: 'T', queryId: '1' }, { fetchImpl, wait: noWait, attempts: 3 })).rejects.toMatchObject({ code: 'TIMEOUT' });

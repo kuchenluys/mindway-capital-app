@@ -56,6 +56,22 @@ const Sidebar: React.FC = () => {
           ))}
         </div>
 
+        <div className="mb-6">
+          <h3 className="text-xs uppercase font-semibold text-dark-500 mb-3">Unidades</h3>
+          <Link
+            to="/camgen"
+            className={clsx(
+              'flex items-center gap-3 px-4 py-3 rounded-lg mb-2 transition',
+              isActive('/camgen')
+                ? 'bg-primary-500/20 text-primary-400 border border-primary-500/30'
+                : 'text-dark-300 hover:bg-dark-700'
+            )}
+          >
+            <span className="text-lg">🦎</span>
+            <span className="text-sm font-medium">CamGen · IA</span>
+          </Link>
+        </div>
+
         {role === 'admin' && (
           <div>
             <h3 className="text-xs uppercase font-semibold text-dark-500 mb-3">
