@@ -1,5 +1,7 @@
 # 💎 Mindway Capital - Plataforma Integral
 
+> **¿Quieres probar la app?** Sigue [PROBAR-EN-LOCAL.md](PROBAR-EN-LOCAL.md).
+
 ## 📋 Descripción General
 
 **Mindway Capital** es una plataforma web integral que integra cuatro pilares principales:
