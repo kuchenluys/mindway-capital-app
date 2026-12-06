@@ -1,5 +1,5 @@
 import { Composition } from "remotion";
-import { durationOf, FPS, HEIGHT, PromoVertical, WIDTH } from "./PromoVertical";
+import { durationOf, FPS, PromoVertical, sizeOf } from "./PromoVertical";
 import { VIDEOS } from "./videos";
 
 export const RemotionRoot: React.FC = () => {
@@ -12,8 +12,7 @@ export const RemotionRoot: React.FC = () => {
           component={PromoVertical}
           durationInFrames={durationOf(v)}
           fps={FPS}
-          width={WIDTH}
-          height={HEIGHT}
+          {...sizeOf(v)}
           defaultProps={{ data: v }}
         />
       ))}

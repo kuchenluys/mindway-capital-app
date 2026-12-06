@@ -1,9 +1,9 @@
 ---
 name: promo-vertical
-description: Genera videos promocionales verticales (Reels/TikTok, 1080x1920) con el estilo DentalHug — titular serif en dos colores, ilustración animada por escena, barra de progreso y voz en off sincronizada. Úsalo cuando el usuario pida "otro video como el de DentalHug", "un promo vertical", o suba un video/flyers/textos de una promoción para convertirlos en video animado.
+description: Genera videos promocionales y presentaciones animadas con el estilo DentalHug, en vertical (Reels/TikTok 1080x1920) u horizontal (presentación/YouTube 1920x1080) — titular serif en dos colores, ilustración, foto, viñetas, gráfica o comparación por escena, barra de progreso y voz en off sincronizada. Úsalo cuando el usuario pida "otro video como el de DentalHug", "un promo vertical", "una presentación en video", o comparta video/flyers/textos/datos para convertirlos en video animado.
 ---
 
-# Videos promo verticales (plantilla PromoVertical)
+# Videos promo y presentaciones (plantilla PromoVertical)
 
 Responde y reporta siempre en **español**.
 
@@ -45,6 +45,25 @@ que deba aplicarse a todos los videos.
    | `card` | Pagos / mensualidades | `label` |
    | `whatsapp` | Botón de contacto | `phone`, `label?` |
    | `endcard` | Cierre con logo | `icon?`, `phone?` (usa `brand.tagline`) |
+   | `image` | Foto | `src` (archivo en `public/`, p. ej. `img/doctora.jpg`, o URL https) · `background?: true` = foto a pantalla completa detrás del titular · `fit?` cover/contain · `caption?` |
+   | `bullets` | 2–6 puntos uno por uno | `items` · `numbered?` (1, 2, 3 en vez de ✓) |
+   | `chart` | Gráfica de barras o línea | `kind`: bar/line · `data`: [{label, value}] (2–8) · `prefix?` · `suffix?` · `caption?` |
+   | `compare` | Antes/después, plan A vs plan B | `left`/`right`: {title, items} · `winner?` (por defecto right) |
+
+   **Formato** (`format` en el archivo del video):
+   - `"vertical"` (por defecto) → 1080×1920 para Reels/TikTok/Stories.
+   - `"horizontal"` → 1920×1080 para presentaciones, YouTube o pantallas: titular a la izquierda,
+     ilustración a la derecha.
+   - Si el usuario quiere ambos, exporta dos `PromoData` con las mismas `scenes` y `cuts` y
+     distinto `format` (ver `src/videos/ejemplo-presentacion.ts`).
+
+   **Fotos**: cópialas a `public/img/`. Para `background: true` usa fotos sin texto encima y
+   de al menos 1920 px de ancho; si no, se ven pixeladas.
+
+   **Convertir información larga en presentación**: un tema por escena; resume cada idea en un
+   titular de 2 líneas cortas y pon el detalle en `bullets` (máx. 6, frases de ≤ 35 caracteres),
+   las cifras en `chart` o `count`, y las comparaciones en `compare`. Calcula ~4–5 s por escena
+   (6 s si tiene bullets o gráfica).
 
 4. **Registrar** el video en `src/videos/index.ts` (añádelo al array `VIDEOS`).
 

@@ -3,6 +3,7 @@ import {
   AbsoluteFill,
   Audio,
   Easing,
+  Img,
   interpolate,
   Sequence,
   spring,
@@ -10,31 +11,37 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import type { Art, Brand, IconName, PromoData } from "./types";
+import type { Art, Brand, CompareSide, Format, IconName, PromoData } from "./types";
 
 export * from "./types";
 
 export const FPS = 30;
-export const WIDTH = 1080;
-export const HEIGHT = 1920;
+export const sizeOf = (d: PromoData) =>
+  d.format === "horizontal" ? { width: 1920, height: 1080 } : { width: 1080, height: 1920 };
 export const durationOf = (d: PromoData) => Math.round(d.cuts[d.cuts.length - 1] * FPS);
 
 const SERIF = "Georgia, 'DejaVu Serif', serif";
 const SANS = "'Helvetica Neue', Helvetica, Arial, sans-serif";
 const WA_GREEN = "#25d366";
+// The art area is about 960 x 900 px in both formats, so every art type is drawn at one size.
+const ART_W = 940;
 
-const BrandCtx = createContext<Brand | null>(null);
-const useBrand = () => {
-  const b = useContext(BrandCtx);
-  if (!b) throw new Error("PromoVertical: brand missing");
-  return b;
+type Ctx = { brand: Brand; format: Format };
+const PromoCtx = createContext<Ctx | null>(null);
+const usePromo = () => {
+  const c = useContext(PromoCtx);
+  if (!c) throw new Error("PromoVertical: context missing");
+  return c;
 };
+const useBrand = () => usePromo().brand;
 
 const useEnter = (delay = 0, damping = 200) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   return spring({ frame: frame - delay, fps, config: { damping } });
 };
+
+const src = (s: string) => (/^https?:\/\//.test(s) ? s : staticFile(s));
 
 // ---------- Icons ----------
 const Icon: React.FC<{ name: IconName; size: number }> = ({ name, size }) => {
@@ -98,7 +105,7 @@ const Sparkle: React.FC<{ x: number; y: number; delay: number; size?: number }> 
   const frame = useCurrentFrame();
   const { colors } = useBrand();
   const t = (frame - delay) / 20;
-  const s = t <= 0 ? 0 : t < 1 ? Math.sin(t * Math.PI / 2) : 0.75 + 0.25 * Math.sin(t * 3);
+  const s = t <= 0 ? 0 : t < 1 ? Math.sin((t * Math.PI) / 2) : 0.75 + 0.25 * Math.sin(t * 3);
   return (
     <svg width={size} height={size} viewBox="0 0 40 40"
       style={{ position: "absolute", left: x, top: y, transform: `scale(${s})` }}>
@@ -133,12 +140,12 @@ const Pill: React.FC<{ children: React.ReactNode; bg?: string }> = ({ children, 
   );
 };
 
-const Logo: React.FC<{ size: number }> = ({ size }) => {
+const Logo: React.FC<{ size: number; onDark?: boolean }> = ({ size, onDark }) => {
   const { name, colors } = useBrand();
   return (
     <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: size, letterSpacing: size / 9,
-      color: colors.primary }}>
-      {name[0]}<span style={{ color: colors.secondary }}>{name[1]}</span>
+      color: onDark ? "white" : colors.primary }}>
+      {name[0]}<span style={{ color: onDark ? colors.accent : colors.secondary }}>{name[1]}</span>
     </div>
   );
 };
@@ -167,7 +174,7 @@ const Chips: React.FC<{ items: string[] }> = ({ items }) => {
   const { fps } = useVideoConfig();
   const { colors } = useBrand();
   return (
-    <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 18, padding: "0 60px" }}>
+    <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 18, width: ART_W }}>
       {items.map((t, i) => {
         const s = spring({ frame: frame - 10 - i * 4, fps, config: { damping: 14 } });
         const solid = i % 3 === 0;
@@ -196,6 +203,173 @@ const WhatsApp: React.FC<{ label?: string; phone: string }> = ({ label, phone })
         boxShadow: "0 20px 50px rgba(37,211,102,0.4)",
       }}>{phone}</div>
     </>
+  );
+};
+
+// Photo in a rounded frame with a slow zoom
+const Photo: React.FC<Extract<Art, { type: "image" }>> = ({ src: s, caption, fit = "cover" }) => {
+  const frame = useCurrentFrame();
+  const { colors } = useBrand();
+  return (
+    <>
+      <div style={{ width: ART_W - 80, height: caption ? 680 : 780, borderRadius: 40, overflow: "hidden",
+        boxShadow: "0 30px 70px rgba(0,0,0,0.25)", background: "white" }}>
+        <Img src={src(s)} style={{ width: "100%", height: "100%", objectFit: fit,
+          transform: `scale(${1 + frame * 0.0008})` }} />
+      </div>
+      {caption && (
+        <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 46, color: colors.muted, marginTop: 30 }}>
+          {caption}
+        </div>
+      )}
+    </>
+  );
+};
+
+const Bullets: React.FC<{ items: string[]; numbered?: boolean }> = ({ items, numbered }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const { colors } = useBrand();
+  const big = items.length <= 4;
+  return (
+    <div style={{ width: ART_W - 40, display: "flex", flexDirection: "column", gap: big ? 34 : 24 }}>
+      {items.map((t, i) => {
+        const s = spring({ frame: frame - 12 - i * 9, fps, config: { damping: 16 } });
+        return (
+          <div key={t} style={{ display: "flex", alignItems: "center", gap: 30, opacity: s,
+            transform: `translateX(${(1 - s) * -80}px)`, background: "white", borderRadius: 28,
+            padding: big ? "30px 36px" : "22px 32px", boxShadow: "0 10px 30px rgba(0,0,0,0.08)" }}>
+            <div style={{ flex: "none", width: big ? 84 : 68, height: big ? 84 : 68, borderRadius: 999,
+              background: i % 2 ? colors.accent : colors.secondary, color: "white", display: "flex",
+              alignItems: "center", justifyContent: "center", fontFamily: SANS, fontWeight: 900,
+              fontSize: big ? 44 : 36 }}>
+              {numbered ? i + 1 : "✓"}
+            </div>
+            <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: big ? 50 : 42, color: colors.ink,
+              lineHeight: 1.15 }}>{t}</div>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
+const fmt = (n: number) => n.toLocaleString("es-MX", { maximumFractionDigits: 1 });
+
+const Chart: React.FC<Extract<Art, { type: "chart" }>> = ({ kind, data, prefix = "", suffix = "", caption }) => {
+  const frame = useCurrentFrame();
+  const { colors } = useBrand();
+  const W = ART_W - 40;
+  const H = caption ? 600 : 680;
+  const max = Math.max(...data.map((d) => d.value)) || 1;
+  const grow = interpolate(frame, [12, 50], [0, 1], {
+    extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.cubic),
+  });
+  const labelFont = data.length > 5 ? 30 : 38;
+  const valueFont = data.length > 5 ? 36 : 46;
+  const plotH = H - 150;
+
+  let body: React.ReactNode;
+  if (kind === "bar") {
+    const slot = W / data.length;
+    const bw = Math.min(150, slot * 0.62);
+    body = (
+      <div style={{ position: "relative", width: W, height: H }}>
+        {data.map((d, i) => {
+          const h = (d.value / max) * plotH * grow;
+          const x = i * slot + (slot - bw) / 2;
+          const last = i === data.length - 1;
+          return (
+            <React.Fragment key={d.label}>
+              <div style={{ position: "absolute", left: x, width: bw, bottom: 70, height: h,
+                background: last ? colors.accent : colors.secondary, borderRadius: "16px 16px 0 0" }} />
+              <div style={{ position: "absolute", left: i * slot, width: slot, bottom: 80 + h, textAlign: "center",
+                fontFamily: SANS, fontWeight: 900, fontSize: valueFont, color: colors.primary, opacity: grow }}>
+                {prefix}{fmt(d.value * grow)}{suffix}
+              </div>
+              <div style={{ position: "absolute", left: i * slot, width: slot, bottom: 0, height: 60, textAlign: "center",
+                fontFamily: SANS, fontWeight: 700, fontSize: labelFont, color: colors.muted }}>
+                {d.label}
+              </div>
+            </React.Fragment>
+          );
+        })}
+        <div style={{ position: "absolute", left: 0, right: 0, bottom: 68, height: 4, background: colors.muted, opacity: 0.4 }} />
+      </div>
+    );
+  } else {
+    const pad = 70;
+    const min = Math.min(0, ...data.map((d) => d.value));
+    const pts = data.map((d, i) => ({
+      x: pad + (i / Math.max(1, data.length - 1)) * (W - pad * 2),
+      y: 80 + (1 - (d.value - min) / (max - min || 1)) * (plotH - 40),
+      d,
+    }));
+    const len = pts.reduce((a, p, i) => (i ? a + Math.hypot(p.x - pts[i - 1].x, p.y - pts[i - 1].y) : 0), 0);
+    body = (
+      <svg width={W} height={H}>
+        <line x1={0} x2={W} y1={plotH + 60} y2={plotH + 60} stroke={colors.muted} strokeOpacity={0.4} strokeWidth={4} />
+        <polyline points={pts.map((p) => `${p.x},${p.y}`).join(" ")} fill="none" stroke={colors.secondary}
+          strokeWidth={10} strokeLinejoin="round" strokeLinecap="round"
+          strokeDasharray={len} strokeDashoffset={len * (1 - grow)} />
+        {pts.map((p, i) => {
+          const on = grow >= i / Math.max(1, data.length - 1) - 0.01;
+          const last = i === pts.length - 1;
+          return (
+            <g key={p.d.label} opacity={on ? 1 : 0}>
+              <circle cx={p.x} cy={p.y} r={last ? 20 : 14} fill={last ? colors.accent : colors.secondary}
+                stroke="white" strokeWidth={5} />
+              <text x={p.x} y={p.y - 34} textAnchor="middle" fontFamily={SANS} fontWeight={900}
+                fontSize={valueFont} fill={colors.primary}>{prefix}{fmt(p.d.value)}{suffix}</text>
+              <text x={p.x} y={plotH + 115} textAnchor="middle" fontFamily={SANS} fontWeight={700}
+                fontSize={labelFont} fill={colors.muted}>{p.d.label}</text>
+            </g>
+          );
+        })}
+      </svg>
+    );
+  }
+  return (
+    <>
+      {body}
+      {caption && (
+        <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 44, color: colors.muted, marginTop: 20 }}>{caption}</div>
+      )}
+    </>
+  );
+};
+
+const Compare: React.FC<Extract<Art, { type: "compare" }>> = ({ left, right, winner = "right" }) => {
+  const { colors } = useBrand();
+  const a = useEnter(12, 16);
+  const b = useEnter(22, 16);
+  const col = (side: CompareSide, win: boolean, s: number, from: number) => (
+    <div style={{ width: 420, borderRadius: 32, overflow: "hidden", background: "white",
+      boxShadow: win ? `0 24px 60px rgba(0,0,0,0.22)` : "0 10px 30px rgba(0,0,0,0.08)",
+      border: win ? `6px solid ${colors.accent}` : "6px solid transparent",
+      opacity: s, transform: `translateX(${(1 - s) * from}px) scale(${win ? 1.04 : 0.98})` }}>
+      <div style={{ background: win ? colors.primary : colors.muted, color: "white", textAlign: "center",
+        fontFamily: SANS, fontWeight: 900, fontSize: 46, padding: "28px 16px" }}>{side.title}</div>
+      <div style={{ padding: "26px 28px", display: "flex", flexDirection: "column", gap: 22 }}>
+        {side.items.map((t) => (
+          <div key={t} style={{ display: "flex", gap: 18, alignItems: "flex-start", fontFamily: SANS,
+            fontWeight: 700, fontSize: 36, color: win ? colors.ink : colors.muted, lineHeight: 1.2 }}>
+            <span style={{ color: win ? colors.secondary : "#c0392b", fontWeight: 900 }}>{win ? "✓" : "✕"}</span>
+            <span>{t}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+  return (
+    <div style={{ position: "relative", display: "flex", gap: 60, alignItems: "center" }}>
+      {col(left, winner === "left", a, -120)}
+      {col(right, winner === "right", b, 120)}
+      <div style={{ position: "absolute", left: "50%", top: "50%", transform: `translate(-50%,-50%) scale(${b})`,
+        width: 96, height: 96, borderRadius: 999, background: colors.accent, color: "white", display: "flex",
+        alignItems: "center", justifyContent: "center", fontFamily: SANS, fontWeight: 900, fontSize: 40,
+        boxShadow: "0 10px 30px rgba(0,0,0,0.25)" }}>VS</div>
+    </div>
   );
 };
 
@@ -243,25 +417,40 @@ const ArtView: React.FC<{ art: Art }> = ({ art }) => {
           {art.phone && <Pill bg={WA_GREEN}>WhatsApp {art.phone}</Pill>}
         </>
       );
+    case "image":
+      return art.background ? null : <Photo {...art} />;
+    case "bullets":
+      return <Bullets items={art.items} numbered={art.numbered} />;
+    case "chart":
+      return <Chart {...art} />;
+    case "compare":
+      return <Compare {...art} />;
   }
 };
 
 // ---------- Layout ----------
-const Headline: React.FC<{ eyebrow: string; line1: string; line2: string }> = ({ eyebrow, line1, line2 }) => {
-  const { colors } = useBrand();
+const Headline: React.FC<{ eyebrow: string; line1: string; line2: string; onDark: boolean }> = ({
+  eyebrow, line1, line2, onDark,
+}) => {
+  const { brand: { colors }, format } = usePromo();
+  const h = format === "horizontal";
   const a = useEnter(0);
   const b = useEnter(5, 14);
   const c = useEnter(10, 14);
-  // Shrink long lines so each one stays on a single row
-  const fit = (text: string, max: number) => Math.min(max, Math.floor(1250 / Math.max(1, text.length)));
+  // Shrink long lines so each one stays on a single row of the available width
+  const budget = h ? 940 : 1250;
+  const fit = (text: string, max: number) => Math.min(max, Math.floor(budget / Math.max(1, text.length)));
   return (
-    <div style={{ textAlign: "center", marginTop: 230 }}>
-      <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 40, letterSpacing: 5, color: colors.muted, opacity: a }}>
+    <div style={{ textAlign: h ? "left" : "center" }}>
+      <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: 40, letterSpacing: 5, opacity: a,
+        color: onDark ? "rgba(255,255,255,0.85)" : colors.muted }}>
         {eyebrow}
       </div>
-      <div style={{ width: 420 * a, height: 4, background: colors.accent, margin: "24px auto 50px" }} />
+      <div style={{ width: 420 * a, height: 4, background: colors.accent,
+        margin: h ? "24px 0 50px" : "24px auto 50px" }} />
       <div style={{ fontFamily: SERIF, fontWeight: 900, fontSize: fit(line1, 104), lineHeight: 1.05,
-        whiteSpace: "nowrap", color: colors.ink, opacity: b, transform: `translateY(${(1 - b) * 60}px)` }}>
+        whiteSpace: "nowrap", color: onDark ? "white" : colors.ink, opacity: b,
+        transform: `translateY(${(1 - b) * 60}px)` }}>
         {line1}
       </div>
       <div style={{ fontFamily: SERIF, fontWeight: 900, fontSize: fit(line2, 112), lineHeight: 1.1,
@@ -272,22 +461,47 @@ const Headline: React.FC<{ eyebrow: string; line1: string; line2: string }> = ({
   );
 };
 
-const Scene: React.FC<{ eyebrow: string; line1: string; line2: string; art?: Art }> = ({ art, ...h }) => {
+const BackgroundPhoto: React.FC<{ s: string }> = ({ s }) => {
+  const frame = useCurrentFrame();
+  const { format } = usePromo();
+  const shade = format === "horizontal"
+    ? "linear-gradient(90deg, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.45) 50%, rgba(0,0,0,0.1) 100%)"
+    : "linear-gradient(180deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.35) 45%, rgba(0,0,0,0.2) 100%)";
+  return (
+    <AbsoluteFill>
+      <Img src={src(s)} style={{ width: "100%", height: "100%", objectFit: "cover",
+        transform: `scale(${1.05 + frame * 0.0008})` }} />
+      <AbsoluteFill style={{ background: shade }} />
+    </AbsoluteFill>
+  );
+};
+
+const Scene: React.FC<{ eyebrow: string; line1: string; line2: string; art?: Art }> = ({ art, ...hl }) => {
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
+  const { format } = usePromo();
+  const h = format === "horizontal";
   const out = interpolate(frame, [durationInFrames - 8, durationInFrames], [1, 0], {
     extrapolateLeft: "clamp", extrapolateRight: "clamp",
   });
   const s = useEnter(12, 15);
+  const bg = art?.type === "image" && art.background ? art.src : null;
+  const textBox: React.CSSProperties = h
+    ? { position: "absolute", left: 110, top: 0, bottom: 0, width: bg ? 1100 : 760,
+        display: "flex", flexDirection: "column", justifyContent: "center" }
+    : { position: "absolute", left: 0, right: 0, top: bg ? 560 : 230 };
+  const artBox: React.CSSProperties = h
+    ? { position: "absolute", left: 900, right: 60, top: 100, bottom: 80 }
+    : { position: "absolute", left: 0, right: 0, top: 900, bottom: 120 };
   return (
     <AbsoluteFill style={{ opacity: out }}>
-      <Headline {...h} />
-      {art && (
-        <div style={{
-          position: "absolute", top: 900, left: 0, right: 0, bottom: 120, display: "flex",
-          alignItems: "center", justifyContent: "center", flexDirection: "column",
-          opacity: Math.min(1, s * 1.4), transform: `scale(${0.7 + s * 0.3})`,
-        }}>
+      {bg && <BackgroundPhoto s={bg} />}
+      <div style={textBox}>
+        <Headline {...hl} onDark={!!bg} />
+      </div>
+      {art && !bg && (
+        <div style={{ ...artBox, display: "flex", alignItems: "center", justifyContent: "center",
+          flexDirection: "column", opacity: Math.min(1, s * 1.4), transform: `scale(${0.7 + s * 0.3})` }}>
           <ArtView art={art} />
         </div>
       )}
@@ -302,18 +516,31 @@ const Progress: React.FC<{ total: number }> = ({ total }) => {
     width: `${(frame / total) * 100}%` }} />;
 };
 
+// The logo turns white while a full-screen photo is behind it
+const TopLogo: React.FC<{ data: PromoData }> = ({ data }) => {
+  const frame = useCurrentFrame();
+  const t = frame / FPS;
+  const i = data.cuts.findIndex((c, k) => t >= c && t < data.cuts[k + 1]);
+  const art = data.scenes[Math.max(0, i)]?.art;
+  const onDark = art?.type === "image" && !!art.background;
+  const h = data.format === "horizontal";
+  return (
+    <div style={{ position: "absolute", top: h ? 50 : 60, left: h ? 110 : 0, right: h ? undefined : 0,
+      textAlign: h ? "left" : "center" }}>
+      <Logo size={h ? 44 : 52} onDark={onDark} />
+    </div>
+  );
+};
+
 export const PromoVertical: React.FC<{ data: PromoData }> = ({ data }) => {
   const { brand, cuts, scenes, audio } = data;
   if (cuts.length !== scenes.length + 1) {
     throw new Error(`${data.id}: cuts needs ${scenes.length + 1} values (one per scene plus the end), got ${cuts.length}`);
   }
   return (
-    <BrandCtx.Provider value={brand}>
+    <PromoCtx.Provider value={{ brand, format: data.format ?? "vertical" }}>
       <AbsoluteFill style={{ background: brand.colors.background }}>
         {audio && <Audio src={staticFile(audio)} />}
-        <div style={{ position: "absolute", top: 60, left: 0, right: 0, textAlign: "center" }}>
-          <Logo size={52} />
-        </div>
         {scenes.map((s, i) => {
           const from = Math.round(cuts[i] * FPS);
           const to = Math.round(cuts[i + 1] * FPS);
@@ -323,8 +550,9 @@ export const PromoVertical: React.FC<{ data: PromoData }> = ({ data }) => {
             </Sequence>
           );
         })}
+        <TopLogo data={data} />
         <Progress total={durationOf(data)} />
       </AbsoluteFill>
-    </BrandCtx.Provider>
+    </PromoCtx.Provider>
   );
 };
