@@ -1,5 +1,5 @@
 import axiosInstance from './client';
-import { User, Position, Course, Enrollment, Subscription, Payment } from '@types/index';
+import { User, Position, Course, Enrollment, Subscription } from '@/types/index';
 
 // ============ Auth Services ============
 export const authService = {

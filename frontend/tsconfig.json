@@ -2,7 +2,8 @@
   "compilerOptions": {
     "target": "ES2020",
     "useDefineForClassFields": true,
-    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": ["vite/client", "vitest/globals"],
     "module": "ESNext",
     "skipLibCheck": true,
     "esModuleInterop": true,
@@ -32,7 +33,10 @@
       "@hooks/*": ["src/hooks/*"],
       "@store/*": ["src/store/*"],
       "@types/*": ["src/types/*"],
-      "@api/*": ["src/api/*"]
+      "@api/*": ["src/api/*"],
+      "@services/*": ["src/services/*"],
+      "@test/*": ["src/test/*"],
+      "@i18n/*": ["src/i18n/*"]
     }
   },
   "include": ["src"],

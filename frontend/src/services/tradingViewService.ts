@@ -34,6 +34,14 @@ class TradingViewService {
     this.config = config;
   }
 
+  getConfig(): TradingViewConfig {
+    return this.config;
+  }
+
+  getChart(): any {
+    return this.chartInstance;
+  }
+
   // Inicializar widget de TradingView
   initChart(containerId: string, symbol: string = 'XAUUSD', interval: string = '15') {
     const scriptId = 'tradingview-script';

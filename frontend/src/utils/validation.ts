@@ -72,7 +72,7 @@ export const CardSchema = z.object({
     .regex(/^\d{16}$/, 'Número de tarjeta debe tener 16 dígitos'),
   expiryDate: z
     .string()
-    .regex(/^\d{2}\/\d{2}$/, 'Fecha de expiración debe ser MM/YY'),
+    .regex(/^(0[1-9]|1[0-2])\/\d{2}$/, 'Fecha de expiración debe ser MM/YY'),
   cvc: z.string().regex(/^\d{3,4}$/, 'CVC debe tener 3 o 4 dígitos'),
   cardholderName: z.string().min(2, 'Nombre del titular requerido'),
 });

@@ -59,7 +59,7 @@ class ErrorBoundary extends React.Component<Props, State> {
                     'Ocurrió un error inesperado. Intenta recargar la página.'}
                 </p>
 
-                {process.env.NODE_ENV === 'development' && (
+                {import.meta.env.DEV && (
                   <div className="mb-6 p-4 bg-red-500/10 border border-red-500/20 rounded-lg text-left">
                     <p className="text-xs text-red-400 font-mono break-words">
                       {this.state.error?.toString()}

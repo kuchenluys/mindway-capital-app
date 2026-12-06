@@ -1,7 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { useSelector } from 'react-redux';
 import { RootState } from '@store/index';
-import { useApi } from '@hooks/useApi';
 import TradingViewChart from '@components/TradingViewChart';
 import MarketData from '@components/MarketData';
 import TechnicalAnalysis from '@components/TechnicalAnalysis';

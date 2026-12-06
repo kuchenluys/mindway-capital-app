@@ -14,6 +14,9 @@ export default defineConfig({
       '@store': path.resolve(__dirname, './src/store'),
       '@types': path.resolve(__dirname, './src/types'),
       '@api': path.resolve(__dirname, './src/api'),
+      '@services': path.resolve(__dirname, './src/services'),
+      '@test': path.resolve(__dirname, './src/test'),
+      '@i18n': path.resolve(__dirname, './src/i18n'),
     },
   },
   server: {
@@ -29,6 +32,5 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     sourcemap: true,
-    minify: 'terser',
   },
 })

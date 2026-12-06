@@ -25,6 +25,7 @@ export const TradingViewChart: React.FC<TradingViewChartProps> = ({
       // @ts-ignore
       new window.TradingView.widget({
         autosize: false,
+        hide_top_toolbar: !showToolbar,
         width: '100%',
         height: height,
         symbol: symbol,

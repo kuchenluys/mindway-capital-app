@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import mlService, { PricePrediction } from '@services/mlService';
+import mlService, { type PricePrediction as PricePredictionResult } from '@services/mlService';
 import { ChartData } from '@services/tradingViewService';
 
 interface PricePredictionProps {
@@ -8,7 +8,7 @@ interface PricePredictionProps {
 }
 
 export const PricePrediction: React.FC<PricePredictionProps> = ({ data, symbol }) => {
-  const [prediction, setPrediction] = useState<PricePrediction | null>(null);
+  const [prediction, setPrediction] = useState<PricePredictionResult | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {

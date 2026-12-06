@@ -14,7 +14,7 @@ interface RealtimeNotification {
 export const useRealtimeNotifications = () => {
   const { user } = useAuth();
   const { socket, emit, on } = useWebSocket(
-    process.env.REACT_APP_WEBSOCKET_URL || 'http://localhost:5000',
+    import.meta.env.VITE_WEBSOCKET_URL || 'http://localhost:5000',
     { autoConnect: true }
   );
 

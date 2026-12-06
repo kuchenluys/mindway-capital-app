@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import useWebSocket from '@hooks/useWebSocket';
-import { Card } from '@components/Card';
+import Card from '@components/Card';
 
 interface Notification {
   id: string;
@@ -14,7 +14,7 @@ interface Notification {
 export const RealtimeNotificationsPanel: React.FC = () => {
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const { socket } = useWebSocket(
-    process.env.REACT_APP_WEBSOCKET_URL || 'http://localhost:5000'
+    import.meta.env.VITE_WEBSOCKET_URL || 'http://localhost:5000'
   );
 
   useEffect(() => {
@@ -24,7 +24,7 @@ export const RealtimeNotificationsPanel: React.FC = () => {
       const pips = data.pips || 0;
       setNotifications(prev => [{
         id: `pos-${Date.now()}`,
-        type: 'position',
+        type: 'position' as const,
         title: data.symbol,
         message: `${pips > 0 ? '+' : ''}${pips} pips`,
         timestamp: new Date().toLocaleTimeString(),
@@ -35,7 +35,7 @@ export const RealtimeNotificationsPanel: React.FC = () => {
     const handleCourseUpdate = (data: any) => {
       setNotifications(prev => [{
         id: `course-${Date.now()}`,
-        type: 'course',
+        type: 'course' as const,
         title: data.courseName,
         message: `Progreso: ${data.progress}%`,
         timestamp: new Date().toLocaleTimeString(),
@@ -46,7 +46,7 @@ export const RealtimeNotificationsPanel: React.FC = () => {
     const handleNotification = (data: any) => {
       setNotifications(prev => [{
         id: `notif-${Date.now()}`,
-        type: 'notification',
+        type: 'notification' as const,
         title: data.title,
         message: data.message,
         timestamp: new Date().toLocaleTimeString(),
