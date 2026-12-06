@@ -1,0 +1,17 @@
+# Dependencias (se instalan con npm install)
+node_modules/
+
+# Variables de entorno locales
+.env
+.env.local
+
+# Builds y salidas
+dist/
+build/
+coverage/
+out/
+
+# Sistema
+.DS_Store
+Thumbs.db
+*.log
