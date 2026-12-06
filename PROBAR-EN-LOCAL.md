@@ -1,5 +1,17 @@
 # Probar Mindway Capital en tu computadora
 
+## Windows: la forma fácil
+
+1. Instala **Node.js 20 LTS** (nodejs.org) y **Docker Desktop** (docker.com). Abre Docker Desktop.
+2. Descarga el proyecto: botón verde **Code → Download ZIP** en GitHub y descomprímelo
+   (o `git clone https://github.com/kuchenluys/mindway-capital-app.git`).
+3. Dentro de la carpeta, haz **doble clic en `INICIAR-WINDOWS.bat`**.
+4. Se abre el navegador en http://localhost:3000. Entra con **demo@mindway.com / demo123**.
+
+Para apagar, cierra las dos ventanas negras. Si algo falla, sigue los pasos manuales de abajo.
+
+---
+
 Necesitas **Node.js 20** (o superior) y **Docker Desktop** abierto.
 
 ## 1. Descargar el proyecto
