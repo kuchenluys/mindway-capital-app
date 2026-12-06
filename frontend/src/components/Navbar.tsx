@@ -1,4 +1,5 @@
 import React from 'react';
+import Logo from '@components/Logo';
 import { useAuth } from '@hooks/useAuth';
 import { useNavigate } from 'react-router-dom';
 import LanguageSwitcher from './LanguageSwitcher';
@@ -17,7 +18,7 @@ const Navbar: React.FC = () => {
     <nav className="bg-dark-800 border-b border-dark-700 sticky top-0 z-40 backdrop-blur-xl">
       <div className="max-w-7xl mx-auto px-8 py-4 flex justify-between items-center">
         <div className="flex items-center gap-3">
-          <span className="text-2xl font-bold text-primary-500">💎 Mindway</span>
+          <span className="text-2xl font-bold text-primary-500 flex items-center gap-2"><Logo size={36} /> Mindway</span>
         </div>
 
         <div className="flex items-center gap-6">

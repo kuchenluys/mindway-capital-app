@@ -1,4 +1,5 @@
 import React from 'react';
+import Logo from '@components/Logo';
 import { Link, useLocation } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { RootState } from '@store/index';
@@ -30,7 +31,7 @@ const Sidebar: React.FC = () => {
   return (
     <aside className="w-64 bg-dark-800 border-r border-dark-700 flex flex-col h-screen sticky top-0">
       <div className="p-6 border-b border-dark-700">
-        <h1 className="text-xl font-bold text-primary-500">💎 Mindway</h1>
+        <h1 className="text-xl font-bold text-primary-500 flex items-center gap-2"><Logo size={32} /> Mindway</h1>
         <p className="text-xs text-dark-400 mt-1">Panel de Usuario</p>
       </div>
 
