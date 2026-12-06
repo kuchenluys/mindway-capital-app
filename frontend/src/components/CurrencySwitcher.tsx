@@ -25,11 +25,14 @@ const CurrencySwitcher: React.FC = () => {
   return (
     <div className="relative">
       <button
+        type="button"
         onClick={() => setIsOpen(!isOpen)}
+        title="Cambiar moneda"
         className="flex items-center gap-2 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-medium transition-colors"
       >
-        <span className="text-sm">{current?.symbol}</span>
-        <span className="hidden sm:inline text-sm">{current?.code}</span>
+        <span className="text-sm">
+          <span className="text-slate-400">Moneda:</span> {current?.symbol} {current?.code}
+        </span>
         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
         </svg>
