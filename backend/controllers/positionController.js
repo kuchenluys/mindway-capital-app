@@ -1,6 +1,16 @@
 import Position from '../models/Position.js';
 import { validationResult } from 'express-validator';
 
+// Pips por unidad de precio según el instrumento
+const pipMultiplier = (symbol = '') => {
+  const s = symbol.toUpperCase();
+  if (s.includes('JPY')) return 100;
+  if (s.startsWith('XAU')) return 10;
+  if (s.startsWith('XAG')) return 100;
+  if (/^[A-Z]{6}$/.test(s)) return 10000; // pares de divisas
+  return 1; // índices, acciones, cripto: 1 punto = 1 unidad
+};
+
 export const createPosition = async (req, res) => {
   try {
     const errors = validationResult(req);
@@ -114,16 +124,13 @@ export const closePosition = async (req, res) => {
     position.closedAt = new Date();
     position.status = 'closed';
 
-    // Calculate P&L
-    if (position.type === 'long') {
-      position.profitLoss = (exitPrice - position.entryPrice) * 100; // Simplified
-      position.pips = Math.round((exitPrice - position.entryPrice) * 10000);
-    } else {
-      position.profitLoss = (position.entryPrice - exitPrice) * 100;
-      position.pips = Math.round((position.entryPrice - exitPrice) * 10000);
-    }
-
-    position.profitLossPercent = ((position.profitLoss / (position.entryPrice * 100)) * 100).toFixed(2);
+    // Calcular P&L (los DECIMAL de Postgres llegan como texto: convertir a número)
+    const entry = Number(position.entryPrice);
+    const exit = Number(exitPrice);
+    const diff = position.type === 'long' ? exit - entry : entry - exit;
+    position.pips = Math.round(diff * pipMultiplier(position.symbol));
+    position.profitLoss = Number((diff * 100).toFixed(2)); // Simplificado
+    position.profitLossPercent = Number(((diff / entry) * 100).toFixed(2));
 
     await position.save();
 
@@ -156,23 +163,29 @@ export const deletePosition = async (req, res) => {
 
 export const getStats = async (req, res) => {
   try {
-    const positions = await Position.findAll({
-      where: { userId: req.userId, status: 'closed' }
-    });
+    const all = await Position.findAll({ where: { userId: req.userId } });
+    const closed = all.filter((p) => p.status === 'closed');
+    const num = (v) => Number(v) || 0;
 
-    const totalTrades = positions.length;
-    const winningTrades = positions.filter(p => p.profitLoss > 0).length;
-    const totalPnL = positions.reduce((sum, p) => sum + (p.profitLoss || 0), 0);
-    const avgWin = positions.length > 0
-      ? positions.filter(p => p.profitLoss > 0).reduce((sum, p) => sum + p.profitLoss, 0) / winningTrades
+    const totalTrades = closed.length;
+    const wins = closed.filter((p) => num(p.profitLoss) > 0);
+    const losses = closed.filter((p) => num(p.profitLoss) < 0);
+    const totalPnL = closed.reduce((sum, p) => sum + num(p.profitLoss), 0);
+    const totalPips = closed.reduce((sum, p) => sum + num(p.pips), 0);
+    const avgWin = wins.length ? wins.reduce((s, p) => s + num(p.profitLoss), 0) / wins.length : 0;
+    const avgLoss = losses.length
+      ? Math.abs(losses.reduce((s, p) => s + num(p.profitLoss), 0) / losses.length)
       : 0;
 
     res.json({
+      openPositions: all.filter((p) => p.status === 'open').length,
       totalTrades,
-      winningTrades,
-      winRate: ((winningTrades / totalTrades) * 100).toFixed(2) + '%',
+      winningTrades: wins.length,
+      winRate: totalTrades ? ((wins.length / totalTrades) * 100).toFixed(2) + '%' : '0%',
       totalPnL: totalPnL.toFixed(2),
-      averageWin: avgWin.toFixed(2)
+      totalPips,
+      averageWin: avgWin.toFixed(2),
+      riskReward: avgLoss > 0 ? `1:${(avgWin / avgLoss).toFixed(2)}` : '—',
     });
   } catch (error) {
     res.status(500).json({ message: error.message });

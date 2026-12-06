@@ -22,7 +22,6 @@ const Sidebar: React.FC = () => {
     { label: 'Analytics', icon: '📈', path: '/admin/analytics' },
     { label: 'Contenido', icon: '✏️', path: '/admin/content' },
     { label: 'Usuarios', icon: '👥', path: '/admin/users' },
-    { label: 'Configuración', icon: '⚙️', path: '/admin/settings' },
   ];
 
   const isActive = (path: string) => location.pathname === path;

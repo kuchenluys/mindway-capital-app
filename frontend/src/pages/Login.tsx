@@ -14,6 +14,16 @@ const Login: React.FC = () => {
   const [password, setPassword] = useState('demo123');
   const [name, setName] = useState('');
 
+  // En modo desarrollo, cada botón rellena las credenciales de la cuenta de prueba.
+  // El rol real siempre lo decide el servidor según la cuenta.
+  const selectRole = (r: UserRole) => {
+    setRole(r);
+    if (import.meta.env.DEV) {
+      setEmail(r === 'admin' ? 'admin@mindway.com' : 'demo@mindway.com');
+      setPassword(r === 'admin' ? 'admin123' : 'demo123');
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -78,7 +88,8 @@ const Login: React.FC = () => {
           {/* Role Selector */}
           <div className="grid grid-cols-2 gap-3 mb-6">
             <button
-              onClick={() => setRole('user')}
+              type="button"
+              onClick={() => selectRole('user')}
               className={`py-3 px-4 rounded-lg font-medium text-sm transition ${
                 role === 'user'
                   ? 'bg-accent-500/20 text-accent-400 border border-accent-500/30'
@@ -88,7 +99,8 @@ const Login: React.FC = () => {
               👤 Usuario
             </button>
             <button
-              onClick={() => setRole('admin')}
+              type="button"
+              onClick={() => selectRole('admin')}
               className={`py-3 px-4 rounded-lg font-medium text-sm transition ${
                 role === 'admin'
                   ? 'bg-accent-500/20 text-accent-400 border border-accent-500/30'
