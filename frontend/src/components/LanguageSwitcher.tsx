@@ -4,18 +4,24 @@ import useI18n from '@hooks/useI18n';
 const LanguageSwitcher: React.FC = () => {
   const { changeLanguage, getCurrentLanguage, getSupportedLanguages } = useI18n();
   const [isOpen, setIsOpen] = useState(false);
-  const currentLang = getCurrentLanguage();
   const languages = getSupportedLanguages();
-  const currentLanguage = languages.find((lang) => lang.code === currentLang);
+  // El navegador puede dar 'es-MX' o 'en-US': nos quedamos con el idioma base
+  const baseLang = (getCurrentLanguage() || 'es').split('-')[0];
+  const currentLanguage = languages.find((lang) => lang.code === baseLang) ?? languages[0];
+  const currentLang = currentLanguage.code;
 
   return (
     <div className="relative">
       <button
+        type="button"
         onClick={() => setIsOpen(!isOpen)}
+        title="Cambiar idioma"
         className="flex items-center gap-2 px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-medium transition-colors"
       >
-        <span className="text-lg">{currentLanguage?.flag}</span>
-        <span className="hidden sm:inline text-sm">{currentLanguage?.code.toUpperCase()}</span>
+        <span className="text-lg">🌐</span>
+        <span className="text-sm">
+          <span className="text-slate-400">Idioma:</span> {currentLanguage.name}
+        </span>
         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
         </svg>
@@ -36,7 +42,7 @@ const LanguageSwitcher: React.FC = () => {
                   : 'text-slate-300 hover:bg-slate-800'
               }`}
             >
-              <span className="text-lg">{lang.flag}</span>
+              <span className="text-xs font-bold w-6">{lang.code.toUpperCase()}</span>
               <span>{lang.name}</span>
               {lang.code === currentLang && (
                 <svg className="w-4 h-4 ml-auto" fill="currentColor" viewBox="0 0 20 20">

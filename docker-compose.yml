@@ -1,5 +1,9 @@
 version: '3.9'
 
+# Nombre fijo del proyecto: así los datos (volúmenes) se conservan aunque
+# la carpeta del proyecto tenga otro nombre (por ejemplo al bajar un ZIP nuevo).
+name: mindway-capital-app
+
 services:
   postgres:
     image: postgres:15-alpine
