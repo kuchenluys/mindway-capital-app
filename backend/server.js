@@ -15,6 +15,7 @@ import articleRoutes from './routes/articleRoutes.js';
 import fileRoutes from './routes/fileRoutes.js';
 import analyticsRoutes from './routes/analyticsRoutes.js';
 import personalRoutes from './routes/personalRoutes.js';
+import brokerRoutes from './routes/brokerRoutes.js';
 import { errorHandler, notFound } from './middleware/errorHandler.js';
 import logger from './utils/logger.js';
 
@@ -51,6 +52,7 @@ app.use('/api/articles', articleRoutes);
 app.use('/api/files', fileRoutes);
 app.use('/api/analytics', analyticsRoutes);
 app.use('/api/personal', personalRoutes);
+app.use('/api/broker', brokerRoutes);
 
 // === HEALTH CHECK ===
 app.get('/api/health', (req, res) => {

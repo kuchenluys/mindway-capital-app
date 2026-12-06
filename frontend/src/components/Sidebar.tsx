@@ -11,6 +11,7 @@ const Sidebar: React.FC = () => {
   const menuItems = [
     { label: 'Dashboard', icon: '📊', path: '/dashboard' },
     { label: 'Inversiones', icon: '💰', path: '/inversiones' },
+    { label: 'Interactive Brokers', icon: '🏦', path: '/ibkr' },
     { label: 'Desarrollo', icon: '🧠', path: '/personal' },
     { label: 'Biohacking', icon: '💪', path: '/biohacking' },
     { label: 'Cursos', icon: '📚', path: '/cursos' },

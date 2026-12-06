@@ -11,6 +11,7 @@ const Welcome = React.lazy(() => import('@pages/Welcome'));
 const Dashboard = React.lazy(() => import('@pages/Dashboard'));
 const Login = React.lazy(() => import('@pages/Login'));
 const Inversiones = React.lazy(() => import('@pages/Inversiones'));
+const InteractiveBrokers = React.lazy(() => import('@pages/InteractiveBrokers'));
 const Personal = React.lazy(() => import('@pages/Personal'));
 const Biohacking = React.lazy(() => import('@pages/Biohacking'));
 const Cursos = React.lazy(() => import('@pages/Cursos'));
@@ -57,6 +58,7 @@ const AppContent: React.FC = () => {
                   <Routes>
                     <Route path="/dashboard" element={<Dashboard />} />
                     <Route path="/inversiones" element={<Inversiones />} />
+                    <Route path="/ibkr" element={<InteractiveBrokers />} />
                     <Route path="/personal" element={<Personal />} />
                     <Route path="/biohacking" element={<Biohacking />} />
                     <Route path="/cursos" element={<Cursos />} />

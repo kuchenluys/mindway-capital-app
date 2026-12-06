@@ -1,0 +1,24 @@
+<FlexQueryResponse queryName="Mindway" type="AF">
+<FlexStatements count="1">
+<FlexStatement accountId="U1234567" fromDate="20260101" toDate="20261204" period="YearToDate" whenGenerated="20261205;101500">
+<EquitySummaryInBase>
+<EquitySummaryByReportDateInBase accountId="U1234567" currency="USD" reportDate="20261203" cash="1000" total="25000.50" />
+<EquitySummaryByReportDateInBase accountId="U1234567" currency="USD" reportDate="20261204" cash="1200.25" total="26100.75" />
+</EquitySummaryInBase>
+<CashReport>
+<CashReportCurrency accountId="U1234567" currency="BASE_SUMMARY" endingCash="1200.25" />
+<CashReportCurrency accountId="U1234567" currency="USD" endingCash="1200.25" />
+</CashReport>
+<OpenPositions>
+<OpenPosition accountId="U1234567" currency="USD" assetCategory="STK" symbol="AAPL" description="APPLE INC" position="10" markPrice="230.5" positionValue="2305" costBasisPrice="180" costBasisMoney="1800" fifoPnlUnrealized="505" reportDate="20261204" levelOfDetail="SUMMARY" />
+<OpenPosition accountId="U1234567" currency="USD" assetCategory="STK" symbol="AAPL" position="10" levelOfDetail="LOT" />
+<OpenPosition accountId="U1234567" currency="USD" assetCategory="ETF" symbol="VOO" position="5" markPrice="550" positionValue="2750" costBasisPrice="500" costBasisMoney="2500" fifoPnlUnrealized="250" reportDate="20261204" levelOfDetail="SUMMARY" />
+</OpenPositions>
+<Trades>
+<Trade accountId="U1234567" currency="USD" assetCategory="STK" symbol="AAPL" description="APPLE INC" tradeID="111" dateTime="20260315;143000" buySell="BUY" quantity="10" tradePrice="180" proceeds="-1800" ibCommission="-1" fifoPnlRealized="0" levelOfDetail="EXECUTION" />
+<Trade accountId="U1234567" currency="USD" assetCategory="STK" symbol="TSLA" tradeID="112" dateTime="2026-06-01, 10:05:00" buySell="SELL" quantity="-2" tradePrice="300" proceeds="600" ibCommission="-1.5" fifoPnlRealized="120.4" levelOfDetail="EXECUTION" />
+<Trade accountId="U1234567" symbol="TSLA" levelOfDetail="ORDER" tradeID="999" />
+</Trades>
+</FlexStatement>
+</FlexStatements>
+</FlexQueryResponse>
