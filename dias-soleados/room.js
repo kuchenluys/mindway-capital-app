@@ -18,6 +18,10 @@ export function room(F, L, p = { l: 1, f: 1 }, o = {}) {
   fill(F, door, { col: K.brown, p: 0.75, gap: 10, w: 12, ang: 1.45, seed: 3, draw: p.f, boil: 0, cross: true, crossP: 0.4 });
   line(L, [...door, door[0]], { w: 7, col: K.ink, seed: 4, draw: p.l, ...st, boil: o.shake ? 2.4 : bo });
   dab(L, 290, 600, 11, { col: K.mustard, p: 0.95, seed: 5, boil: o.shake ? 2.4 : 0 });
+  // vidrio de la puerta: luz encendida y las sombras de los papás peleando
+  if (p.f > 0.85) parents(F, L, o.argue || 0, o.shake);
+  // la luz se escapa por debajo de la puerta
+  if (p.f > 0.85) line(L, [[118, 850], [312, 852]], { w: 9, col: K.yellow, p: 0.95, seed: 15, boil: 0.4 });
   // grieta en la pared
   line(L, [[430, 170], [452, 214], [438, 252], [466, 300], [452, 336], [474, 388]], { w: 5, col: K.ink, p: 0.85, seed: 6, draw: p.l, ...st });
   line(L, [[452, 214], [486, 226]], { w: 4, col: K.ink, p: 0.75, seed: 7, draw: p.l, ...st });
@@ -124,4 +128,31 @@ export function dawnWash(Wc, u) {
   // donde entra la luz (la ventana) la tinta se carga más
   g.globalAlpha = 0.35; g.beginPath(); g.moveTo(sx(1030), sy(140)); g.lineTo(sx(1272), sy(136)); g.lineTo(sx(1276), sy(402)); g.lineTo(sx(1026), sy(406)); g.closePath(); g.fill();
   g.restore();
+}
+
+// Las siluetas de los papás en el vidrio de la puerta. a = fase de discusión (0 = quietos; >0 manotean)
+const GLASS = [[148, 372], [284, 370], [286, 520], [146, 522]];
+export function parents(F, L, a, shake) {
+  fill(F, GLASS, { col: K.yellow, p: 0.9, gap: 6, w: 9, ang: 0.3, seed: 300, boil: 0, over: 1 });
+  const b = shake ? 2.4 : 0.6, ph = a > 0 ? Math.floor(a * 6) % 2 : 0;
+  const sil = { col: K.ink, p: 0.95, gap: 4, w: 7, ang: 1.2, seed: 0, boil: b, over: 1 };
+  // papá (izq., más alto) y mamá (der.)
+  [[190, 404, 1, 0], [246, 414, 0.9, 1]].forEach(([x, hy, k, i]) => {
+    fill(F, handCircle(x, hy, 15 * k, 310 + i, 0, 18), { ...sil, seed: 311 + i * 10 });
+    fill(F, [[x - 20 * k, hy + 18], [x + 20 * k, hy + 18], [x + 24 * k, 522], [x - 24 * k, 522]], { ...sil, seed: 312 + i * 10 });
+    const dir = i ? -1 : 1, up = a > 0 ? (ph === i ? -34 : -6) : 22;
+    // brazo que manotea hacia el otro
+    line(L, [[x + dir * 14 * k, hy + 26], [x + dir * 30 * k, hy + 24 + up * 0.5], [x + dir * 40 * k, hy + 14 + up]], { w: 9, col: K.ink, p: 1, seed: 313 + i * 10, boil: b });
+    line(L, [[x - dir * 16 * k, hy + 26], [x - dir * 26 * k, hy + 60]], { w: 9, col: K.ink, p: 1, seed: 314 + i * 10, boil: b });
+  });
+  line(L, [...GLASS, GLASS[0]], { w: 6, col: K.ink, seed: 301, boil: 0.6 });
+}
+// Globo de grito que sale de la puerta: picos rojos + garabato enredado + "¡#@%!". u = crecimiento 0–1
+export function yell(L, F, x, y, r, u, seed = 1, str = '¡#@%!') {
+  if (u <= 0) return;
+  const k = 0.35 + 0.65 * Math.min(1, u * 1.6), R = r * k, pts = [];
+  for (let i = 0; i <= 22; i++) { const a = i / 22 * Math.PI * 2; const rr = R * (i % 2 ? 0.62 : 1) * (1 + 0.12 * Math.sin(i * 3.1 + seed)); pts.push([x + Math.cos(a) * rr * 1.25, y + Math.sin(a) * rr * 0.85]); }
+  fill(F, pts, { col: K.white, p: 1, gap: 6, w: 9, ang: 0.2, seed: seed + 1, boil: 2.2, over: 1 });
+  line(L, pts, { w: 8, col: K.red, p: 1, seed: seed + 2, boil: 2.4 });
+  text(L, str, sx(x), sy(y + R * 0.2), { size: R * 0.62 * CAM.s, col: K.ink, font: 'Patrick Hand', p: 1, seed: seed + 3 });
 }

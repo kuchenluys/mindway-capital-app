@@ -142,6 +142,16 @@ export function lupe(C, o) {
   part(C, P(body), dress, lo(sd + 11));
   line(C.l, P([[-56, 2], [-30, 10], [0, 4], [30, 10], [56, 2]]), lo(sd + 12, { w: 4, p: 0.6 }));
   // brazos
+  if (pose === 'ears') {
+    [-1, 1].forEach((k, i) => {
+      part(C, P(tube(curve([[k * 38, -128], [k * 82, -150], [k * 66, -206]], 5), 20, 18)), skin(sd + 13 + i * 5), lo(sd + 14 + i * 5));
+      part(C, P(handCircle(k * 62, -214, 13, sd + 15 + i * 5, 0, 18)), skin(sd + 16 + i * 5), lo(sd + 17 + i * 5, { w: 5.5 }));
+    });
+    head(C, P, { ...o, who: 'lupe' }, sd + 100);
+    // las manos van encima de la cabeza (orejas tapadas)
+    [-1, 1].forEach((k, i) => part(C, P(handCircle(k * 60, -212, 14, sd + 60 + i, 0, 18)), skin(sd + 62 + i), lo(sd + 64 + i, { w: 5.5 })));
+    return;
+  }
   part(C, P(tube(curve([[-38, -128], [-56, -70], [-48, -20]], 5), 20, 18)), skin(sd + 13), lo(sd + 14));
   part(C, P(handCircle(-48, -14, 11, sd + 15, 0, 18)), skin(sd + 16), lo(sd + 17, { w: 5.5 }));
   if (pose === 'point') {
