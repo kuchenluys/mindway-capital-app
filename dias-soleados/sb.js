@@ -19,12 +19,12 @@ function sub(str, seed) {
 const SHOTS = {
   1: { cam: [960, 540, 1], p: { l: 0.75, f: 0.35 }, kids: false },
   2: { cam: [1540, 610, 2.5], alerta: true, shake: true, tvShake: true, kids: false },
-  3: { cam: [770, 560, 1.45], tom: { pose: 'hug', expr: 'worried', look: 0.6 }, lupe: { pose: 'sit', expr: 'neutral', look: 0.4, swing: 1 } },
-  4: { cam: [700, 440, 1.75], tom: { pose: 'hug', expr: 'worried', look: 0.5 }, lupe: { pose: 'sit', expr: 'talk', look: -1, swing: 0 }, cloud: { fd: 0.7 }, sub: 'Siempre piensas en catástrofes.' },
-  5: { cam: [800, 440, 1.75], tom: { pose: 'sit', expr: 'annoyed', look: 1 }, lupe: { pose: 'sit', expr: 'smile', look: -0.6, swing: -1 }, cloud: {}, sun: { fd: 0.8 }, sub: '¿Y tú? Siempre crees que todos los días son soleados.' },
-  6: { cam: [1160, 560, 1.12], tom: { pose: 'sit', expr: 'frown', look: 0.4 }, lupe: { pose: 'point', expr: 'shout', look: 1, swing: 1 }, cloud: {}, sun: {}, alerta: true, sub: 'Escuchando la pinche tele.' },
-  7: { cam: [770, 600, 2.6], tom: { pose: 'remote', expr: 'soft', look: 1 }, lupe: { pose: 'sit', expr: 'neutral', look: -0.5 }, tv: 'off' },
-  8: { cam: [960, 540, 1], tom: { pose: 'sit', expr: 'soft', look: 0.5 }, lupe: { pose: 'sit', expr: 'happy', swing: 0 }, cloud: { edge: 1 }, sun: { face: true }, tv: 'off', dawn: true, title: true },
+  3: { cam: [770, 560, 1.45], tom: { pose: 'sit', expr: 'neutral', look: 0.8 }, lupe: { pose: 'sit', expr: 'worried', look: 0.5, swing: 0 } },
+  4: { cam: [760, 440, 1.75], tom: { pose: 'sit', expr: 'talk', look: -1 }, lupe: { pose: 'sit', expr: 'worried', look: 0.6, swing: 0 }, cloud: { fd: 0.7 }, sub: 'Siempre piensas en catástrofes.' },
+  5: { cam: [780, 440, 1.75], tom: { pose: 'sit', expr: 'smile', look: -0.8 }, lupe: { pose: 'sit', expr: 'talk', look: 1, swing: 1 }, cloud: {}, sun: { fd: 0.8 }, sub: '¿Y tú? Siempre crees que todos los días son soleados.' },
+  6: { cam: [1160, 560, 1.12], tom: { pose: 'point', expr: 'shout', look: 1 }, lupe: { pose: 'sit', expr: 'frown', look: 0.6, swing: -1 }, cloud: {}, sun: {}, alerta: true, sub: 'Escuchando la pinche tele.' },
+  7: { cam: [1010, 600, 2.6], tom: { pose: 'remote', expr: 'soft', look: 1 }, lupe: { pose: 'sit', expr: 'neutral', look: 0.6 }, tv: 'off' },
+  8: { cam: [960, 540, 1], tom: { pose: 'sit', expr: 'happy' }, lupe: { pose: 'sit', expr: 'soft', look: 0.5, swing: 0 }, cloud: { edge: 1 }, sun: { face: true }, tv: 'off', dawn: true, title: true },
 };
 
 export function shot(comp, n) {

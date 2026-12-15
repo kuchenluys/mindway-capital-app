@@ -4,7 +4,7 @@ import { part } from './rig.js';
 import { PAL } from './pal.js';
 import { hash } from '/core/lib.js';
 const K = PAL.crayon, bo = 0.6;
-export const SEAT_Y = 705, TOM = [630, SEAT_Y], LUPE = [890, SEAT_Y];
+export const SEAT_Y = 705, TOM = [880, SEAT_Y], LUPE = [640, SEAT_Y];
 export const WIN = [[1040, 150], [1262, 146], [1266, 392], [1036, 396]];
 
 // p: progreso de dibujo { l: líneas, f: colores }

@@ -80,8 +80,12 @@ Aprender del estilo: fondos quietos y figuras vivas, música que carga el pasaje
 
 Las palabras del libro: Patrick Hand, 54 px, color del contorno, abajo al centro, letra por letra en ~0.35 s, sobre parche de papel limpio. Título "Días soleados" escrito a mano (Gaegu Bold) en el plano 8.
 
-## Diálogos (asignación propuesta)
+## Diálogos (reparto confirmado)
 
-- **Lupe**: "Siempre piensas en catástrofes."
-- **Tomás**: "¿Y tú? Siempre crees que todos los días son soleados."
-- **Lupe** (señalando la tele): "Escuchando la pinche tele."
+Lupe es la pesimista (nube gris); Tomás el optimista (sol). Tomás se sienta del lado de la tele.
+
+- **Tomás**: "Siempre piensas en catástrofes."
+- **Lupe**: "¿Y tú? Siempre crees que todos los días son soleados."
+- **Tomás** (señalando la tele): "Escuchando la pinche tele."
+
+Voces: español latinoamericano (Kokoro `es-419`: em_alex para Tomás, ef_dora para Lupe), con el tono subido para que suenen a niños.

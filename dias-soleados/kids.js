@@ -111,6 +111,10 @@ export function tomas(C, o) {
       part(C, P([[122, -104], [176, -110], [178, -84], [124, -78]]), { col: K.grey, p: 0.9, gap: 4, w: 6, seed: sd + 19, over: 1 }, lo(sd + 20, { w: 5 }));
       dab(C.l, ...P([[164, -97]])[0], 4.5 * (o.s || 1), { col: K.red, p: 1, seed: sd + 21, gap: 2, w: 3 });
       part(C, P(handCircle(130, -88, 13, sd + 22, 0, 18)), skin(sd + 23), lo(sd + 24, { w: 5.5 }));
+    } else if (pose === 'point') {
+      part(C, P(tube(curve([[50, -130], [110, -156], [172, -186]], 5), 26, 24)), hood, lo(sd + 15));
+      part(C, P(handCircle(180, -188, 13, sd + 28, 0, 18)), skin(sd + 29), lo(sd + 30, { w: 5.5 }));
+      part(C, P(tube([[188, -192], [216, -204]], 10, 9)), skin(sd + 31), lo(sd + 32, { w: 4.5 }));
     } else {
       part(C, P(tube(curve([[50, -130], [66, -70], [52, -14]], 5), 26, 24)), hood, lo(sd + 15));
       part(C, P(handCircle(52, -8, 12, sd + 25, 0, 18)), skin(sd + 26), lo(sd + 27, { w: 5.5 }));

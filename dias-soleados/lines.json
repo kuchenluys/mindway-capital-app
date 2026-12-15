@@ -1,0 +1,5 @@
+[
+  {"id": "n1", "who": "tomas", "text": "Siempre piensas en catástrofes.", "voice": "em_alex", "speed": 1.0, "lang": "es-419"},
+  {"id": "n2", "who": "lupe", "text": "¿Y tú? Siempre crees que todos los días son soleados.", "voice": "ef_dora", "speed": 1.0, "lang": "es-419"},
+  {"id": "n3", "who": "tomas", "text": "Escuchando la pinche tele.", "voice": "em_alex", "speed": 0.95, "lang": "es-419"}
+]
