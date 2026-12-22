@@ -18,6 +18,7 @@
 - CamGen · IA (menú "Unidades"): unidad de IA de Mindway, con logo (`frontend/public/camgen-*.jpg`). Cam = camaleón (adaptación), Gen = génesis (generación). Lema: "Adapt. Generate. Transform." — Adaptive Generation Group.
 
 - Logo de Mindway (`frontend/public/mindway-logo.png`, componente `Logo`): gráfico rojo; las ondas son sus iniciales **LM** simulando un fractal del mercado. Reemplazó al 💎. Idea futura: darle efecto más 3D/llamativo.
+- Herramientas de IA (del reel de ivanvazquez_dev): Ponytail está en `.claude/skills/ponytail`. SkillSpector, Agent Reach, claude-mem y FreeLLMAPI se instalan en su PC con `INSTALAR-HERRAMIENTAS-IA.bat` (versiones fijas; falta que lo pruebe en Windows). FreeLLMAPI es solo uso personal: no conectarlo a Mindway. Agent Reach: no iniciar sesión con sus cuentas principales.
 
 ## Pendientes
 1. Servicios reales de CamGen: hoy hay 3 de ejemplo ("por definir") en `frontend/src/pages/CamGen.tsx`. Preguntarle cuáles son.
