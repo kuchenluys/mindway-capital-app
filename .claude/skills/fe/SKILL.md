@@ -39,6 +39,7 @@ Reglas de estilo:
 4. **Música y efectos.** `efectos.py` crea los efectos. La música, con ElevenLabs Music (19 s, instrumental) u otra que tenga el usuario. Avisa de que los planes gratis suelen limitar el uso comercial.
 5. **Revisar.** Hoja de fotogramas, 548 fotogramas, volumen y silencios. No puedes escuchar: dilo y pide que lo escuche.
 6. **Entregar** el video y un ZIP con el material.
+7. **Publicar** solo si lo autoriza, con el texto y la hora aprobados. Hashtags: siempre `#Mindset` y `#Espiritualidad`, máximo 5 en total. Activa la etiqueta de IA.
 
 ## Dónde hace falta Higgsfield
 

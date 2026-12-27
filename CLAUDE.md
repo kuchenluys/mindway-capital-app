@@ -3,6 +3,7 @@
 ## Cómo trabajar con el dueño (Luis)
 - Repórtale **siempre en español**, corto y paso a paso (se satura con mucha información).
 - Tiene permiso dado para que Claude **una (merge) los PR a `main`** cuando las pruebas de GitHub pasen; después avisarle.
+- Redes sociales: en los hashtags va **siempre #Mindset**; en contenido de fe, también **#Espiritualidad**. Máximo 5 por publicación.
 - Si dice "continuemos con Mindway", lee la lista de pendientes de abajo y propón el siguiente paso.
 
 ## Cómo corre la app (en su PC con Windows)
