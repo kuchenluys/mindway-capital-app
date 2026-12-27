@@ -15,3 +15,7 @@ out/
 .DS_Store
 Thumbs.db
 *.log
+
+# Datos privados de los skills (el repositorio es público)
+.claude/skills/publicar-redes/references/cuentas.md
+.claude/skills/recrear-video/references/avatar.md
