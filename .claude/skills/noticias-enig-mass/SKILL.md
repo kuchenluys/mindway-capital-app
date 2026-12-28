@@ -27,7 +27,7 @@ Responde en **español**, corto. Luis se satura con mucho texto: di qué hiciste
 1. **Investiga** en varias fuentes y revisa qué cambió desde el último video (`plantilla/guion.txt` es el video 1, del 28 dic 2026).
 2. **Escribe** título, texto de miniatura y guion. Revisa los créditos de voz antes de generar: un video de 5 minutos gasta unos 5,200 caracteres y el plan gratis de ElevenLabs da 10,000 al mes.
 3. **Voz:** una generación por parte del guion; guarda `voz-1.mp3`, `voz-2.mp3`...
-4. **Video:** copia `plantilla/` a una carpeta de trabajo. Cambia `guion.txt`, las frases de `marks` y el número de partes en `align.py`, y las escenas de `video.html`.
+4. **Video:** copia a una misma carpeta de trabajo `plantilla/` y el `motor/` de la skill `cinematografia` (ahí están las escenas, los mapas y el sonido; léela). Cambia `guion.txt`, las frases de `marks` y el número de partes en `align.py`, y las escenas de `video.html`.
    - `python3 align.py` crea `tiempos.json`.
    - **Todo el video va en estilo cinematográfico** (Luis, 28 dic 2026: "todo lo de la noticia represéntalo así"). Escenas 3D hechas con código en `cine.js`; cambia de escena o de cámara cada 4 a 7 segundos. `:2` y `:3` son otras cámaras:
      `explosion` `explosion:2` · `jets` `:2` `:3` · `drones` `:2` `:3` · `radar` `:2` · `apagon` · `mapa` `:2` (Cuba) · `planeta` `:2` (satélite) · `barco` `:2` · `refineria` `:2` · `calle` `:2` (La Habana con lluvia) · `capitolio` `:2` (gobierno) · `banderas` `:2` (EE. UU. y Cuba) · `podio` `:2` (declaraciones, sin personas).
@@ -37,7 +37,7 @@ Responde en **español**, corto. Luis se satura con mucho texto: di qué hiciste
    - `node render.js cine` calcula las escenas (unos 2 a 3 cuadros por segundo: un video de 5 minutos tarda cerca de una hora). Córrelo en segundo plano; si se corta, repítelo y solo hace lo que falta.
    - `node render.js check` guarda una imagen por escena en `chk/`: míralas todas, critícalas y corrige antes de seguir.
    - `node render.js render INICIO FIN segN.mp4` (cuadros, 25 por segundo). Une los segmentos y la voz con ffmpeg (0.55 s de pausa entre partes).
-   - **Sonido:** `python3 sonido.py escenas.json fondo.wav` (necesita numpy) hace explosiones, turbinas, drones, lluvia y tensión, todo con código. Mézclalo por debajo de la voz: `[fondo]volume=0.35[f];[f][voz]sidechaincompress=threshold=0.03:ratio=8:release=400[g];[voz][g]amix=inputs=2:normalize=0`. La voz siempre tiene que entenderse.
+   - **Sonido:** baja a `fx/` las grabaciones reales que indica la skill `cinematografia` (nuevas para cada video) y corre `python3 mezcla.py escenas.json fx fondo.wav`. Mézclalo por debajo de la voz: `[fondo]volume=.55[f];[f][voz]sidechaincompress=threshold=.03:ratio=8:release=400[g];[voz2][g]amix=inputs=2:normalize=0,loudnorm=I=-16:TP=-1.5` (usa `asplit` para sacar `voz` y `voz2`). La voz siempre tiene que entenderse.
    - `map.mjs` rehace `map.json` para otro país (necesita d3-geo, topojson-client y world-atlas).
    - `gen.js` hace la miniatura (1280x720, menos de 2 MB).
 5. **Revisa** imágenes, audio y subtítulos, y vuelve a comprobar la noticia. Si un dato central no tiene dos fuentes confiables, no publiques: avisa.

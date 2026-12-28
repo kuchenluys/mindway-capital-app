@@ -19,6 +19,7 @@
 
 - Logo de Mindway (`frontend/public/mindway-logo.png`, componente `Logo`): gráfico rojo; las ondas son sus iniciales **LM** simulando un fractal del mercado. Reemplazó al 💎. Idea futura: darle efecto más 3D/llamativo.
 - Herramientas de IA (del reel de ivanvazquez_dev): Ponytail está en `.claude/skills/ponytail`. SkillSpector, Agent Reach, claude-mem y FreeLLMAPI se instalan en su PC con `INSTALAR-HERRAMIENTAS-IA.bat` (versiones fijas; falta que lo pruebe en Windows). FreeLLMAPI es solo uso personal: no conectarlo a Mindway. Agent Reach: no iniciar sesión con sus cuentas principales.
+- Skill `cinematografia`: motor de escenas 3D con código y sonido real para cualquier video. Le encantó la imagen; el sonido sintético no. La usa también `noticias-enig-mass`.
 
 ## Pendientes
 1. Servicios reales de CamGen: hoy hay 3 de ejemplo ("por definir") en `frontend/src/pages/CamGen.tsx`. Preguntarle cuáles son.
