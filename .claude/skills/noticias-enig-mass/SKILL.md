@@ -1,0 +1,71 @@
+---
+name: noticias-enig-mass
+description: Crea, sube y programa videos largos de noticias mundiales impactantes para el canal de YouTube ENIG-MASS de Luis (programa "Lo Confirmado"), con seguimiento de Cuba por ahora. Úsalo cuando diga "video de noticias", "sigue con lo de Cuba", "ENIG-MASS", "Lo Confirmado", "súbelo al canal de noticias" o al correr la tarea programada de noticias.
+---
+
+# Noticias para ENIG-MASS
+
+Responde en **español**, corto. Luis se satura con mucho texto: di qué hiciste, qué falta y una sola pregunta.
+
+## Datos fijos (no volver a preguntar)
+- Canal: **ENIG-MASS**, `@ENIG-MASS` (doble S), ID `UCKD5BrF5oYOjvnPNdtnsOMQ`. No es `@ENIG-MAS`, ni Kuchenluis, ni ENAGENA-2.
+- Programa: "Lo Confirmado". Formato: horizontal 1920x1080, unos 5 minutos, voz de IA en español.
+- Voz aprobada: Diego, ElevenLabs `voice_id` `dF1Qg3iMRirscWEMtEKb`, modelo `eleven_v4`.
+- Colores: fondo `#0d1b2a`, amarillo `#ffb703`, blanco `#f6f4ee`. Letra Inter.
+- PC de Luis: `kuchen10`. Archivos listos en `C:\Users\dared\Videos\ENIG-MASS\`. Zona horaria: centro de México (GMT-6).
+- Tema: noticias mundiales impactantes; por ahora, seguimiento de Cuba.
+
+## Reglas editoriales
+- Cada dato con su fuente ("según NBC"). Separa: confirmado, se afirma, no se sabe.
+- No des víctimas ni daños sin confirmar. No copies artículos.
+- Nada de imágenes realistas hechas con IA de ataques o personas reales. Usa mapas, texto y gráficos.
+- Título y miniatura con gancho fuerte, pero que el video lo cumpla. Título de 100 caracteres máximo.
+- Di la fecha de la información. Vuelve a revisar la noticia justo antes de publicar.
+
+## Pasos
+1. **Investiga** en varias fuentes y revisa qué cambió desde el último video (`plantilla/guion.txt` es el video 1, del 28 dic 2026).
+2. **Propón** título, texto de miniatura y guion. **Espera su sí** antes de gastar créditos de voz.
+3. **Voz:** una generación por parte del guion; guarda `voz-1.mp3`, `voz-2.mp3`...
+4. **Video:** copia `plantilla/` a una carpeta de trabajo. Cambia `guion.txt`, las frases de `marks` y el número de partes en `align.py`, y las escenas de `video.html`.
+   - `python3 align.py` crea `tiempos.json`.
+   - `node render.js check` guarda una imagen por escena en `chk/`: míralas todas.
+   - `node render.js render INICIO FIN segN.mp4` (cuadros, 25 por segundo). Une los segmentos y la voz con ffmpeg (0.55 s de pausa entre partes).
+   - `map.mjs` rehace `map.json` para otro país (necesita d3-geo, topojson-client y world-atlas).
+   - `gen.js` hace la miniatura (1280x720, menos de 2 MB).
+5. **Entrega** el video y espera su sí a: video, título, descripción y hora.
+6. **Sube** (abajo) y da enlace, visibilidad y hora.
+
+## Subir a YouTube
+Usa lo primero que funcione. No le pidas pasos a Luis sin haberlo intentado antes.
+1. `mcp__claude-in-chrome__*`, si la sesión lo tiene.
+2. **Sesión en la nube con `kuchen10` conectado:** PowerShell con UIAutomation sobre su Chrome, que ya tiene la sesión de YouTube abierta. Así se subió el video 1.
+3. vidIQ, solo si ENIG-MASS aparece en `vidiq_social_account_list`.
+
+Con PowerShell:
+- Abre una ventana nueva en `https://studio.youtube.com/channel/UCKD5BrF5oYOjvnPNdtnsOMQ/videos/upload?d=ud` y confirma que la cuenta diga ENIG-MASS.
+- La primera lectura de la página puede salir vacía: espera unos segundos y lee otra vez.
+- Botones: `InvokePattern`. Opciones: `SelectionItemPattern.Select()`.
+- Cuadro "Abrir" de Windows: campo de clase `Edit` con id `1148` (mensaje WM_SETTEXT) y botón id `1` (BM_CLICK).
+- Título, descripción, fecha y hora: comprueba que Chrome esté al frente y el campo tenga el foco; luego Ctrl+A y pegar. Devuelve el portapapeles como estaba.
+- PowerShell no distingue mayúsculas: `$t` pisa a `$T`. Escribe `([char]243)` entre paréntesis dentro de listas de argumentos.
+- Acentos en la descripción: lee el archivo como UTF-8.
+- Si su PC rechaza un comando, no lo disfraces para que pase: dilo y busca otro camino permitido.
+- No presiones Escape en el cuadro de subida.
+
+Lista antes de guardar:
+- [ ] Título y descripción con fuentes
+- [ ] Hashtags al final de la descripción: `#Cuba #LaHabana #Noticias #Trump #EstadosUnidos #UltimaHora`, según el tema (los 3 primeros son los que más se ven)
+- [ ] Miniatura
+- [ ] No es para niños
+- [ ] Uso de IA: Sí
+- [ ] Subtítulos en español
+- [ ] Visibilidad: privado, o programado a la hora que Luis dijo
+
+Para programar: `https://studio.youtube.com/video/ID/edit` → Visibilidad → Programar → fecha (`28 dic 2026`) y hora (`4:55 a.m.`) → Listo → Guardar. Comprueba que diga "Programado".
+
+**Nunca publiques ni programes sin su sí a ese video.** El sí de un video no sirve para el siguiente.
+
+## Historial
+| # | Fecha | Título | Enlace |
+|---|---|---|---|
+| 1 | 28 dic 2026, 4:55 a.m. | Trump dice que lanzó 32 bombas sobre La Habana. ¿Y las pruebas? | https://youtu.be/la4BBwzT-L0 |

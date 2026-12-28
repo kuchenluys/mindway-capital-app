@@ -28,3 +28,4 @@
 5. Páginas que aún usan datos de ejemplo: Dashboard, Cursos, Comunidad, Planes, Analytics, Contenido.
 6. CamGen: agregar una sección nueva de **creación con IA** (monetizar y automatizar canales de YouTube, publicidad, planos, etc.), separada de "Inversiones con IA" (que queda para trading). Le gustó cómo se ve la página de CamGen.
 7. Proyecto aparte (no es parte de esta app): automatizar su canal de YouTube de figuras/personajes hechos con IA (guion → imágenes → edición → subida programada, con su revisión antes de publicar). Lo retoma diciendo "empecemos con lo de YouTube".
+8. Canal de noticias **ENIG-MASS** (YouTube, programa "Lo Confirmado"): videos largos de noticias mundiales impactantes, con seguimiento de Cuba por ahora. Todo está en la skill `noticias-enig-mass`; úsala siempre. Cada video se publica solo con su sí.

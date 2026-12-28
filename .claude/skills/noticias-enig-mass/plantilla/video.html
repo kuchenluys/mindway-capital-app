@@ -1,0 +1,70 @@
+<!doctype html><meta charset=utf8><style>
+*{margin:0;box-sizing:border-box}body{width:1920px;height:1080px;overflow:hidden;background:#0d1b2a;color:#f6f4ee;font-family:'Inter Display',Inter;font-weight:600}
+#bg{position:absolute;inset:0;opacity:.07}#bg path{fill:#9fb3c8}
+.sc{position:absolute;inset:0;padding:190px 130px 150px;display:none;flex-direction:column;justify-content:center;gap:44px}
+.y{color:#ffb703}.d{color:#a9b8c8}.xl{font-size:330px;font-weight:800;line-height:.86;letter-spacing:-12px}.l{font-size:128px;font-weight:800;line-height:1.02;letter-spacing:-4px;text-wrap:balance}.m{font-size:72px;font-weight:700;line-height:1.14;letter-spacing:-1.5px;text-wrap:balance}.s{font-size:46px;font-weight:500;line-height:1.3;color:#c9d3df}
+.tag{position:absolute;left:130px;top:84px;font-size:36px;font-weight:700;padding:12px 26px}
+.tag.c{background:#ffb703;color:#0d1b2a}.tag.a{border:4px solid #ffb703;color:#ffb703}.tag.n{border:4px dashed #a9b8c8;color:#f6f4ee}
+.row{display:flex;gap:90px;align-items:stretch}.row>*{flex:1}.col{display:flex;flex-direction:column;gap:26px}.line{border-top:4px solid #33475c;padding-top:30px}
+.src{position:absolute;left:130px;bottom:58px;font-size:28px;font-weight:500;color:#8fa1b4}
+#lg{position:absolute;right:130px;top:84px;display:flex;gap:18px;align-items:center;font-size:36px;font-weight:700}
+#pr{position:absolute;left:0;bottom:0;height:10px;background:#ffb703}
+.bar{height:120px;background:#ffb703;transform-origin:left}.track{background:#23364a;height:120px;width:100%}
+.map{position:absolute;inset:0}.map svg{width:100%;height:100%}
+.box{width:170px;height:170px;background:#ffb703}.num{font-size:110px;font-weight:800;color:#ffb703;line-height:1}
+</style><svg id=bg viewBox="0 0 1920 1080"><path id=wp></path></svg><div id=root></div>
+<div id=lg><svg width=52 height=52 viewBox="0 0 100 100"><circle cx=50 cy=50 r=46 fill="#ffb703"/><path d="M29 52 L44 67 L72 35" fill=none stroke="#0d1b2a" stroke-width=12 stroke-linecap=round stroke-linejoin=round /></svg>Lo Confirmado</div><div id=pr></div>
+<script>
+const M=__MAP__,T=__T__;const S=T.s.map(x=>x.start);document.getElementById('wp').setAttribute('d',M.world);
+const tag=(k,at,to)=>`<div class="tag ${k}" data-a=${at} ${to!=null?`data-z=${to}`:''}>${{c:'Confirmado',a:'Se afirma',n:'No se sabe'}[k]}</div>`;
+const src=t=>`<div class=src>${t}</div>`;
+const map=(z,lab)=>`<div class=map><svg viewBox="0 0 1920 1080" data-zoom="${z}"><g><path d="${M.other}" fill="#1b2d40"/><path d="${M.usa}" fill="#23364a"/><path d="${M.cuba}" fill="#ffb703"/><circle class=ping cx=${M.hav[0]} cy=${M.hav[1]} r=20 fill=none stroke="#f6f4ee" stroke-width=3 /><circle cx=${M.hav[0]} cy=${M.hav[1]} r=9 fill="#f6f4ee"/></g></svg></div>${lab}`;
+const logo=s=>`<svg width=${s} height=${s} viewBox="0 0 100 100"><circle cx=50 cy=50 r=46 fill="#ffb703"/><path d="M29 52 L44 67 L72 35" fill=none stroke="#0d1b2a" stroke-width=12 stroke-linecap=round stroke-linejoin=round /></svg>`;
+const li=(at,a,b)=>`<div class=line data-a=${at}><div class=m>${a}</div>${b?`<div class=s style="margin-top:10px">${b}</div>`:''}</div>`;
+const sig=(at,n,a,b,bt)=>`<div class="line col" data-a=${at}><div class=num>${n}</div><div class=m>${a}</div><div class=s data-a=${bt}>${b}</div></div>`;
+const lab=(t,s)=>`<div style="position:absolute;left:130px;bottom:130px"><div class=l>${t}</div><div class=s style="font-size:52px;color:#f6f4ee">${s}</div></div>`;
+const scenes=[
+[0,tag('a',1)+`<div class=row style="align-items:end"><div class=col><div class="xl y" data-a=0>32</div><div class=m data-a=0>bombas</div><div class=s data-a=1>según Donald Trump</div></div><div class=col data-a=2><div class=xl>?</div><div class=m>víctimas</div><div class=s data-a=3>nadie lo ha dicho</div></div></div>`],
+[5,map('1,1.35',lab('La Habana','Madrugada del 28 de diciembre'))],
+[6,`<div class=s data-a=6>La pregunta que lo cambia todo</div><div class=l data-a=7>¿Existía de verdad la <span class=y>amenaza</span>?</div>`],
+[8,`<div class=l data-a=8>Al final:<br><span class=y>tres señales</span> de lo que viene</div>`],
+[9,`<div style="display:flex;gap:70px;align-items:center" data-a=9>${logo(260)}<div class=l style="font-size:170px">Lo Confirmado</div></div>`],
+[10,map('1.2,1.45',lab('28 de diciembre','Lunes, cerca de las 2:00 a. m.'))],
+[13,tag('a',13)+`<div class=s data-a=13>Donald Trump dice que se destruyó</div><div class=col>${li(13,'Una instalación militar')}${li(13,'Un astillero naval','En el puerto de La Habana')}</div>`+src('Fuente: mensaje de Trump, recogido por NBC News')],
+[14,tag('c',15)+`<div class=col>${li(14,'Donald Trump','Presidente')}${li(14,'Pete Hegseth','Jefe del Pentágono')}${li(14,'Marco Rubio','Secretario de Estado')}</div><div class=s data-a=15>Los tres confirman que hubo ataque</div>`],
+[16,tag('a',17)+`<div class=l data-a=16>¿Cómo fue?</div><div style="display:flex;gap:40px">${[0,1,2,3].map(()=>'<div class=box data-a=17></div>').join('')}<div class=m data-a=17 style="align-self:center;margin-left:30px">4 almacenes</div></div><div class=m data-a=18>Aviones F-35, desde <span class=y>fuera</span> del espacio aéreo cubano</div>`+src('Fuente: funcionario estadounidense anónimo, a NBC News')],
+[19,tag('n',20)+`<div class=m data-a=19>¿Cuántas explosiones se oyeron?</div><div class=row><div class="col line" data-a=22><div class="xl y">4</div><div class=s>al menos, según NBC. No en la zona del puerto.</div></div><div class="col line" data-a=23><div class="xl y">2</div><div class=s>al menos, según EFE</div></div></div>`],
+[24,tag('n',28)+`<div class=row><div class="col line" data-a=25><div class=s>Trump</div><div class=m>Una instalación y un astillero</div></div><div class="col line" data-a=26><div class=s>Su funcionario</div><div class=m>Cuatro almacenes</div></div></div><div class="l y" data-a=27>No es lo mismo</div><div class=s data-a=28>Nadie independiente ha medido los daños</div>`],
+[29,`<div class=s data-a=29>La pregunta incómoda</div><div class="xl y" data-a=30 style="line-height:1">¿Por qué?</div>`],
+[31,tag('a',31,32)+tag('n',33)+`<div class=l data-a=31>Drones de ataque</div><div class=m data-a=31><span class=y>Por aire y por mar</span>, según Washington</div><div class=line data-a=32><div class=m>Hegseth publicó imágenes</div><div class=s data-a=33 style="margin-top:12px">NBC no pudo verificar de dónde salieron ni qué muestran</div></div>`],
+[34,`<div class=row><div class="col line" data-a=35><div class="m y">Jueves 24</div><div class=m>Trump dice que no saben si Cuba fabrica armas</div></div><div class="col line" data-a=36><div class="m y">Lunes 28</div><div class=m>Caen las bombas</div></div></div><div class=l data-a=36>Cuatro días</div>`+src('Fuente: NBC News, 26 y 28 de diciembre de 2026')],
+[37,tag('a',39)+`<div class=m data-a=37>¿Quiere decir que es falsa?</div><div class=xl data-a=38>No.</div><div class=m data-a=39>Pero, por ahora, es <span class=y>una acusación</span></div>`],
+[40,`<div class=l data-a=40>Cuba responde</div><div class=col>${li(41,'“Viola el derecho internacional”','Ministerio de Comunicaciones')}${li(42,'“Patria o muerte, venceremos”','Carlos Fernández de Cossío, vicecanciller')}${li(44,'Un ataque sería injustificable','Miguel Díaz-Canel, un día antes')}</div>`],
+[45,`<div class=l data-a=45>Esto no empezó anoche</div><div class="l y" data-a=46>Enero de 2026</div><div class=row><div class="line m" data-a=47>Captura de Maduro en Venezuela</div><div class="line m" data-a=48>Washington corta el petróleo a Cuba</div></div>`],
+[49,`<div class="xl y" data-a=50>7 %</div><div class=track data-a=50><div class=bar data-g=50 style="width:7%"></div></div><div class=m data-a=50>del combustible que Cuba necesita este año</div>`+src('Fuente: cifras oficiales cubanas, vía AFP')],
+[51,tag('a',52)+`<div class="l y" data-a=51>Mayo</div><div class=m data-a=51>El director de la CIA viaja a La Habana</div><div class=l data-a=53>No terminar como Maduro</div><div class=s data-a=53>Resumen de la advertencia, según su propio relato</div>`+src('Fuente: Diario Libre')],
+[54,`<div class=m data-a=54>¿Quién pagó todo eso?</div><div class="xl y" data-a=55 style="line-height:1">La gente</div>`],
+[56,`<div class=col data-a=56><div class=m>Podía generar: <span class=y>1,055 MW</span></div><div class=track><div class=bar data-g=56 style="width:38.4%"></div></div></div><div class=col data-a=57><div class=m>Necesitaba: 2,750 MW</div><div class=track><div class=bar data-g=57 style="width:100%;background:#a9b8c8"></div></div></div><div class=m data-a=58>Ni 4 de cada 10</div>`+src('7 de diciembre de 2026. Fuente: Unión Eléctrica, vía Diario Libre')],
+[59,`<div class=l data-a=59>Imagínate tu casa así</div><div class=col><div class=m data-a=60>Sin refrigerador</div><div class=m data-a=60 data-o=1.1>Sin ventilador</div><div class="m y" data-a=60 data-o=2.1>Sin saber a qué hora vuelve la luz</div></div>`,'dark'],
+[61,`<div class="xl y" data-a=61>8</div><div class=l data-a=61>apagones generales en un año</div>`+src('Fuente: recuento del medio CiberCuba, no oficial')],
+[62,`<div class=m data-a=62>Sin luz, no hay economía</div><div class=row><div class="col line" data-a=63><div class="l y">−12 %</div><div class=s>economía en 2026, peor que en la pandemia</div></div><div class="col line" data-a=65><div class="l y">+34 %</div><div class=s>subida de precios prevista</div></div></div><div class=row><div class="col line" data-a=66><div class="l y">30 %</div><div class=s>de los turistas esperados</div></div><div class="col line" data-a=66 data-o=3><div class="l y">73 %</div><div class=s>de los hoteles cerró</div></div></div>`+src('Fuente: gobierno cubano, vía AFP y Euronews')],
+[67,`<div class=m data-a=67>¿De quién es la culpa?</div><div class=row><div class="col line" data-a=67><div class=s>La Habana</div><div class=m>La presión de Estados Unidos</div></div><div class="col line" data-a=68><div class=s>Sus críticos</div><div class=m>Décadas de mala gestión</div></div></div>`],
+[69,`<div class=m data-a=69>El dato que más duele</div><div class="xl y" data-a=70 style="font-size:280px">4 años</div><div class=m data-a=70>o más de esperanza de vida perdidos, 2020 a 2025</div>`+src('Fuente: Organización Mundial de la Salud, vía AFP')],
+[71,map('1.45,1.1',lab('El mundo se divide','Tras el ataque de esta madrugada'))],
+[73,`<div class=col>${li(73,'Florida: lo celebran','Salazar, Giménez y Díaz-Balart, congresistas republicanos')}${li(74,'Congreso: podía ser ilegal','Advertencia de legisladores de los dos partidos, antes del ataque')}${li(75,'China: excusas sin fundamento','Xinhua, agencia estatal')}</div>`+src('Fuente: NBC News')],
+[76,`<div class=l data-a=76>Tres señales</div><div class=row>${sig(78,1,'Si Cuba responde','La línea roja: Washington no prevé más ataques, salvo represalia',80)}${sig(82,2,'Si hay conversación','Trump dice que Rubio habla con La Habana. Cuba no lo confirma',84)}${sig(87,3,'Las pruebas','¿Habrá imágenes verificadas de los drones?',89)}</div>`],
+[91,`<div class=row><div class="col line" data-a=91><div class="m y">Qué sabemos</div><div class=m data-a=92>Hubo un ataque en el puerto de La Habana</div></div><div class="col line" data-a=93><div class="m d">Qué no sabemos</div><div class=m data-a=94>Si hay víctimas</div><div class=m data-a=94 data-o=1.2>Cuánto se destruyó</div><div class=m data-a=94 data-o=2.4>Si la amenaza era real</div></div></div>`],
+[95,`<div class=m data-a=95>Antes de reenviar ese audio</div><div class=l data-a=96 data-o=2><span class=y>¿Quién</span> lo dice?</div><div class=l data-a=96 data-o=3.4><span class=y>¿A qué hora</span> lo dijo?</div><div class=s data-a=97>Un rumor también hace daño</div>`],
+[98,`<div class=s data-a=98>Cuéntame en los comentarios</div><div class=l data-a=99>¿Esto termina aquí,<br>o <span class=y>apenas empieza</span>?</div>`],
+[100,`<div style="display:flex;gap:60px;align-items:center" data-a=100>${logo(220)}<div><div class=l>Suscríbete</div><div class=s>Lo seguimos paso a paso</div></div></div><div class=s data-a=101>Las fuentes están en la descripción</div>`]];
+const root=document.getElementById('root');scenes.forEach((s,i)=>{const e=document.createElement('div');e.className='sc';e.innerHTML=s[1];root.append(e);s.el=e;s.t=S[s[0]]-(i?.12:0)});
+scenes.forEach((s,i)=>s.end=i<scenes.length-1?scenes[i+1].t:T.total+1);
+const ease=x=>{x=Math.max(0,Math.min(1,x));return 1-Math.pow(1-x,3)};
+window.seek=t=>{for(const s of scenes){const on=t>=s.t&&t<s.end;s.el.style.display=on?'flex':'none';if(!on)continue;
+ document.body.style.background=s[2]==='dark'?'#050b12':'#0d1b2a';
+ s.el.querySelectorAll('[data-a]').forEach(e=>{const a=S[+e.dataset.a]+(+e.dataset.o||0)-.1,z=e.dataset.z!=null?S[+e.dataset.z]:1e9,k=t<=.05&&s===scenes[0]&&e.dataset.a=='0'?1:ease((t-a)/.4);e.style.opacity=t>=z?0:k;e.style.transform=`translateY(${(1-k)*28}px)`});
+ s.el.querySelectorAll('[data-g]').forEach(e=>e.style.transform=`scaleX(${ease((t-S[+e.dataset.g])/1.1)})`);
+ s.el.querySelectorAll('[data-zoom]').forEach(e=>{const[a,b]=e.dataset.zoom.split(',').map(Number),p=(t-s.t)/(s.end-s.t),z=a+(b-a)*(p*p*(3-2*p));e.firstChild.setAttribute('transform',`translate(1130 400) scale(${z}) translate(${-M.hav[0]} ${-M.hav[1]})`);const q=((t-s.t)%1.6)/1.6,c=e.querySelector('.ping');c.setAttribute('r',10+q*60);c.style.opacity=1-q})}
+ document.getElementById('bg').style.transform=`translateX(${-60+t*.35}px) scale(1.12)`;document.getElementById('pr').style.width=(t/T.total*100)+'%'};
+window.starts=scenes.map(s=>[s.t,s.end]);
+</script>
