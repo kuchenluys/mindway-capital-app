@@ -25,6 +25,7 @@ Luis lo pidió para todos los trabajos, sin que tenga que repetirlo:
 | Lugares | `calle` `:2` (La Habana con lluvia) · `capitolio` `:2` · `refineria` `:2` · `barco` `:2` · `apagon` (ciudad que se queda sin luz) |
 | Mapas | `mapa` `:2` (Cuba) · `planeta` `:2` (satélite) |
 | Política | `banderas` `:2` (EE. UU. y Cuba) · `podio` `:2` (micrófonos, sin personas) |
+| Pruebas y diálogo | `fotos` `:2` (fotos borrosas con signo de interrogación y lupa) · `telefono` `:2` (rojo, descolgado) |
 
 ## Pasos
 1. Copia `motor/` a una carpeta de trabajo y ahí corre `npm i three@0.170`. Necesita Playwright con Chromium, ffmpeg y python3 con numpy.
@@ -60,8 +61,27 @@ Con Higgsfield: `search_sound_effects` y `download_sound_effect`. No gastó cré
 | prensa.mp3 | d9fc7b7b-bd7f-4e68-983b-20cbebdceaa1 |
 | radar.mp3 | 5a7bdd15-359e-429d-b935-9677d49aadfa |
 | tension.mp3 | 9aa5c7ef-f4c1-4a01-951a-0c95b180af8c |
+| tono.mp3 (telefono) | 86fbb1b5-4dcb-4c7c-9c97-5a52374e475a |
+| foto.mp3 (fotos) | 8270b0db-25d7-4aa3-b6ce-fa576cd96190 |
+| golpe.mp3 (acentos) | d106e784-e06e-4673-ae48-a36e145a715d |
 
 Baja solo los que uses. `mezcla.py` corta `explosion.mp3` en sus cuatro estallidos; si cambias esa grabación, ajusta `GOLPES`.
+
+## OpenMontage: úsalo en todos los trabajos (Luis, 28 dic 2026)
+Proyecto abierto y gratis: https://github.com/calesthio/OpenMontage. En la nube pide lectura con `add_repo` y clónalo; no copies su código aquí (licencia AGPL), solo llámalo. `motor/openmontage.py` trae lo que sirve:
+1. Entorno: `python3 -m venv om-venv && om-venv/bin/pip install faster-whisper "av<17" piper-tts pyyaml pydantic jsonschema python-dotenv pillow numpy requests` (sin `av<17` la transcripción falla).
+2. **Voz principal: Jorge** (Luis, 28 dic 2026): `om-venv/bin/python openmontage.py jorge guion.txt voz-1.mp3`. Es `es-MX-JorgeNeural` con edge-tts (+4%, -2Hz); no gasta créditos y funciona en la nube. Agrega `edge-tts` al `pip install`. Es una vía no oficial de Microsoft y no hay permiso claro para videos con ganancias: antes de monetizar, avísale. Si falla, no cambies de voz: díselo.
+   Piper queda de reserva hasta que Luis la escuche y la apruebe: `openmontage.py voz guion.txt voz-1.mp3 [voz]` (`es_MX-ald-medium` México, `es_ES-davefx-medium` España).
+3. **Tiempo exacto de cada palabra:** `openmontage.py palabras voz-1.mp3` y luego `corto/palabras.py`. También comprueba que la voz diga todo el guion.
+4. **Control de calidad:** `openmontage.py revisar video.mp4 1080 1920`; mira los cuadros de `qa/`.
+Sus proveedores de paga (video, voz, música) piden clave y cobran: no los uses sin el sí de Luis.
+
+## Short vertical (1080x1920)
+1. Copia `motor/` a la carpeta de trabajo. Escribe `guion.txt` (60 s son unos 1,000 caracteres), graba `voz-1.mp3` y crea `palabras.json` con el paso de arriba.
+2. `escenas.json`: `[["explosion",0,4.56],["podio",4.56,3.8,[1.1]]]` = escena, inicio, duración y golpes graves opcionales. Haz coincidir los cortes con las frases; de 2 a 4.5 segundos por toma.
+3. Cambia la lista `T` de `corto/textos.js` (la que está es el ejemplo de Cuba): inicio, fin, titular, tamaño, etiqueta y fuente. Las zonas de botones de YouTube ya quedan libres.
+4. `bash corto/corto.sh salida.mp4`, en segundo plano: unos 20 minutos por minuto de video. Conserva las tomas terminadas.
+5. Encuadre de cada toma: tabla `ENC` en `cine.js` (apertura, derecha, arriba). Para fotos de prueba: `CINE_FORMATO=vertical node cine-render.js foto ...`.
 
 ## Escena nueva
 Agrega una función a `E` en `cine.js` con el mismo estilo: devuelve `{s,cam,k,pinta(t,d,v)}`, sin `Math.random()` (usa `rnd(i)`), y suma su sonido en `mezcla.py`. Qué la hace ver de cine:

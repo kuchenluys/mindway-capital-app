@@ -10,7 +10,7 @@ Responde en **español**, corto. Luis se satura con mucho texto: di qué hiciste
 ## Datos fijos (no volver a preguntar)
 - Canal: **ENIG-MASS**, `@ENIG-MASS` (doble S), ID `UCKD5BrF5oYOjvnPNdtnsOMQ`. No es `@ENIG-MAS`, ni Kuchenluis, ni ENAGENA-2.
 - Programa: "Lo Confirmado". Formato: horizontal 1920x1080, unos 5 minutos, voz de IA en español.
-- Voz aprobada: Diego, ElevenLabs `voice_id` `dF1Qg3iMRirscWEMtEKb`, modelo `eleven_v4`.
+- Voz: **Jorge**, `es-MX-JorgeNeural` con edge-tts (gratis; ver OpenMontage en la skill `cinematografia`). Voz anterior: Diego, ElevenLabs `dF1Qg3iMRirscWEMtEKb`.
 - Colores: fondo `#0d1b2a`, amarillo `#ffb703`, blanco `#f6f4ee`. Letra Inter.
 - PC de Luis: `kuchen10`. Archivos listos en `C:\Users\dared\Videos\ENIG-MASS\`. Zona horaria: centro de México (GMT-6).
 - Tema: noticias mundiales impactantes; por ahora, seguimiento de Cuba.
@@ -27,8 +27,8 @@ Responde en **español**, corto. Luis se satura con mucho texto: di qué hiciste
 
 ## Pasos
 1. **Investiga** en varias fuentes y revisa qué cambió desde el último video (`plantilla/guion.txt` es el video 1, del 28 dic 2026).
-2. **Escribe** título, texto de miniatura y guion. Revisa los créditos de voz antes de generar: un video de 5 minutos gasta unos 5,200 caracteres y el plan gratis de ElevenLabs da 10,000 al mes.
-3. **Voz:** una generación por parte del guion; guarda `voz-1.mp3`, `voz-2.mp3`...
+2. **Escribe** título, texto de miniatura y guion. Un video de 5 minutos son unos 5,200 caracteres. Para un Short, sigue "Short vertical" de la skill `cinematografia`.
+3. **Voz:** una grabación por parte del guion; guarda `voz-1.mp3`, `voz-2.mp3`...
 4. **Video:** copia a una misma carpeta de trabajo `plantilla/` y el `motor/` de la skill `cinematografia` (ahí están las escenas, los mapas y el sonido; léela). Cambia `guion.txt`, las frases de `marks` y el número de partes en `align.py`, y las escenas de `video.html`.
    - `python3 align.py` crea `tiempos.json`.
    - **Todo el video va en estilo cinematográfico** (Luis, 28 dic 2026: "todo lo de la noticia represéntalo así"). Escenas 3D hechas con código en `cine.js`; cambia de escena o de cámara cada 4 a 7 segundos. `:2` y `:3` son otras cámaras:
@@ -43,7 +43,7 @@ Responde en **español**, corto. Luis se satura con mucho texto: di qué hiciste
    - `map.mjs` rehace `map.json` para otro país (necesita d3-geo, topojson-client y world-atlas).
    - `gen.js` hace la miniatura (1280x720, menos de 2 MB).
 5. **Revisa** imágenes, audio y subtítulos, y vuelve a comprobar la noticia. Si un dato central no tiene dos fuentes confiables, no publiques: avisa.
-6. **Sube** (abajo) y da enlace, visibilidad y hora.
+6. **Con su sí, sube** (abajo) y da enlace, visibilidad y hora.
 
 ## Subir a YouTube
 Usa lo primero que funcione. No le pidas pasos a Luis sin haberlo intentado antes.
@@ -57,6 +57,9 @@ Con PowerShell:
 - Botones: `InvokePattern`. Opciones: `SelectionItemPattern.Select()`.
 - Cuadro "Abrir" de Windows: campo de clase `Edit` con id `1148` (mensaje WM_SETTEXT) y botón id `1` (BM_CLICK).
 - Título, descripción, fecha y hora: comprueba que Chrome esté al frente y el campo tenga el foco; luego Ctrl+A y pegar. Devuelve el portapapeles como estaba.
+- Para llevar el video a su PC desde la nube: `vidiq_video_upload` con `localFile`, y luego `curl.exe` en la PC con el `videoUrl`; compara el hash.
+- Después de elegir el archivo, espera hasta 30 segundos y lee otra vez antes de repetir: la página tarda en cambiar.
+- Comprueba que quedó público pidiendo `https://www.youtube.com/oembed?format=json&url=...` sin cuenta.
 - PowerShell no distingue mayúsculas: `$t` pisa a `$T`. Escribe `([char]243)` entre paréntesis dentro de listas de argumentos.
 - Acentos en la descripción: lee el archivo como UTF-8.
 - Si su PC rechaza un comando, no lo disfraces para que pase: dilo y busca otro camino permitido.
@@ -73,9 +76,10 @@ Lista antes de guardar:
 
 Para programar: `https://studio.youtube.com/video/ID/edit` → Visibilidad → Programar → fecha (`28 dic 2026`) y hora (`4:55 a.m.`) → Listo → Guardar. Comprueba que diga "Programado".
 
-**Permiso permanente (28 dic 2026):** Luis pidió crear, editar y subir en automático en ENIG-MASS, sin un sí por video. Vale solo para este canal y para los créditos que ya tenga: no compres créditos ni cambies planes. Avísale siempre con enlace y hora de salida para que pueda pararlo.
+**Antes de subir CADA video, pide su sí** (regla nueva de Luis, 28 dic 2026; reemplaza el permiso permanente). Investiga, crea y arregla sin preguntar, pero no subas, programes ni publiques sin su sí a ese video en el chat. No compres créditos ni cambies planes.
 
 ## Historial
 | # | Fecha | Título | Enlace |
 |---|---|---|---|
 | 1 | 28 dic 2026, 4:55 a.m. | Trump dice que lanzó 32 bombas sobre La Habana. ¿Y las pruebas? | https://youtu.be/la4BBwzT-L0 |
+| 2 | 28 dic 2026, 11:51 a.m. (Short) | ¿Cuba iba a atacar a Estados Unidos? Esto respondió Trump #Shorts | https://youtube.com/shorts/fbSYG6JzbLo |

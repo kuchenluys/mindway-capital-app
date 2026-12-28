@@ -2,7 +2,7 @@
 # Uso: python3 mezcla.py escenas.json carpeta_fx salida.wav     escenas.json = [["explosion",0,6],...] (lo crea `node render.js cine`)
 # carpeta_fx: explosion explosion2 jet dron lluvia mar sirena gas apagon prensa radar tension viento (.mp3). Si falta una, esa escena queda solo con la tensión.
 import json,sys,os,subprocess,wave,numpy as np
-SR=48000;E=json.load(open(sys.argv[1]));FX=sys.argv[2];T=max(a+d for _,a,d in E)+.6;N=int(T*SR);Y=np.zeros((N,2));seco=np.zeros((N,2));faltan=set()
+SR=48000;E=json.load(open(sys.argv[1]));FX=sys.argv[2];T=max(e[1]+e[2] for e in E)+.6;N=int(T*SR);Y=np.zeros((N,2));seco=np.zeros((N,2));faltan=set()
 def lee(n,c={}):
     if n not in c:
         p=f'{FX}/{n}.mp3'
@@ -21,7 +21,8 @@ def pon(n,t,d,db,ini=0,ent=.15,sal=.5,eco=0,pan=0):
 pon('tension',0,T,-27,ini=2,ent=1.5,sal=1.2)
 GOLPES=((0,2.6),(7.2,3.0),(11.45,2.6),(14.75,3.2)) # estallidos dentro de explosion.mp3: (inicio, duración)
 g=0;ant=None
-for n,a,d in E:
+for n,a,d,*mas in E:
+    for h in(mas[0] if mas else[]):pon('golpe',a+h,3.6,-22,ent=.002,sal=1.6,eco=.2) # golpes graves opcionales: ["podio",9,4,[1.1]]
     b,q=n.split(':')[0],1.0 # q: la cola se mete un poco en la escena siguiente para que el corte no se oiga
     if b=='explosion':
         for t0,db,pan in((.55,-20,0),(1.75,-25,-.45),(2.5,-23,.45)):
@@ -36,6 +37,9 @@ for n,a,d in E:
     elif b=='apagon':pon('apagon',a+1.25,3.7,-24,ent=.005,sal=1.2,eco=.4)
     elif b=='calle':pon('lluvia',a-.4,d+.4+q,-24,ini=62 if d<20 else 0,ent=.6,sal=1.2)
     elif b=='podio':pon('prensa',a,d+.4,-27,ini=.2,sal=.5,eco=.25)
+    elif b=='fotos':
+        for i in range(0 if n.endswith(':2')else 5):pon('foto',a+max(0,i*.3-.05),.9,-25,ent=.002,sal=.3,pan=(-.3,.3,-.2,.3,0)[i])
+    elif b=='telefono':pon('tono',a+.1,d-.1,-33 if n.endswith(':2')else-37,ent=.1,sal=.3,eco=.2)
     elif b in('banderas','capitolio'):pon('viento',a-.2,d+.2+.6,-27,ent=.4,sal=.8)
     ant=b
 # eco natural: espacio abierto, con menos brillo a lo lejos
