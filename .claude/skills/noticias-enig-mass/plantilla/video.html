@@ -12,9 +12,13 @@
 .bar{height:120px;background:#ffb703;transform-origin:left}.track{background:#23364a;height:120px;width:100%}
 .map{position:absolute;inset:0}.map svg{width:100%;height:100%}
 .box{width:170px;height:170px;background:#ffb703}.num{font-size:110px;font-weight:800;color:#ffb703;line-height:1}
+.arte{position:absolute;inset:0;width:1920px;height:1080px}.arte~*{z-index:1}.nota{position:absolute;z-index:3!important;right:130px;bottom:58px;font-size:28px;font-weight:600;color:#f6f4ee;background:rgba(5,11,18,.72);padding:8px 18px}
+.arte~.tag.a,.arte~.tag.n{background:#0d1b2a}
+.franja{position:absolute;left:0;right:0;bottom:0;padding:120px 130px 120px;background:linear-gradient(transparent,rgba(5,11,18,.72) 60%)}#lg{z-index:2}
 </style><svg id=bg viewBox="0 0 1920 1080"><path id=wp></path></svg><div id=root></div>
 <div id=lg><svg width=52 height=52 viewBox="0 0 100 100"><circle cx=50 cy=50 r=46 fill="#ffb703"/><path d="M29 52 L44 67 L72 35" fill=none stroke="#0d1b2a" stroke-width=12 stroke-linecap=round stroke-linejoin=round /></svg>Lo Confirmado</div><div id=pr></div>
 <script>
+__ARTE__
 const M=__MAP__,T=__T__;const S=T.s.map(x=>x.start);document.getElementById('wp').setAttribute('d',M.world);
 const tag=(k,at,to)=>`<div class="tag ${k}" data-a=${at} ${to!=null?`data-z=${to}`:''}>${{c:'Confirmado',a:'Se afirma',n:'No se sabe'}[k]}</div>`;
 const src=t=>`<div class=src>${t}</div>`;
@@ -61,6 +65,7 @@ const root=document.getElementById('root');scenes.forEach((s,i)=>{const e=docume
 scenes.forEach((s,i)=>s.end=i<scenes.length-1?scenes[i+1].t:T.total+1);
 const ease=x=>{x=Math.max(0,Math.min(1,x));return 1-Math.pow(1-x,3)};
 window.seek=t=>{for(const s of scenes){const on=t>=s.t&&t<s.end;s.el.style.display=on?'flex':'none';if(!on)continue;
+ pintarArte(s.el,t-s.t,s.end-s.t);
  document.body.style.background=s[2]==='dark'?'#050b12':'#0d1b2a';
  s.el.querySelectorAll('[data-a]').forEach(e=>{const a=S[+e.dataset.a]+(+e.dataset.o||0)-.1,z=e.dataset.z!=null?S[+e.dataset.z]:1e9,k=t<=.05&&s===scenes[0]&&e.dataset.a=='0'?1:ease((t-a)/.4);e.style.opacity=t>=z?0:k;e.style.transform=`translateY(${(1-k)*28}px)`});
  s.el.querySelectorAll('[data-g]').forEach(e=>e.style.transform=`scaleX(${ease((t-S[+e.dataset.g])/1.1)})`);

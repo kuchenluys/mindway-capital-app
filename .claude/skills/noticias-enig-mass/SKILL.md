@@ -18,7 +18,8 @@ Responde en **español**, corto. Luis se satura con mucho texto: di qué hiciste
 ## Reglas editoriales
 - Cada dato con su fuente ("según NBC"). Separa: confirmado, se afirma, no se sabe.
 - No des víctimas ni daños sin confirmar. No copies artículos.
-- Nada de imágenes realistas hechas con IA de ataques o personas reales. Usa mapas, texto y gráficos.
+- Nada de imágenes realistas hechas con IA de ataques o personas reales. Usa ilustraciones animadas hechas con código, mapas, texto y gráficos.
+- Toda ilustración lleva su aviso en pantalla (`arte()` ya lo pone) y va con la etiqueta que toque. Dibujar algo no lo confirma: si los drones solo se afirman, pon "Se afirma".
 - Título y miniatura con gancho fuerte, pero que el video lo cumpla. Título de 100 caracteres máximo.
 - Di la fecha de la información. Vuelve a revisar la noticia justo antes de publicar.
 
@@ -30,6 +31,9 @@ Responde en **español**, corto. Luis se satura con mucho texto: di qué hiciste
    - `python3 align.py` crea `tiempos.json`.
    - `node render.js check` guarda una imagen por escena en `chk/`: míralas todas.
    - `node render.js render INICIO FIN segN.mp4` (cuadros, 25 por segundo). Une los segmentos y la voz con ffmpeg (0.55 s de pausa entre partes).
+   - **Ilustraciones (Luis las pidió en todos los videos):** explosiones, jets, drones y lo que cuente la noticia, animado con código en `arte.js`. Usa al menos una cada 30 a 40 segundos, sobre todo al inicio. Escenas: `jets`, `drones`, `explosion`, `radar`, `apagon`.
+     En `video.html`: `[31, arte('drones')+tag('a',31)+`<div class=franja><div class=l data-a=31>Drones de ataque</div></div>`]`.
+     Si la noticia necesita otra cosa (barco, tanque, edificio), agrega una función nueva a `Arte` con el mismo estilo: `nombre(c,t,d)`, sin `Math.random()`. `node demo-arte.js` hace una muestra de todas.
    - `map.mjs` rehace `map.json` para otro país (necesita d3-geo, topojson-client y world-atlas).
    - `gen.js` hace la miniatura (1280x720, menos de 2 MB).
 5. **Revisa** imágenes, audio y subtítulos, y vuelve a comprobar la noticia. Si un dato central no tiene dos fuentes confiables, no publiques: avisa.
