@@ -12,14 +12,11 @@ def ok(r):
     return r.data
 m,a=sys.argv[1],sys.argv[2:]
 if m=='jorge':
-    import certifi,asyncio
-    ca='/root/.ccr/ca-bundle.crt' # certificados del proxy de la nube
-    if os.path.exists(ca):certifi.where=lambda:ca
-    import edge_tts
-    px=os.environ.get('HTTPS_PROXY')or os.environ.get('https_proxy')
-    asyncio.run(edge_tts.Communicate(open(a[0],encoding='utf-8').read(),'es-MX-JorgeNeural',rate='+4%',pitch='-2Hz',proxy=px).save('voz-cruda.mp3'))
-    if os.path.getsize('voz-cruda.mp3')<1000:sys.exit('ERROR: Jorge no respondió. Avísale a Luis; no cambies de voz.')
-    subprocess.run(['ffmpeg','-y','-loglevel','error','-i','voz-cruda.mp3','-af','loudnorm=I=-16:TP=-1.5','-ar','48000','-b:a','192k',a[1]],check=True);print('LISTO',a[1])
+    from jorge import voz
+    bien=voz(open(a[0],encoding='utf-8').read(),'voz-cruda.mp3')
+    subprocess.run(['ffmpeg','-y','-loglevel','error','-i','voz-cruda.mp3','-af','loudnorm=I=-16:TP=-1.5','-ar','48000','-b:a','192k',a[1]],check=True)
+    if not bien:sys.exit('REVISA: quedó alguna palabra mal; cambia un poco esa frase y repite')
+    print('LISTO',a[1])
 elif m=='voz':
     from tools.audio.piper_tts import PiperTTS
     v=a[2]if len(a)>2 else'es_MX-ald-medium';D=os.path.abspath('voces');os.makedirs(D,exist_ok=True)
