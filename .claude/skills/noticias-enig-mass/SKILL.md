@@ -23,6 +23,8 @@ Responde en **español**, corto. Luis se satura con mucho texto: di qué hiciste
 - Título y miniatura con gancho fuerte, pero que el video lo cumpla. Título de 100 caracteres máximo.
 - Di la fecha de la información. Vuelve a revisar la noticia justo antes de publicar.
 
+**Lleva cada video lo más lejos posible** (regla de Luis, detallada en la skill `cinematografia`): critícalo y mejóralo tú solo antes de entregarlo, sin gastar créditos de más ni exagerar los hechos.
+
 ## Pasos
 1. **Investiga** en varias fuentes y revisa qué cambió desde el último video (`plantilla/guion.txt` es el video 1, del 28 dic 2026).
 2. **Escribe** título, texto de miniatura y guion. Revisa los créditos de voz antes de generar: un video de 5 minutos gasta unos 5,200 caracteres y el plan gratis de ElevenLabs da 10,000 al mes.

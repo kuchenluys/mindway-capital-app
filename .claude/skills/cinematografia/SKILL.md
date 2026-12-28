@@ -7,6 +7,15 @@ description: Crea videos con estilo de cine usando escenas 3D hechas con código
 
 Responde a Luis en español, corto y paso a paso. Las imágenes no gastan créditos: se calculan con código.
 
+## Regla principal: llévalo siempre lo más lejos posible
+Luis lo pidió para todos los trabajos, sin que tenga que repetirlo:
+- No entregues la primera versión. Haz al menos dos rondas de crítica y arreglo: imagen, movimiento, sonido, ritmo y textos. Sigue mientras encuentres un defecto que se note.
+- En cada ronda pregúntate qué lo haría verse más de cine y hazlo: mejor luz, otra cámara, más detalle, una escena nueva hecha para esa historia en vez de repetir siempre las mismas.
+- Compáralo con el último trabajo entregado: tiene que quedar igual o mejor.
+- Si una mejora sirve para otros videos, guárdala en `motor/` y en esta skill.
+- Llegar lejos es calidad, no gasto: usa solo los créditos autorizados, no inventes datos y respeta los límites de abajo.
+- Al entregar, dile en pocas líneas qué mejoraste y qué no pudiste comprobar.
+
 ## Escenas (motor/cine.js)
 `:2` y `:3` son otras cámaras de la misma escena.
 
