@@ -24,7 +24,7 @@ Responde en **español**, corto. Luis se satura con mucho texto: di qué hiciste
 
 ## Pasos
 1. **Investiga** en varias fuentes y revisa qué cambió desde el último video (`plantilla/guion.txt` es el video 1, del 28 dic 2026).
-2. **Propón** título, texto de miniatura y guion. **Espera su sí** antes de gastar créditos de voz.
+2. **Escribe** título, texto de miniatura y guion. Revisa los créditos de voz antes de generar: un video de 5 minutos gasta unos 5,200 caracteres y el plan gratis de ElevenLabs da 10,000 al mes.
 3. **Voz:** una generación por parte del guion; guarda `voz-1.mp3`, `voz-2.mp3`...
 4. **Video:** copia `plantilla/` a una carpeta de trabajo. Cambia `guion.txt`, las frases de `marks` y el número de partes en `align.py`, y las escenas de `video.html`.
    - `python3 align.py` crea `tiempos.json`.
@@ -32,7 +32,7 @@ Responde en **español**, corto. Luis se satura con mucho texto: di qué hiciste
    - `node render.js render INICIO FIN segN.mp4` (cuadros, 25 por segundo). Une los segmentos y la voz con ffmpeg (0.55 s de pausa entre partes).
    - `map.mjs` rehace `map.json` para otro país (necesita d3-geo, topojson-client y world-atlas).
    - `gen.js` hace la miniatura (1280x720, menos de 2 MB).
-5. **Entrega** el video y espera su sí a: video, título, descripción y hora.
+5. **Revisa** imágenes, audio y subtítulos, y vuelve a comprobar la noticia. Si un dato central no tiene dos fuentes confiables, no publiques: avisa.
 6. **Sube** (abajo) y da enlace, visibilidad y hora.
 
 ## Subir a YouTube
@@ -59,11 +59,11 @@ Lista antes de guardar:
 - [ ] No es para niños
 - [ ] Uso de IA: Sí
 - [ ] Subtítulos en español
-- [ ] Visibilidad: privado, o programado a la hora que Luis dijo
+- [ ] Visibilidad: programado, una hora después de subirlo o a la hora que Luis dijo
 
 Para programar: `https://studio.youtube.com/video/ID/edit` → Visibilidad → Programar → fecha (`28 dic 2026`) y hora (`4:55 a.m.`) → Listo → Guardar. Comprueba que diga "Programado".
 
-**Nunca publiques ni programes sin su sí a ese video.** El sí de un video no sirve para el siguiente.
+**Permiso permanente (28 dic 2026):** Luis pidió crear, editar y subir en automático en ENIG-MASS, sin un sí por video. Vale solo para este canal y para los créditos que ya tenga: no compres créditos ni cambies planes. Avísale siempre con enlace y hora de salida para que pueda pararlo.
 
 ## Historial
 | # | Fecha | Título | Enlace |
