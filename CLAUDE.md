@@ -19,6 +19,7 @@
 
 - Logo de Mindway (`frontend/public/mindway-logo.png`, componente `Logo`): gráfico rojo; las ondas son sus iniciales **LM** simulando un fractal del mercado. Reemplazó al 💎. Idea futura: darle efecto más 3D/llamativo.
 - Herramientas de IA (del reel de ivanvazquez_dev): Ponytail está en `.claude/skills/ponytail`. SkillSpector, Agent Reach, claude-mem y FreeLLMAPI se instalan en su PC con `INSTALAR-HERRAMIENTAS-IA.bat` (versiones fijas; falta que lo pruebe en Windows). FreeLLMAPI es solo uso personal: no conectarlo a Mindway. Agent Reach: no iniciar sesión con sus cuentas principales.
+- Skill `cinematografia`: motor de escenas 3D con código y sonido real para cualquier video. Le encantó la imagen; el sonido sintético no. La usa también `noticias-enig-mass`.
 
 ## Pendientes
 1. Servicios reales de CamGen: hoy hay 3 de ejemplo ("por definir") en `frontend/src/pages/CamGen.tsx`. Preguntarle cuáles son.
@@ -28,3 +29,4 @@
 5. Páginas que aún usan datos de ejemplo: Dashboard, Cursos, Comunidad, Planes, Analytics, Contenido.
 6. CamGen: agregar una sección nueva de **creación con IA** (monetizar y automatizar canales de YouTube, publicidad, planos, etc.), separada de "Inversiones con IA" (que queda para trading). Le gustó cómo se ve la página de CamGen.
 7. Proyecto aparte (no es parte de esta app): automatizar su canal de YouTube de figuras/personajes hechos con IA (guion → imágenes → edición → subida programada, con su revisión antes de publicar). Lo retoma diciendo "empecemos con lo de YouTube".
+8. Canal de noticias **ENIG-MASS** (YouTube, programa "Lo Confirmado"): videos largos de noticias mundiales impactantes, con seguimiento de Cuba por ahora. Todo está en la skill `noticias-enig-mass`; úsala siempre que escriba algo de ENIG-MASS, Cuba, noticias, videos o sonidos, junto con `enig-mass-sin-trabas` y `cinematografia`. Se empieza con "crea el siguiente video de enigmas" o "CamGen, genera el video de enigmas", en cualquier chat; la tarea de cada 3 horas está en pausa. Nunca entregar un video sin sonido ni subir ninguno sin su sí a ese video.
