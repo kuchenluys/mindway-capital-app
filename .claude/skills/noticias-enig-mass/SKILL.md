@@ -18,8 +18,8 @@ Responde en **español**, corto. Luis se satura con mucho texto: di qué hiciste
 ## Reglas editoriales
 - Cada dato con su fuente ("según NBC"). Separa: confirmado, se afirma, no se sabe.
 - No des víctimas ni daños sin confirmar. No copies artículos.
-- Nada de imágenes realistas hechas con IA de ataques o personas reales. Usa ilustraciones animadas hechas con código, mapas, texto y gráficos.
-- Toda ilustración lleva su aviso en pantalla (`arte()` ya lo pone) y va con la etiqueta que toque. Dibujar algo no lo confirma: si los drones solo se afirman, pon "Se afirma".
+- Nada de imágenes realistas hechas con IA de ataques o personas reales. Usa las escenas cinematográficas hechas con código, mapas, texto y gráficos.
+- Toda ilustración lleva su aviso en pantalla (`cine()` ya lo pone; no lo quites ni lo hagas más chico: las escenas se ven muy reales) y va con la etiqueta que toque. Dibujar algo no lo confirma: si los drones solo se afirman, pon "Se afirma".
 - Título y miniatura con gancho fuerte, pero que el video lo cumpla. Título de 100 caracteres máximo.
 - Di la fecha de la información. Vuelve a revisar la noticia justo antes de publicar.
 
@@ -29,11 +29,15 @@ Responde en **español**, corto. Luis se satura con mucho texto: di qué hiciste
 3. **Voz:** una generación por parte del guion; guarda `voz-1.mp3`, `voz-2.mp3`...
 4. **Video:** copia `plantilla/` a una carpeta de trabajo. Cambia `guion.txt`, las frases de `marks` y el número de partes en `align.py`, y las escenas de `video.html`.
    - `python3 align.py` crea `tiempos.json`.
-   - `node render.js check` guarda una imagen por escena en `chk/`: míralas todas.
+   - **Todo el video va en estilo cinematográfico** (Luis, 28 dic 2026: "todo lo de la noticia represéntalo así"). Escenas 3D hechas con código en `cine.js`; cambia de escena o de cámara cada 4 a 7 segundos. `:2` y `:3` son otras cámaras:
+     `explosion` `explosion:2` · `jets` `:2` `:3` · `drones` `:2` `:3` · `radar` `:2` · `apagon` · `mapa` `:2` (Cuba) · `planeta` `:2` (satélite) · `barco` `:2` · `refineria` `:2` · `calle` `:2` (La Habana con lluvia) · `capitolio` `:2` (gobierno) · `banderas` `:2` (EE. UU. y Cuba) · `podio` `:2` (declaraciones, sin personas).
+     En `video.html`: `[31, cine('drones:2')+tag('a',31)+`<div class=franja><div class=l data-a=31>Drones de ataque</div></div>`]`. Para poner cifras o mucho texto encima: `cine('mapa',1)` oscurece el fondo.
+     Si la noticia necesita otra cosa, agrega una escena a `E` en `cine.js` con el mismo estilo (sin `Math.random()`) y revísala: `node cine-render.js foto ESCENA SEGUNDO DURACION x.jpg`.
+   - Instala `npm i three@0.170` en la carpeta de trabajo.
+   - `node render.js cine` calcula las escenas (unos 2 a 3 cuadros por segundo: un video de 5 minutos tarda cerca de una hora). Córrelo en segundo plano; si se corta, repítelo y solo hace lo que falta.
+   - `node render.js check` guarda una imagen por escena en `chk/`: míralas todas, critícalas y corrige antes de seguir.
    - `node render.js render INICIO FIN segN.mp4` (cuadros, 25 por segundo). Une los segmentos y la voz con ffmpeg (0.55 s de pausa entre partes).
-   - **Ilustraciones (Luis las pidió en todos los videos):** explosiones, jets, drones y lo que cuente la noticia, animado con código en `arte.js`. Usa al menos una cada 30 a 40 segundos, sobre todo al inicio. Escenas: `jets`, `drones`, `explosion`, `radar`, `apagon`.
-     En `video.html`: `[31, arte('drones')+tag('a',31)+`<div class=franja><div class=l data-a=31>Drones de ataque</div></div>`]`.
-     Si la noticia necesita otra cosa (barco, tanque, edificio), agrega una función nueva a `Arte` con el mismo estilo: `nombre(c,t,d)`, sin `Math.random()`. `node demo-arte.js` hace una muestra de todas.
+   - **Sonido:** `python3 sonido.py escenas.json fondo.wav` (necesita numpy) hace explosiones, turbinas, drones, lluvia y tensión, todo con código. Mézclalo por debajo de la voz: `[fondo]volume=0.35[f];[f][voz]sidechaincompress=threshold=0.03:ratio=8:release=400[g];[voz][g]amix=inputs=2:normalize=0`. La voz siempre tiene que entenderse.
    - `map.mjs` rehace `map.json` para otro país (necesita d3-geo, topojson-client y world-atlas).
    - `gen.js` hace la miniatura (1280x720, menos de 2 MB).
 5. **Revisa** imágenes, audio y subtítulos, y vuelve a comprobar la noticia. Si un dato central no tiene dos fuentes confiables, no publiques: avisa.
