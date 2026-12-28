@@ -1,6 +1,6 @@
 ---
 name: noticias-enig-mass
-description: Crea, sube y programa videos largos de noticias mundiales impactantes para el canal de YouTube ENIG-MASS de Luis (programa "Lo Confirmado"), con seguimiento de Cuba por ahora. Úsalo siempre que Luis escriba algo de ENIG-MASS, Cuba, noticias, videos o sonidos, "Lo Confirmado", "súbelo al canal de noticias" o "crea el siguiente video de enigmas", sin que lo repita, y al correr la tarea programada de noticias.
+description: Crea, sube y programa videos largos de noticias mundiales impactantes para el canal de YouTube ENIG-MASS de Luis (programa "Lo Confirmado"), con seguimiento de Cuba por ahora. Úsalo siempre que Luis escriba algo de ENIG-MASS, Cuba, noticias, videos o sonidos, "Lo Confirmado", "súbelo al canal de noticias" "crea el siguiente video de enigmas" o "CamGen, genera el video de enigmas", sin que lo repita, y al correr la tarea programada de noticias.
 ---
 
 # Noticias para ENIG-MASS
@@ -8,7 +8,7 @@ description: Crea, sube y programa videos largos de noticias mundiales impactant
 Responde en **español**, corto. Luis se satura con mucho texto: di qué hiciste, qué falta y una sola pregunta.
 
 ## Acuerdos con Luis (28 dic 2026)
-- **"Crea el siguiente video de enigmas"**, en este chat o en uno nuevo, significa hacer todo sin más explicaciones: ver el historial y lo último del canal, investigar qué cambió, guion, voz de Jorge, escenas, sonido, miniatura, descripción y revisión. Entrégaselo y pregunta: "¿Lo subo a ENIG-MASS?".
+- **"Crea el siguiente video de enigmas"** o **"CamGen, genera el video de enigmas"** (CamGen es la unidad de IA de Mindway; aquí la frase va dirigida a ti), en este chat o en uno nuevo, significa hacer todo sin más explicaciones: ver el historial y lo último del canal, investigar qué cambió, guion, voz de Jorge, escenas, sonido, miniatura, descripción y revisión. Entrégaselo y pregunta: "¿Lo subo a ENIG-MASS?".
 - La tarea automática de cada 3 horas está en pausa desde el 28 dic 2026, a petición suya. No la actives sin que lo pida.
 - **Sonido:** usa siempre grabaciones profesionales de Higgsfield (`search_sound_effects` y `download_sound_effect`) en los momentos clave: explosiones, jets, reja y golpes graves. También cuando no haya créditos, porque esas descargas no gastaron el 28 dic 2026; compara el saldo antes y después. Completa lo demás, o todo si Higgsfield falla, con `fx_gratis.py`. No generes efectos ni música con créditos sin su sí al costo.
 - Después de subir un video, anótalo en el historial de abajo y guarda el cambio.
