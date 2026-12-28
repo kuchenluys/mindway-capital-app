@@ -1,0 +1,100 @@
+<!doctype html><meta charset=utf8><style>
+*{margin:0;box-sizing:border-box}body{width:1920px;height:1080px;overflow:hidden;background:#0d1b2a;color:#f6f4ee;font-family:'Inter Display',Inter;font-weight:600}
+#bg{position:absolute;inset:0;opacity:.07}#bg path{fill:#9fb3c8}
+.sc{position:absolute;inset:0;padding:190px 130px 150px;display:none;flex-direction:column;justify-content:center;gap:44px}
+.y{color:#ffb703}.d{color:#a9b8c8}.xl{font-size:330px;font-weight:800;line-height:.86;letter-spacing:-12px}.l{font-size:128px;font-weight:800;line-height:1.02;letter-spacing:-4px;text-wrap:balance}.m{font-size:72px;font-weight:700;line-height:1.14;letter-spacing:-1.5px;text-wrap:balance}.s{font-size:46px;font-weight:500;line-height:1.3;color:#c9d3df}
+.tag{position:absolute;left:130px;top:84px;font-size:36px;font-weight:700;padding:12px 26px}
+.tag.c{background:#ffb703;color:#0d1b2a}.tag.a{border:4px solid #ffb703;color:#ffb703}.tag.n{border:4px dashed #a9b8c8;color:#f6f4ee}
+.row{display:flex;gap:90px;align-items:stretch}.row>*{flex:1}.col{display:flex;flex-direction:column;gap:26px}.line{border-top:4px solid #33475c;padding-top:30px}
+.src{position:absolute;left:130px;bottom:58px;font-size:28px;font-weight:500;color:#8fa1b4}
+#lg{position:absolute;right:130px;top:84px;display:flex;gap:18px;align-items:center;font-size:36px;font-weight:700}
+#pr{position:absolute;left:0;bottom:0;height:10px;background:#ffb703}
+.bar{height:120px;background:#ffb703;transform-origin:left}.track{background:#23364a;height:120px;width:100%}
+.map{position:absolute;inset:0}.map svg{width:100%;height:100%}
+.box{width:170px;height:170px;background:#ffb703}.num{font-size:110px;font-weight:800;color:#ffb703;line-height:1}
+.arte{position:absolute;inset:0;width:1920px;height:1080px}.arte~*{z-index:1}.nota{position:absolute;z-index:3!important;right:130px;bottom:58px;font-size:32px;font-weight:600;color:#f6f4ee;background:rgba(5,11,18,.72);padding:8px 18px}
+.arte~.tag.a,.arte~.tag.n{background:#0d1b2a}
+.velo{position:absolute;inset:0;background:rgba(5,11,18,.66)}
+.franja{position:absolute;left:0;right:0;bottom:0;padding:120px 130px 120px;background:linear-gradient(transparent,rgba(5,11,18,.62) 35%,rgba(5,11,18,.9) 80%)}.franja .l{text-shadow:0 4px 26px rgba(5,11,18,.85)}#lg{z-index:2;background:rgba(5,11,18,.66);padding:10px 20px;right:110px;top:74px}
+</style><svg id=bg viewBox="0 0 1920 1080"><path id=wp></path></svg><div id=root></div>
+<div id=lg><svg width=52 height=52 viewBox="0 0 100 100"><circle cx=50 cy=50 r=46 fill="#ffb703"/><path d="M29 52 L44 67 L72 35" fill=none stroke="#0d1b2a" stroke-width=12 stroke-linecap=round stroke-linejoin=round /></svg>Lo Confirmado</div><div id=pr></div>
+<script>
+// Escena cinematográfica de fondo: explosion, jets, drones, radar, apagon, banderas, podio, barco, mapa. oscuro=1 para poner mucho texto encima.
+const cine=(n,oscuro)=>`<img class=arte data-cine=${n}>${oscuro?'<div class=velo></div>':''}<div class=nota>Ilustración hecha por computadora</div>`;
+const M=__MAP__,T=__T__;const S=T.s.map(x=>x.start);document.getElementById('wp').setAttribute('d',M.world);
+const tag=(k,at,to)=>`<div class="tag ${k}" data-a=${at} ${to!=null?`data-z=${to}`:''}>${{c:'Confirmado',a:'Se afirma',n:'No se sabe'}[k]}</div>`;
+const src=t=>`<div class=src>${t}</div>`;
+const map=(z,lab)=>`<div class=map><svg viewBox="0 0 1920 1080" data-zoom="${z}"><g><path d="${M.other}" fill="#1b2d40"/><path d="${M.usa}" fill="#23364a"/><path d="${M.cuba}" fill="#ffb703"/><circle class=ping cx=${M.hav[0]} cy=${M.hav[1]} r=20 fill=none stroke="#f6f4ee" stroke-width=3 /><circle cx=${M.hav[0]} cy=${M.hav[1]} r=9 fill="#f6f4ee"/></g></svg></div>${lab}`;
+const logo=s=>`<svg width=${s} height=${s} viewBox="0 0 100 100"><circle cx=50 cy=50 r=46 fill="#ffb703"/><path d="M29 52 L44 67 L72 35" fill=none stroke="#0d1b2a" stroke-width=12 stroke-linecap=round stroke-linejoin=round /></svg>`;
+const li=(at,a,b)=>`<div class=line data-a=${at}><div class=m>${a}</div>${b?`<div class=s style="margin-top:10px">${b}</div>`:''}</div>`;
+const sig=(at,n,a,b,bt)=>`<div class="line col" data-a=${at}><div class=num>${n}</div><div class=m>${a}</div><div class=s data-a=${bt}>${b}</div></div>`;
+const lab=(t,s)=>`<div style="position:absolute;left:130px;bottom:130px"><div class=l>${t}</div><div class=s style="font-size:52px;color:#f6f4ee">${s}</div></div>`;
+const fr=(at,t,s,z)=>`<div class=franja data-a=${at} ${z!=null?`data-z=${z}`:''}><div class=l>${t}</div>${s?`<div class=s style="margin-top:16px;color:#f6f4ee">${s}</div>`:''}</div>`;
+const scenes=[
+[0,cine('telefono')+tag('a',0)+fr(0,'Trump dice que <span class=y>sí hablaron</span>','Rubio y dirigentes cubanos, antes de las bombas')],
+[1,cine('podio')+tag('a',1)+fr(1,'Cuba dice que <span class=y>es mentira</span>','Bruno Rodríguez, canciller')],
+[3,cine('banderas:2')+fr(3,'Los dos no pueden<br>tener razón','',4)+fr(4,'<span class=y>¿Quién miente?</span>')],
+[5,cine('reja')+tag('c',6)+fr(6,'Cuba <span class=y>rompe</span> con<br>Estados Unidos')],
+[7,cine('planeta',1)+`<div style="display:flex;gap:70px;align-items:center" data-a=7>${logo(240)}<div class=l style="font-size:160px">Lo Confirmado</div></div>`],
+[8,cine('mapa')+fr(8,'28 de diciembre','La Habana, horas después del ataque')],
+[9,cine('podio:2')+tag('c',9)+fr(10,'“La ruptura de las<br>relaciones diplomáticas”','Bruno Rodríguez, canciller de Cuba')],
+[11,cine('capitolio:2')+fr(11,'¿Qué cambia <span class=y>desde hoy</span>?')],
+[13,cine('reja:2')+tag('c',13)+fr(13,'Se va el personal<br>de la <span class=y>embajada</span>','',14)+fr(14,'<span class=y>¿Cuándo?</span>')],
+[15,cine('banderas')+tag('n',15)+fr(15,'Habrá un plazo,<br>pero <span class=y>sin fecha</span>')],
+[16,cine('planeta:2')+tag('c',16)+fr(16,'Se suspenden los vuelos<br>de migrantes devueltos')],
+[17,cine('calle')+tag('c',17)+fr(17,'Aviso de la embajada','A los estadounidenses que están en Cuba')],
+[17,cine('calle:2')+tag('c',17)+fr(17,'Bajo techo y<br><span class=y>sin llamar la atención</span>'),0,3.9],
+[18,cine('capitolio')+fr(18,'Ya había pasado<br><span class=y>una vez</span>')],
+[19,cine('banderas:2')+fr(19,'<span class=y>1961</span>','Washington corta con La Habana')],
+[19,cine('podio')+fr(19,'Un día antes, Castro exigió<br>recortar la embajada'),0,4.75],
+[20,cine('capitolio:2')+fr(20,'<span class=y>54 años</span>','Embajadas reabiertas en julio de 2015')],
+[21,cine('reja')+fr(21,'Hoy, la que rompe<br>es <span class=y>Cuba</span>')],
+[22,cine('telefono:2')+fr(22,'La <span class=y>llamada</span>')],
+[23,cine('telefono')+tag('a',23)+fr(23,'Rubio habló con ellos<br><span class=y>el domingo</span>','Según Donald Trump')],
+[23,cine('capitolio')+tag('a',23)+fr(23,'Y vienen <span class=y>más<br>conversaciones</span>','Según Donald Trump'),0,4],
+[24,cine('podio:2')+tag('a',24)+fr(25,'Ni antes, ni durante,<br><span class=y>ni después</span>','Según el canciller Rodríguez')],
+[26,cine('telefono:2',1)+tag('a',27)+`<div class="l y" data-a=26>A favor de Washington</div><div class=m data-a=27>CBS: funcionarios de Trump sí hablaron con funcionarios cubanos</div>`+src('Fuente: CBS News')],
+[28,cine('podio',1)+`<div class="l y" data-a=28>En contra</div><div class=m data-a=29>Ni Trump ni Rubio han dicho con quién hablaron</div>`+src('Fuentes: Latin Times y CiberCuba')],
+[30,cine('banderas:2',1)+tag('n',31)+`<div class=m data-a=30>¿Quién miente?</div><div class=l data-a=31>Ninguno ha mostrado <span class=y>pruebas</span></div>`],
+[32,cine('explosion:2')+fr(32,'¿Qué sabemos ya<br><span class=y>del ataque</span>?')],
+[34,cine('jets:2')+tag('c',34)+fr(34,'<span class=y>4</span> aviones F-35','Bombas de diámetro pequeño. General Dan Caine')],
+[35,cine('jets:3')+tag('a',35)+fr(35,'<span class=y>32</span> bombas','Según Donald Trump')],
+[36,cine('calle:2')+tag('a',36)+fr(36,'<span class=y>1</span> persona herida','Según el presidente Miguel Díaz-Canel')],
+[37,cine('mapa:2')+tag('c',38)+fr(38,'Daños en el techo<br>y <span class=y>agujeros</span> en las paredes','Fotos del astillero, descritas por NBC News')],
+[39,cine('drones')+tag('a',39)+fr(39,'¿Y los <span class=y>drones</span>?')],
+[40,cine('fotos')+tag('n',41)+fr(40,'Washington publicó<br>imágenes','',41)+fr(41,'NBC <span class=y>no pudo<br>verificarlas</span>')],
+[42,cine('podio')+tag('a',42)+fr(42,'Cuba: no había<br><span class=y>armas ofensivas</span>')],
+[43,cine('radar')+tag('c',43)+fr(43,'Trump: <span class=y>sin evidencia</span> de<br>un ataque inminente','Fuente: NBC News')],
+[43,cine('radar:2')+tag('a',43)+fr(43,'Pero habla de una<br><span class=y>señal muy fuerte</span>','De que vendría uno en el futuro'),0,4.7],
+[44,cine('explosion')+fr(44,'<span class=y>¿Se acabó?</span>')],
+[46,cine('capitolio')+tag('a',46)+fr(46,'De madrugada:<br>no hay más ataques previstos','Funcionarios estadounidenses')],
+[47,cine('podio:2')+tag('c',48)+fr(48,'“La fase 1<br><span class=y>no es el final</span>”','Donald Trump, horas después')],
+[49,cine('jets')+tag('c',49)+fr(49,'Si Cuba responde, un golpe<br><span class=y>mucho más fuerte</span>','Advertencia de Trump')],
+[50,cine('mapa')+tag('c',50)+fr(50,'Cuba promete <span class=y>responder</span><br>a otra agresión')],
+[51,cine('onu')+tag('c',52)+fr(51,'¿Quién puede <span class=y>frenarlo</span>?','',52)+fr(52,'Cuba, Rusia y China<br>piden reunión <span class=y>urgente</span>','Consejo de Seguridad de la ONU')],
+[53,cine('onu:2')+tag('n',53)+fr(53,'¿Este <span class=y>martes</span>?<br>Falta confirmarlo','Diplomáticos citados por Reuters')],
+[54,cine('planeta:2')+tag('c',54)+fr(54,'Guterres <span class=y>condena</span><br>el ataque','Secretario general de la ONU: viola el derecho internacional')],
+[55,cine('capitolio:2')+fr(56,'Estados Unidos<br>tiene <span class=y>veto</span>')],
+[57,cine('reja:2')+fr(57,'Puede <span class=y>bloquear</span><br>la resolución')],
+[58,cine('planeta')+tag('c',59)+fr(58,'América Latina, <span class=y>partida</span>','',59)+`<div class=franja data-a=59><div class=l>México <span class=y>condena</span></div><div class=l data-a=60>Argentina <span class=y>apoya</span></div></div>`],
+[61,cine('mapa:2',1)+`<div class="xl y" data-a=61>3</div><div class=l data-a=61>cosas para vigilar</div>`],
+[62,cine('reja')+fr(62,'<span class=y>1.</span> El plazo para<br>los diplomáticos')],
+[64,cine('telefono')+fr(64,'<span class=y>2.</span> ¿Con quién<br>habló Rubio?')],
+[66,cine('onu:2')+fr(66,'<span class=y>3.</span> ¿Se reúne<br>la ONU?')],
+[68,cine('calle')+fr(68,'Fuentes, <span class=y>no rumores</span>')],
+[69,cine('banderas:2')+fr(69,'¿A quién le <span class=y>crees</span>?','Cuéntame por qué en los comentarios')],
+[71,cine('planeta',1)+`<div style="display:flex;gap:60px;align-items:center" data-a=71>${logo(220)}<div><div class=l>Suscríbete</div><div class=s>Lo seguimos paso a paso. Fuentes en la descripción.</div></div></div>`]];
+const root=document.getElementById('root');scenes.forEach((s,i)=>{const e=document.createElement('div');e.className='sc';e.innerHTML=s[1];root.append(e);s.el=e;s.t=S[s[0]]+(s[3]||0)-(i?.12:0)});
+scenes.forEach((s,i)=>s.end=i<scenes.length-1?scenes[i+1].t:T.total+1);
+const ease=x=>{x=Math.max(0,Math.min(1,x));return 1-Math.pow(1-x,3)};
+window.seek=t=>{for(const s of scenes){const on=t>=s.t&&t<s.end;s.el.style.display=on?'flex':'none';if(!on)continue;
+ document.body.style.background=s[2]==='dark'?'#050b12':'#0d1b2a';
+ s.el.querySelectorAll('[data-a]').forEach(e=>{const a=Math.max(S[+e.dataset.a],s.t)+(+e.dataset.o||0)-.1,z=e.dataset.z!=null?S[+e.dataset.z]:1e9,k=t<=.05&&s===scenes[0]&&e.dataset.a=='0'?1:ease((t-a)/.4);e.style.opacity=t>=z?0:k;e.style.transform=`translateY(${(1-k)*28}px)`});
+ s.el.querySelectorAll('[data-g]').forEach(e=>e.style.transform=`scaleX(${ease((t-S[+e.dataset.g])/1.1)})`);
+ s.el.querySelectorAll('[data-zoom]').forEach(e=>{const[a,b]=e.dataset.zoom.split(',').map(Number),p=(t-s.t)/(s.end-s.t),z=a+(b-a)*(p*p*(3-2*p));e.firstChild.setAttribute('transform',`translate(1130 400) scale(${z}) translate(${-M.hav[0]} ${-M.hav[1]})`);const q=((t-s.t)%1.6)/1.6,c=e.querySelector('.ping');c.setAttribute('r',10+q*60);c.style.opacity=1-q})}
+ document.getElementById('bg').style.transform=`translateX(${-60+t*.35}px) scale(1.12)`;document.getElementById('pr').style.width=(t/T.total*100)+'%'};
+window.starts=scenes.map(s=>[s.t,s.end]);
+window.cineLista=()=>scenes.map((s,i)=>{const e=s.el.querySelector('[data-cine]');return e&&{i,n:e.dataset.cine,t:s.t,d:Math.ceil((s.end-s.t)*25)/25}}).filter(Boolean);
+window.cineAhora=t=>{const i=scenes.findIndex(s=>t>=s.t&&t<s.end),e=i>=0&&scenes[i].el.querySelector('[data-cine]');return e?{i,n:e.dataset.cine,f:Math.floor((t-scenes[i].t)*25+1e-6)}:null};
+window.ponCine=(i,b)=>{const e=scenes[i].el.querySelector('[data-cine]');e.src='data:image/jpeg;base64,'+b;return e.decode()};
+</script>

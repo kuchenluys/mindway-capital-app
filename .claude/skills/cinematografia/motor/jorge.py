@@ -41,8 +41,9 @@ def voz(texto,sale):
         m=mide(b,W)
         if len(m)!=n:raise SystemExit(f'ERROR: esperaba {n} palabras Cuba/cubano y medí {len(m)}')
         mal=[i for i in range(n)if m[i]>LIMITE or not m[i]]
-        if mejor is None or len(mal)<mejor[0]:mejor=(len(mal),b,[P[2*i][-20:]+P[2*i+1]+P[2*i+2][:12]for i in mal])
+        if mejor is None or len(mal)<mejor[0]:mejor=(len(mal),b,[P[2*i][-20:]+P[2*i+1]+P[2*i+2][:12]for i in mal],W)
         if not mal:break
         for i in mal:k[i]+=1
+    import json;json.dump(mejor[3],open(sale+'.json','w'),ensure_ascii=False)
     open(sale,'wb').write(mejor[1]);print(f'{n} veces Cuba/cubano; intentos {intento+1}; mal pronunciadas: {mejor[2]or"ninguna"}')
     return not mejor[0]

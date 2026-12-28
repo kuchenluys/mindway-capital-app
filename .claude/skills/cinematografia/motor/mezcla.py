@@ -25,22 +25,25 @@ for n,a,d,*mas in E:
     for h in(mas[0] if mas else[]):pon('golpe',a+h,3.6,-22,ent=.002,sal=1.6,eco=.2) # golpes graves opcionales: ["podio",9,4,[1.1]]
     b,q=n.split(':')[0],1.0 # q: la cola se mete un poco en la escena siguiente para que el corte no se oiga
     if b=='explosion':
-        for t0,db,pan in((.55,-20,0),(1.75,-25,-.45),(2.5,-23,.45)):
+        for t0,db,pan in((.55,-16,0),(1.75,-20,-.45),(2.5,-18,.45)):
             i,l=GOLPES[g%4];g+=1
             if t0<d:pon('explosion',a+t0-.02,l,db,ini=i,ent=.002,sal=1.2,eco=.55,pan=pan)
         pon('explosion2',a+.53,5,-27,ent=.002,sal=2,eco=.5);pon('gas',a+.9,d-.9+q,-31,ini=3,ent=.8,sal=1.2)
-    elif b=='jets':pon('jet',a-(.15 if ant!='jets' else 0),d+.15+q,-19,ini=3.6 if ant!='jets' else 5.6,ent=.25,sal=1,eco=.12)
-    elif b=='drones':pon('dron',a-.15,d+.15+.6,-23,ini=.3,ent=.3,sal=.7,eco=.15)
-    elif b=='radar':pon('radar',a,d,-34,sal=.3,eco=.35)
+    elif b=='jets':pon('jet',a-(.15 if ant!='jets' else 0),d+.15+q,-15,ini=3.6 if ant!='jets' else 5.6,ent=.25,sal=1,eco=.12)
+    elif b=='drones':pon('dron',a-.15,d+.15+.6,-20,ini=.3,ent=.3,sal=.7,eco=.15)
+    elif b=='radar':pon('radar',a,d,-27,sal=.3,eco=.35)
     elif b=='barco':pon('mar',a-.3,d+.3+q,-25,ini=4,ent=.5,sal=1);pon('sirena',a+.5,min(d,4.2),-28,ini=.2,ent=.4,sal=1.5,eco=.5)
     elif b=='refineria':pon('gas',a-.2,d+.2+.7,-25,ini=2.6,ent=.5,sal=.8)
     elif b=='apagon':pon('apagon',a+1.25,3.7,-24,ent=.005,sal=1.2,eco=.4)
     elif b=='calle':pon('lluvia',a-.4,d+.4+q,-24,ini=62 if d<20 else 0,ent=.6,sal=1.2)
     elif b=='podio':pon('prensa',a,d+.4,-27,ini=.2,sal=.5,eco=.25)
     elif b=='fotos':
-        for i in range(0 if n.endswith(':2')else 5):pon('foto',a+max(0,i*.3-.05),.9,-25,ent=.002,sal=.3,pan=(-.3,.3,-.2,.3,0)[i])
+        for i in range(0 if n.endswith(':2')else 5):pon('foto',a+max(0,i*.3-.05),.9,-21,ent=.002,sal=.3,pan=(-.3,.3,-.2,.3,0)[i])
     elif b=='telefono':pon('tono',a+.1,d-.1,-33 if n.endswith(':2')else-37,ent=.1,sal=.3,eco=.2)
-    elif b in('banderas','capitolio'):pon('viento',a-.2,d+.2+.6,-27,ent=.4,sal=.8)
+    elif b=='reja':pon('reja',a+.3,min(d,4),-22,ent=.05,sal=1,eco=.4)
+    elif b=='onu':pon('sala',a,d+.4,-31,ent=.4,sal=.6,eco=.2)
+    elif b=='banderas':pon('bandera' if os.path.exists(f'{FX}/bandera.mp3') else 'viento',a-.2,d+.2+.6,-25,ent=.3,sal=.8)
+    elif b=='capitolio':pon('viento',a-.2,d+.2+.6,-27,ent=.4,sal=.8)
     ant=b
 # eco natural: espacio abierto, con menos brillo a lo lejos
 rn=np.random.default_rng(3);m=int(2.8*SR);t=np.arange(m)/SR;n=N+m
@@ -49,6 +52,6 @@ for c in(0,1):
     ir=rn.standard_normal(m)*np.exp(-t*2.1)*np.clip((t-.035)*25,0,1);ir/=np.sqrt((ir**2).sum())
     Y[:,c]+=np.fft.irfft(np.fft.rfft(seco[:,c],n)*np.fft.rfft(ir,n)*k,n)[:N]*.9
 z=int(.5*SR);Y[-z:]*=np.linspace(1,0,z)[:,None]
-p=np.abs(Y).max();Y*=min(1.5/p,1.9);Y=np.where(np.abs(Y)>.6,np.sign(Y)*(.6+.36*np.tanh((np.abs(Y)-.6)/.36)),Y)
+p=max(np.percentile(np.abs(Y),99.9),1e-6);Y*=min(1.5/p,1.9);Y=np.where(np.abs(Y)>.6,np.sign(Y)*(.6+.36*np.tanh((np.abs(Y)-.6)/.36)),Y)
 w=wave.open(sys.argv[3],'wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((Y*32767).astype('<i2').tobytes());w.close()
 print(round(T,1),'s; pico antes del limitador',round(float(p),2),'; faltan:',', '.join(sorted(faltan))or'ninguna')

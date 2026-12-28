@@ -25,6 +25,7 @@ Luis lo pidió para todos los trabajos, sin que tenga que repetirlo:
 | Lugares | `calle` `:2` (La Habana con lluvia) · `capitolio` `:2` · `refineria` `:2` · `barco` `:2` · `apagon` (ciudad que se queda sin luz) |
 | Mapas | `mapa` `:2` (Cuba) · `planeta` `:2` (satélite) |
 | Política | `banderas` `:2` (EE. UU. y Cuba) · `podio` `:2` (micrófonos, sin personas) |
+| Diplomacia | `reja` `:2` (sede oficial genérica cuya reja se cierra) · `onu` `:2` (sala de consejo vacía, sin emblemas) |
 | Pruebas y diálogo | `fotos` `:2` (fotos borrosas con signo de interrogación y lupa) · `telefono` `:2` (rojo, descolgado) |
 
 ## Pasos
@@ -46,6 +47,10 @@ Prueba rápida de una imagen: `node cine-render.js foto explosion:2 2 6 x.jpg` (
 A Luis el sonido sintético le pareció robótico. Usa grabaciones y `mezcla.py`, que las sincroniza con la imagen, agrega eco y baja el fondo cuando hay voz.
 
 Con Higgsfield: `search_sound_effects` y `download_sound_effect`. No gastó créditos el 28 dic 2026, pero cada descarga cuenta en el límite del plan. **La licencia pide bajar cada sonido otra vez para cada video nuevo:** no guardes ni reutilices los de otro video. Revisa el saldo antes y después. Si Luis rechaza una descarga, no la repitas: esa escena queda solo con la tensión.
+
+**Gratis y sin Higgsfield:** `python3 fx_gratis.py fx` baja y arma grabaciones reales de BigSoundBank (CC0, uso comercial) con los mismos nombres. Nunca entregues un video solo con voz.
+
+Mezcla con la voz: `bash une.sh .36 .07 2.2 mez.wav` (usa `voz.wav` y `fondo.wav`) y `python3 compara.py`, que dice cuántos dB queda cada escena bajo la voz: explosiones de 2 a 4, aviones y drones de 5 a 7, ambiente de 10 a 16.
 
 | Archivo en `fx/` | ID (después de `epidemic_sound:`) |
 |---|---|

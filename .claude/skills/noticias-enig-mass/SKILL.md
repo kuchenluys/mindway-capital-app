@@ -1,11 +1,19 @@
 ---
 name: noticias-enig-mass
-description: Crea, sube y programa videos largos de noticias mundiales impactantes para el canal de YouTube ENIG-MASS de Luis (programa "Lo Confirmado"), con seguimiento de Cuba por ahora. Úsalo cuando diga "video de noticias", "sigue con lo de Cuba", "ENIG-MASS", "Lo Confirmado", "súbelo al canal de noticias" o al correr la tarea programada de noticias.
+description: Crea, sube y programa videos largos de noticias mundiales impactantes para el canal de YouTube ENIG-MASS de Luis (programa "Lo Confirmado"), con seguimiento de Cuba por ahora. Úsalo siempre que Luis escriba algo de ENIG-MASS, Cuba, noticias, videos o sonidos, "Lo Confirmado" o "súbelo al canal de noticias", sin que lo repita, y al correr la tarea programada de noticias.
 ---
 
 # Noticias para ENIG-MASS
 
 Responde en **español**, corto. Luis se satura con mucho texto: di qué hiciste, qué falta y una sola pregunta.
+
+## Acuerdos con Luis (28 dic 2026)
+- Todo lo de ENIG-MASS se hace en un solo chat, "Canal Enigmas". Si trabajas en otro (por ejemplo, el de la rutina), deja el trabajo listo y dile que lo siga ahí.
+- Haz tú todo lo que puedas y pídele solo el sí. Usa también `enig-mass-sin-trabas` y `cinematografia`.
+- **Nunca le entregues un video sin sonido:** voz y efectos. La primera versión del video 3 iba solo con voz y le pareció plana.
+- **Ningún video se sube, programa ni publica sin su sí a ese video.**
+- No gastes créditos de Higgsfield ni de otro servicio sin que apruebe el costo.
+- "António Guterres" se dice así; Luis lo confirmó.
 
 ## Datos fijos (no volver a preguntar)
 - Canal: **ENIG-MASS**, `@ENIG-MASS` (doble S), ID `UCKD5BrF5oYOjvnPNdtnsOMQ`. No es `@ENIG-MAS`, ni Kuchenluis, ni ENAGENA-2.
@@ -26,20 +34,20 @@ Responde en **español**, corto. Luis se satura con mucho texto: di qué hiciste
 **Lleva cada video lo más lejos posible** (regla de Luis, detallada en la skill `cinematografia`): critícalo y mejóralo tú solo antes de entregarlo, sin gastar créditos de más ni exagerar los hechos.
 
 ## Pasos
-1. **Investiga** en varias fuentes y revisa qué cambió desde el último video (`plantilla/guion.txt` es el video 1, del 28 dic 2026).
+1. **Investiga** en varias fuentes y revisa qué cambió desde el último video (`plantilla/guion.txt` es el video 1 y `plantilla/video-3.html` el 3, los dos del 28 dic 2026).
 2. **Escribe** título, texto de miniatura y guion. Un video de 5 minutos son unos 5,200 caracteres. Para un Short, sigue "Short vertical" de la skill `cinematografia`.
-3. **Voz:** una grabación por parte del guion; guarda `voz-1.mp3`, `voz-2.mp3`...
+3. **Voz:** una grabación por parte del guion; guarda `voz-1.mp3`, `voz-2.mp3`... Con Jorge: textos en `partes/1.txt`, `partes/2.txt`...; `python3 graba.py 1` graba una parte y `python3 tiempos.py` crea `tiempos.json` con los tiempos exactos (ajusta el número de partes en el `range`). Así no hace falta `align.py`. `python3 srt.py` crea los subtítulos.
 4. **Video:** copia a una misma carpeta de trabajo `plantilla/` y el `motor/` de la skill `cinematografia` (ahí están las escenas, los mapas y el sonido; léela). Cambia `guion.txt`, las frases de `marks` y el número de partes en `align.py`, y las escenas de `video.html`.
    - `python3 align.py` crea `tiempos.json`.
    - **Todo el video va en estilo cinematográfico** (Luis, 28 dic 2026: "todo lo de la noticia represéntalo así"). Escenas 3D hechas con código en `cine.js`; cambia de escena o de cámara cada 4 a 7 segundos. `:2` y `:3` son otras cámaras:
-     `explosion` `explosion:2` · `jets` `:2` `:3` · `drones` `:2` `:3` · `radar` `:2` · `apagon` · `mapa` `:2` (Cuba) · `planeta` `:2` (satélite) · `barco` `:2` · `refineria` `:2` · `calle` `:2` (La Habana con lluvia) · `capitolio` `:2` (gobierno) · `banderas` `:2` (EE. UU. y Cuba) · `podio` `:2` (declaraciones, sin personas).
+     `explosion` `explosion:2` · `jets` `:2` `:3` · `drones` `:2` `:3` · `radar` `:2` · `apagon` · `mapa` `:2` (Cuba) · `planeta` `:2` (satélite) · `barco` `:2` · `refineria` `:2` · `calle` `:2` (La Habana con lluvia) · `capitolio` `:2` (gobierno) · `banderas` `:2` (EE. UU. y Cuba) · `podio` `:2` (declaraciones, sin personas) · `reja` `:2` (sede oficial que cierra) · `onu` `:2` (sala de consejo vacía).
      En `video.html`: `[31, cine('drones:2')+tag('a',31)+`<div class=franja><div class=l data-a=31>Drones de ataque</div></div>`]`. Para poner cifras o mucho texto encima: `cine('mapa',1)` oscurece el fondo.
      Si la noticia necesita otra cosa, agrega una escena a `E` en `cine.js` con el mismo estilo (sin `Math.random()`) y revísala: `node cine-render.js foto ESCENA SEGUNDO DURACION x.jpg`.
    - Instala `npm i three@0.170` en la carpeta de trabajo.
    - `node render.js cine` calcula las escenas (unos 2 a 3 cuadros por segundo: un video de 5 minutos tarda cerca de una hora). Córrelo en segundo plano; si se corta, repítelo y solo hace lo que falta.
    - `node render.js check` guarda una imagen por escena en `chk/`: míralas todas, critícalas y corrige antes de seguir.
    - `node render.js render INICIO FIN segN.mp4` (cuadros, 25 por segundo). Une los segmentos y la voz con ffmpeg (0.55 s de pausa entre partes).
-   - **Sonido:** baja a `fx/` las grabaciones reales que indica la skill `cinematografia` (nuevas para cada video) y corre `python3 mezcla.py escenas.json fx fondo.wav`. Mézclalo por debajo de la voz: `[fondo]volume=.55[f];[f][voz]sidechaincompress=threshold=.03:ratio=8:release=400[g];[voz2][g]amix=inputs=2:normalize=0,loudnorm=I=-16:TP=-1.5` (usa `asplit` para sacar `voz` y `voz2`). La voz siempre tiene que entenderse.
+   - **Sonido:** `python3 fx_gratis.py fx` baja grabaciones reales gratuitas (así se hizo el video 3), o usa las de Higgsfield que indica la skill `cinematografia` (nuevas para cada video). Corre `python3 mezcla.py escenas.json fx fondo.wav`. Mézclalo por debajo de la voz: `[fondo]volume=.55[f];[f][voz]sidechaincompress=threshold=.03:ratio=8:release=400[g];[voz2][g]amix=inputs=2:normalize=0,loudnorm=I=-16:TP=-1.5` (usa `asplit` para sacar `voz` y `voz2`). La voz siempre tiene que entenderse.
    - `map.mjs` rehace `map.json` para otro país (necesita d3-geo, topojson-client y world-atlas).
    - `gen.js` hace la miniatura (1280x720, menos de 2 MB).
 5. **Revisa** imágenes, audio y subtítulos, y vuelve a comprobar la noticia. Si un dato central no tiene dos fuentes confiables, no publiques: avisa.
@@ -62,6 +70,10 @@ Con PowerShell:
 - Comprueba que quedó público pidiendo `https://www.youtube.com/oembed?format=json&url=...` sin cuenta.
 - PowerShell no distingue mayúsculas: `$t` pisa a `$T`. Escribe `([char]243)` entre paréntesis dentro de listas de argumentos.
 - Acentos en la descripción: lee el archivo como UTF-8.
+- Los comandos con acentos, o que juntan abrir Chrome y leer la página, a veces se rechazan: escribe sin acentos (`Espa*`) y haz una sola cosa por comando.
+- Subtítulos: `.../video/ID/edit` → botón `subtitles-editor-link` → Opciones → Subir archivo → Con sincronización → Continuar → elegir el `.srt` → Listo. Los automáticos de YouTube fallan en nombres propios.
+- Programar desde la subida: tres veces "Siguiente", `second-container-expand-button`, fecha, hora, y botón "Programar". La hora trae un espacio especial: compárala con `\s`.
+- Si el campo del cuadro "Abrir" no deja leer su valor, compruébalo con `Current.Name`.
 - Si su PC rechaza un comando, no lo disfraces para que pase: dilo y busca otro camino permitido.
 - No presiones Escape en el cuadro de subida.
 
@@ -83,3 +95,4 @@ Para programar: `https://studio.youtube.com/video/ID/edit` → Visibilidad → P
 |---|---|---|---|
 | 1 | 28 dic 2026, 4:55 a.m. | Trump dice que lanzó 32 bombas sobre La Habana. ¿Y las pruebas? | https://youtu.be/la4BBwzT-L0 |
 | 2 | 28 dic 2026, 11:51 a.m. (Short) | ¿Cuba iba a atacar a Estados Unidos? Esto respondió Trump #Shorts | https://youtube.com/shorts/fbSYG6JzbLo |
+| 3 | 28 dic 2026, programado 3:25 p.m. | Cuba rompe con Estados Unidos: ¿quién miente, Trump o La Habana? | https://youtu.be/XD9FwHIGmoM |
