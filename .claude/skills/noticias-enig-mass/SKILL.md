@@ -69,6 +69,9 @@ Usa lo primero que funcione. No le pidas pasos a Luis sin haberlo intentado ante
 Con PowerShell:
 - Abre una ventana nueva en `https://studio.youtube.com/channel/UCKD5BrF5oYOjvnPNdtnsOMQ/videos/upload?d=ud` y confirma que la cuenta diga ENIG-MASS.
 - La primera lectura de la página puede salir vacía: espera unos segundos y lee otra vez.
+- **El canal está en el perfil de Chrome "luis miguel" (`Profile 2`).** Los otros perfiles dan "No tienes permiso". Abre con `Start-Process chrome.exe -ArgumentList '"--profile-directory=Profile 2"','--new-window','URL'`. Conecta la carpeta `Videos` de `KUCHEN10`.
+- Miniatura y subtítulos viajan en un MP4 pequeño (`extra-N.mp4`: carátula y pista `mov_text`); en la PC se sacan con ffmpeg. La descripción se escribe con `Write` en la PC.
+- El campo de la descripción no muestra su texto con `ValuePattern`: léelo con `TextPattern`.
 - Botones: `InvokePattern`. Opciones: `SelectionItemPattern.Select()`.
 - Cuadro "Abrir" de Windows: campo de clase `Edit` con id `1148` (mensaje WM_SETTEXT) y botón id `1` (BM_CLICK).
 - Título, descripción, fecha y hora: comprueba que Chrome esté al frente y el campo tenga el foco; luego Ctrl+A y pegar. Devuelve el portapapeles como estaba.
@@ -103,3 +106,4 @@ Para programar: `https://studio.youtube.com/video/ID/edit` → Visibilidad → P
 | 1 | 28 dic 2026, 4:55 a.m. | Trump dice que lanzó 32 bombas sobre La Habana. ¿Y las pruebas? | https://youtu.be/la4BBwzT-L0 |
 | 2 | 28 dic 2026, 11:51 a.m. (Short) | ¿Cuba iba a atacar a Estados Unidos? Esto respondió Trump #Shorts | https://youtube.com/shorts/fbSYG6JzbLo |
 | 3 | 28 dic 2026, programado 3:25 p.m. | Cuba rompe con Estados Unidos: ¿quién miente, Trump o La Habana? | https://youtu.be/XD9FwHIGmoM |
+| 4 | 29 dic 2026, 3:59 a.m. | Trump mostró los drones de Cuba. Uno parece un modelo de 195 dólares | https://youtu.be/AmIVSk5qu0o |
