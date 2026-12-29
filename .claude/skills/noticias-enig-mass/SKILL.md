@@ -28,6 +28,7 @@ Responde en **español**, corto. Luis se satura con mucho texto: di qué hiciste
 
 ## Reglas editoriales
 - Cada dato con su fuente ("según NBC"). Separa: confirmado, se afirma, no se sabe.
+- **Busca siempre el dato que contradiga tu enfoque** antes de grabar, e inclúyelo (en el video 4 fue el reporte de Axios sobre 300 drones).
 - No des víctimas ni daños sin confirmar. No copies artículos.
 - Nada de imágenes realistas hechas con IA de ataques o personas reales. Usa las escenas cinematográficas hechas con código, mapas, texto y gráficos.
 - Toda ilustración lleva su aviso en pantalla (`cine()` ya lo pone; no lo quites ni lo hagas más chico: las escenas se ven muy reales) y va con la etiqueta que toque. Dibujar algo no lo confirma: si los drones solo se afirman, pon "Se afirma".
@@ -37,7 +38,7 @@ Responde en **español**, corto. Luis se satura con mucho texto: di qué hiciste
 **Lleva cada video lo más lejos posible** (regla de Luis, detallada en la skill `cinematografia`): critícalo y mejóralo tú solo antes de entregarlo, sin gastar créditos de más ni exagerar los hechos.
 
 ## Pasos
-1. **Investiga** en varias fuentes y revisa qué cambió desde el último video (`plantilla/guion.txt` es el video 1 y `plantilla/video-3.html` el 3, los dos del 28 dic 2026).
+1. **Investiga** en varias fuentes y revisa qué cambió desde el último video (`plantilla/guion.txt` es el video 1 y `plantilla/video-3.html` el 3 y `plantilla/video-4.html` el 4; los dos primeros del 28 dic 2026).
 2. **Escribe** título, texto de miniatura y guion. Un video de 5 minutos son unos 5,200 caracteres. Para un Short, sigue "Short vertical" de la skill `cinematografia`.
 3. **Voz:** una grabación por parte del guion; guarda `voz-1.mp3`, `voz-2.mp3`... Con Jorge: textos en `partes/1.txt`, `partes/2.txt`...; `python3 graba.py 1` graba una parte y `python3 tiempos.py` crea `tiempos.json` con los tiempos exactos (ajusta el número de partes en el `range`). Así no hace falta `align.py`. `python3 srt.py` crea los subtítulos.
 4. **Video:** copia a una misma carpeta de trabajo `plantilla/` y el `motor/` de la skill `cinematografia` (ahí están las escenas, los mapas y el sonido; léela). Cambia `guion.txt`, las frases de `marks` y el número de partes en `align.py`, y las escenas de `video.html`.
@@ -48,11 +49,13 @@ Responde en **español**, corto. Luis se satura con mucho texto: di qué hiciste
      Si la noticia necesita otra cosa, agrega una escena a `E` en `cine.js` con el mismo estilo (sin `Math.random()`) y revísala: `node cine-render.js foto ESCENA SEGUNDO DURACION x.jpg`.
    - Instala `npm i three@0.170` en la carpeta de trabajo.
    - `node render.js cine` calcula las escenas (unos 2 a 3 cuadros por segundo: un video de 5 minutos tarda cerca de una hora). Córrelo en segundo plano; si se corta, repítelo y solo hace lo que falta.
+   - Antes de calcular: `node render.js cine lista` muestra la duración de cada toma y avisa si alguna pasa de 8.5 segundos; divídela.
+   - Voz unida y golpes graves: `python3 audio.py 3 12 31` (números de frase) crea `voz.wav` y `escenas-fx.json`; luego `python3 mezcla.py escenas-fx.json fx fondo.wav`.
    - `node render.js check` guarda una imagen por escena en `chk/`: míralas todas, critícalas y corrige antes de seguir.
    - `node render.js render INICIO FIN segN.mp4` (cuadros, 25 por segundo). Une los segmentos y la voz con ffmpeg (0.55 s de pausa entre partes).
    - **Sonido:** `python3 fx_gratis.py fx` baja grabaciones reales gratuitas (así se hizo el video 3), o usa las de Higgsfield que indica la skill `cinematografia` (nuevas para cada video). Corre `python3 mezcla.py escenas.json fx fondo.wav`. Mézclalo por debajo de la voz: `[fondo]volume=.55[f];[f][voz]sidechaincompress=threshold=.03:ratio=8:release=400[g];[voz2][g]amix=inputs=2:normalize=0,loudnorm=I=-16:TP=-1.5` (usa `asplit` para sacar `voz` y `voz2`). La voz siempre tiene que entenderse.
    - `map.mjs` rehace `map.json` para otro país (necesita d3-geo, topojson-client y world-atlas).
-   - `gen.js` hace la miniatura (1280x720, menos de 2 MB).
+   - `miniatura.js` hace la miniatura sobre una escena ya calculada (cambia la imagen y el texto) (1280x720, menos de 2 MB).
 5. **Revisa** imágenes, audio y subtítulos, y vuelve a comprobar la noticia. Si un dato central no tiene dos fuentes confiables, no publiques: avisa.
 6. **Con su sí, sube** (abajo) y da enlace, visibilidad y hora.
 

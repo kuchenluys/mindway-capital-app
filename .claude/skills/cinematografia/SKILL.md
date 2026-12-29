@@ -26,6 +26,7 @@ Luis lo pidió para todos los trabajos, sin que tenga que repetirlo:
 | Mapas | `mapa` `:2` (Cuba) · `planeta` `:2` (satélite) |
 | Política | `banderas` `:2` (EE. UU. y Cuba) · `podio` `:2` (micrófonos, sin personas) |
 | Diplomacia | `reja` `:2` (sede oficial genérica cuya reja se cierra) · `onu` `:2` (sala de consejo vacía, sin emblemas) |
+| Investigación | `hangar` (dron sobre una mesa de taller) `:2` (dron de cerca) `:3` (etiqueta de precio $195: cambia el texto en `cine.js`) · `satelite` (antes y después con recuadros) `:2` `:3` · `celda` (reja que se cierra) `:2` (cazuela y cuchara) |
 | Pruebas y diálogo | `fotos` `:2` (fotos borrosas con signo de interrogación y lupa) · `telefono` `:2` (rojo, descolgado) |
 
 ## Pasos
@@ -40,6 +41,8 @@ Luis lo pidió para todos los trabajos, sin que tenga que repetirlo:
 3. Baja los sonidos (abajo) a `fx/`.
 4. `node pelicula.js guion.json video.mp4`, en segundo plano. Tarda unos 15 minutos por minuto de video. Si se corta, repítelo: conserva las tomas terminadas. Para rehacer una, borra su archivo en `tomas/`.
 5. **Critícalo tú solo y arréglalo antes de entregar** (así lo pidió Luis): mira cuadros de cada toma, busca texturas repetidas, objetos flotando, luces quemadas, bordes cortados y textos ilegibles en un celular. Mide el sonido con ffmpeg y di que no lo puedes oír.
+
+Varias pruebas en una sola hoja: `bash hoja.sh "hangar 3" "satelite:2 5"` crea `hoja.jpg`. Hazlo antes de calcular el video completo.
 
 Prueba rápida de una imagen: `node cine-render.js foto explosion:2 2 6 x.jpg` (escena, segundo, duración).
 
@@ -69,6 +72,10 @@ Mezcla con la voz: `bash une.sh .36 .07 2.2 mez.wav` (usa `voz.wav` y `fondo.wav
 | tono.mp3 (telefono) | 86fbb1b5-4dcb-4c7c-9c97-5a52374e475a |
 | foto.mp3 (fotos) | 8270b0db-25d7-4aa3-b6ce-fa576cd96190 |
 | golpe.mp3 (acentos) | d106e784-e06e-4673-ae48-a36e145a715d |
+| celda.mp3 | d98a53eb-dc71-4ca6-b057-69ea226ac947 |
+| cuchara.mp3 | e64341e6-fc87-4db0-89ce-e6efb0f84f63 |
+| taller.mp3 (hangar) | 3a418ced-e6bb-4a09-b25a-9afdd7b3b41d |
+| escaner.mp3 (satelite) | 576f00e2-3419-402c-b9a1-f9ebc046072c |
 
 Baja solo los que uses. `mezcla.py` corta `explosion.mp3` en sus cuatro estallidos; si cambias esa grabación, ajusta `GOLPES`.
 

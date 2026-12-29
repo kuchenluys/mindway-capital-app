@@ -25,11 +25,11 @@ for n,a,d,*mas in E:
     for h in(mas[0] if mas else[]):pon('golpe',a+h,3.6,-22,ent=.002,sal=1.6,eco=.2) # golpes graves opcionales: ["podio",9,4,[1.1]]
     b,q=n.split(':')[0],1.0 # q: la cola se mete un poco en la escena siguiente para que el corte no se oiga
     if b=='explosion':
-        for t0,db,pan in((.55,-16,0),(1.75,-20,-.45),(2.5,-18,.45)):
+        for t0,db,pan in((.55,-20,0),(1.75,-24,-.45),(2.5,-22,.45)):
             i,l=GOLPES[g%4];g+=1
             if t0<d:pon('explosion',a+t0-.02,l,db,ini=i,ent=.002,sal=1.2,eco=.55,pan=pan)
         pon('explosion2',a+.53,5,-27,ent=.002,sal=2,eco=.5);pon('gas',a+.9,d-.9+q,-31,ini=3,ent=.8,sal=1.2)
-    elif b=='jets':pon('jet',a-(.15 if ant!='jets' else 0),d+.15+q,-15,ini=3.6 if ant!='jets' else 5.6,ent=.25,sal=1,eco=.12)
+    elif b=='jets':pon('jet',a-(.15 if ant!='jets' else 0),d+.15+q,-21,ini=3.6 if ant!='jets' else 5.6,ent=.25,sal=1,eco=.12)
     elif b=='drones':pon('dron',a-.15,d+.15+.6,-20,ini=.3,ent=.3,sal=.7,eco=.15)
     elif b=='radar':pon('radar',a,d,-27,sal=.3,eco=.35)
     elif b=='barco':pon('mar',a-.3,d+.3+q,-25,ini=4,ent=.5,sal=1);pon('sirena',a+.5,min(d,4.2),-28,ini=.2,ent=.4,sal=1.5,eco=.5)
@@ -41,6 +41,11 @@ for n,a,d,*mas in E:
         for i in range(0 if n.endswith(':2')else 5):pon('foto',a+max(0,i*.3-.05),.9,-21,ent=.002,sal=.3,pan=(-.3,.3,-.2,.3,0)[i])
     elif b=='telefono':pon('tono',a+.1,d-.1,-33 if n.endswith(':2')else-37,ent=.1,sal=.3,eco=.2)
     elif b=='reja':pon('reja',a+.3,min(d,4),-22,ent=.05,sal=1,eco=.4)
+    elif b=='hangar':pon('sala',a,d+.4,-33,ent=.4,sal=.6,eco=.3);pon('taller',a+.2,d,-29,ent=.2,sal=.5,eco=.35)
+    elif b=='satelite':n=='satelite' and pon('escaner',a+.9,2.8,-24,ent=.05,sal=.5,eco=.3);n!='satelite' and pon('gas',a,d+.6,-31,ini=3,ent=.4,sal=.8);pon('viento',a-.2,d+.6,-33,ent=.4,sal=.8)
+    elif b=='celda':
+        pon('sala',a,d+.4,-33,ent=.3,sal=.6,eco=.5)
+        pon('celda' if not n.endswith(':2') else 'cuchara',a+(.2 if not n.endswith(':2') else .35),min(d,4),-21 if not n.endswith(':2') else -26,ent=.03,sal=1,eco=.55)
     elif b=='onu':pon('sala',a,d+.4,-31,ent=.4,sal=.6,eco=.2)
     elif b=='banderas':pon('bandera' if os.path.exists(f'{FX}/bandera.mp3') else 'viento',a-.2,d+.2+.6,-25,ent=.3,sal=.8)
     elif b=='capitolio':pon('viento',a-.2,d+.2+.6,-27,ent=.4,sal=.8)

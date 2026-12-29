@@ -6,4 +6,5 @@ for s in T['s']:
     L=sum(len(' '.join(p)) for p in P);a=s['start'];d=s['end']-a
     for p in P:
         b=a+d*len(' '.join(p))/L;o.append((a,b,' '.join(p)));a=b
+for k,(a,b,t) in enumerate(o):o[k]=(a,b,t.replace('equis ocho','X8').replace('Catorce y Medio','14ymedio'))
 open('subtitulos.srt','w').write('\n'.join(f'{i+1}\n{f(a)} --> {f(b)}\n{t}\n' for i,(a,b,t) in enumerate(o)))
