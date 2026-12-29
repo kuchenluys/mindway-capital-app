@@ -1,0 +1,112 @@
+<!doctype html><meta charset=utf8><style>
+*{margin:0;box-sizing:border-box}body{width:1920px;height:1080px;overflow:hidden;background:#0d1b2a;color:#f6f4ee;font-family:'Inter Display',Inter;font-weight:600}
+#bg{position:absolute;inset:0;opacity:.07}#bg path{fill:#9fb3c8}
+.sc{position:absolute;inset:0;padding:190px 130px 150px;display:none;flex-direction:column;justify-content:center;gap:44px}
+.y{color:#ffb703}.d{color:#a9b8c8}.xl{font-size:330px;font-weight:800;line-height:.86;letter-spacing:-12px}.l{font-size:128px;font-weight:800;line-height:1.02;letter-spacing:-4px;text-wrap:balance}.m{font-size:72px;font-weight:700;line-height:1.14;letter-spacing:-1.5px;text-wrap:balance}.s{font-size:46px;font-weight:500;line-height:1.3;color:#c9d3df}
+.tag{position:absolute;left:130px;top:84px;font-size:36px;font-weight:700;padding:12px 26px}
+.tag.c{background:#ffb703;color:#0d1b2a}.tag.a{border:4px solid #ffb703;color:#ffb703}.tag.n{border:4px dashed #a9b8c8;color:#f6f4ee}
+.row{display:flex;gap:90px;align-items:stretch}.row>*{flex:1}.col{display:flex;flex-direction:column;gap:26px}.line{border-top:4px solid #33475c;padding-top:30px}
+.src{position:absolute;left:130px;bottom:58px;font-size:28px;font-weight:500;color:#8fa1b4;color:#d5dde6;font-size:32px}
+#lg{position:absolute;right:130px;top:84px;display:flex;gap:18px;align-items:center;font-size:36px;font-weight:700}
+#pr{position:absolute;left:0;bottom:0;height:10px;background:#ffb703}
+.bar{height:120px;background:#ffb703;transform-origin:left}.track{background:#23364a;height:120px;width:100%}
+.map{position:absolute;inset:0}.map svg{width:100%;height:100%}
+.box{width:170px;height:170px;background:#ffb703}.num{font-size:110px;font-weight:800;color:#ffb703;line-height:1}
+.arte{position:absolute;inset:0;width:1920px;height:1080px}.arte~*{z-index:1}.nota{position:absolute;z-index:3!important;right:130px;bottom:58px;font-size:32px;font-weight:600;color:#f6f4ee;background:rgba(5,11,18,.72);padding:8px 18px}
+.arte~.tag.a,.arte~.tag.n{background:#0d1b2a}
+.velo{position:absolute;inset:0;background:rgba(5,11,18,.66)}
+.franja{position:absolute;left:0;right:0;bottom:0;padding:120px 130px 120px;background:linear-gradient(transparent,rgba(5,11,18,.62) 35%,rgba(5,11,18,.9) 80%)}.franja .l{text-shadow:0 4px 26px rgba(5,11,18,.85)}#lg{z-index:2;background:rgba(5,11,18,.66);padding:10px 20px;right:110px;top:74px}
+</style><svg id=bg viewBox="0 0 1920 1080"><path id=wp></path></svg><div id=root></div>
+<div id=lg><svg width=52 height=52 viewBox="0 0 100 100"><circle cx=50 cy=50 r=46 fill="#ffb703"/><path d="M29 52 L44 67 L72 35" fill=none stroke="#0d1b2a" stroke-width=12 stroke-linecap=round stroke-linejoin=round /></svg>Lo Confirmado</div><div id=pr></div>
+<script>
+// Escena cinematográfica de fondo: explosion, jets, drones, radar, apagon, banderas, podio, barco, mapa. oscuro=1 para poner mucho texto encima.
+const cine=(n,oscuro)=>`<img class=arte data-cine=${n}>${oscuro?'<div class=velo></div>':''}<div class=nota>Ilustración hecha por computadora</div>`;
+const M=__MAP__,T=__T__;const S=T.s.map(x=>x.start);document.getElementById('wp').setAttribute('d',M.world);
+const tag=(k,at,to)=>`<div class="tag ${k}" data-a=${at} ${to!=null?`data-z=${to}`:''}>${{c:'Confirmado',a:'Se afirma',n:'No se sabe'}[k]}</div>`;
+const src=t=>`<div class=src>${t}</div>`;
+const map=(z,lab)=>`<div class=map><svg viewBox="0 0 1920 1080" data-zoom="${z}"><g><path d="${M.other}" fill="#1b2d40"/><path d="${M.usa}" fill="#23364a"/><path d="${M.cuba}" fill="#ffb703"/><circle class=ping cx=${M.hav[0]} cy=${M.hav[1]} r=20 fill=none stroke="#f6f4ee" stroke-width=3 /><circle cx=${M.hav[0]} cy=${M.hav[1]} r=9 fill="#f6f4ee"/></g></svg></div>${lab}`;
+const logo=s=>`<svg width=${s} height=${s} viewBox="0 0 100 100"><circle cx=50 cy=50 r=46 fill="#ffb703"/><path d="M29 52 L44 67 L72 35" fill=none stroke="#0d1b2a" stroke-width=12 stroke-linecap=round stroke-linejoin=round /></svg>`;
+const li=(at,a,b)=>`<div class=line data-a=${at}><div class=m>${a}</div>${b?`<div class=s style="margin-top:10px">${b}</div>`:''}</div>`;
+const sig=(at,n,a,b,bt)=>`<div class="line col" data-a=${at}><div class=num>${n}</div><div class=m>${a}</div><div class=s data-a=${bt}>${b}</div></div>`;
+const lab=(t,s)=>`<div style="position:absolute;left:130px;bottom:130px"><div class=l>${t}</div><div class=s style="font-size:52px;color:#f6f4ee">${s}</div></div>`;
+const fr=(at,t,s,z)=>`<div class=franja data-a=${at} ${z!=null?`data-z=${z}`:''}><div class=l>${t}</div>${s?`<div class=s style="margin-top:16px;color:#f6f4ee">${s}</div>`:''}</div>`;
+const barra=(at,n,pct,t,c)=>`<div data-a=${at} style="display:flex;align-items:center;gap:40px"><div class=track style="height:92px;flex:1"><div class=bar data-g=${at} style="height:92px;width:${pct}%;background:${c}"></div></div><div class=l style="width:430px;font-size:104px">${n}</div></div><div class=m data-a=${at} style="margin-top:-22px;font-size:54px">${t}</div>`;
+const scenes=[
+[0,cine('hangar')+fr(0,'Mira este <span class=y>dron</span>')],
+[1,cine('hangar:2')+tag('a',1)+fr(1,'Se parece a uno de los<br>que <span class=y>mostró Trump</span>','Según el New York Times y NBC News')],
+[2,cine('hangar:3')+fr(2,'¿Cuánto cuesta ese modelo?','',3)+`<div class=franja data-a=3 style="padding-top:60px"><div class=m style="font-size:58px">Precio en internet, según <span class=y>NBC News</span></div></div>`],
+[4,cine('explosion:2')+fr(4,'¿Qué atacó<br><span class=y>Estados Unidos</span>?')],
+[5,cine('radar')+tag('n',5)+fr(5,'¿Una <span class=y>amenaza real</span>?')],
+[6,cine('planeta:2')+fr(6,'Las fotos ya empezaron<br>a <span class=y>responder</span>')],
+[7,cine('planeta',1)+`<div style="display:flex;gap:70px;align-items:center" data-a=7>${logo(240)}<div class=l style="font-size:160px">Lo Confirmado</div></div>`],
+[8,cine('mapa')+fr(8,'29 de diciembre','La Habana, un día después del ataque')],
+[10,cine('satelite')+tag('c',10)+fr(10,'<span class=y>Antes</span> y <span class=y>después</span>','Imágenes de satélite analizadas por el New York Times')],
+[11,cine('satelite:2')+tag('c',11)+fr(11,'<span class=y>8</span> edificios dañados<br>o destruidos','Al menos, según el New York Times',12)+fr(12,'<span class=y>2</span>, por completo','Según el New York Times')],
+[13,cine('satelite:3')+tag('c',13)+fr(13,'<span class=y>4</span> almacenes','Según el Miami Herald, con imágenes de Planet Labs',14)+fr(14,'<span class=y>2</span> en escombros','Según el Miami Herald')],
+[15,cine('explosion')+fr(15,'Las cuentas <span class=y>no coinciden</span>')],
+[16,cine('calle:2')+fr(16,'¿Y las víctimas?','',17)+tag('a',17)+fr(17,'<span class=y>1</span> persona herida','Según el gobierno de Cuba. Sin reportes de muertos')],
+[19,cine('drones')+fr(19,'Ahora, <span class=y>los drones</span>')],
+[20,cine('fotos')+fr(20,'Trump publicó fotos','',21)+fr(21,'¿Eran <span class=y>reales</span>?')],
+[22,cine('hangar')+tag('c',22)+fr(22,'<span class=y>Sí</span> hay partes de drones<br>en un almacén','Una de las fotos, comprobada por el New York Times')],
+[23,cine('capitolio')+fr(23,'Punto para <span class=y>Washington</span>','',24)+fr(24,'Pero ¿<span class=y>qué drones</span> eran?')],
+[25,cine('hangar:2')+tag('a',25)+fr(25,'Parece un <span class=y>Skywalker X8</span><br>o una copia','Análisis del New York Times y expertos en armas')],
+[27,cine('hangar:3')+tag('c',27)+`<div class=franja data-a=27 style="padding-top:60px"><div class=m style="font-size:58px">Avión de aeromodelismo. Fuente: <span class=y>NBC News</span></div></div>`],
+[28,cine('fotos:2')+tag('a',28)+fr(28,'La mayoría,<br><span class=y>sin armas</span>','Según el New York Times',29)+fr(29,'Uno parecía llevar<br><span class=y>una carga explosiva</span>','Según el New York Times')],
+[30,cine('drones:3')+tag('a',30)+fr(30,'“Es solo una<br><span class=y>granada que vuela</span>”','Wim Zwijnenburg, experto de la organización PAX')],
+[32,cine('mapa:2')+fr(32,'¿Podían llegar<br>a <span class=y>Florida</span>?')],
+[34,cine('mapa')+tag('c',34)+fr(34,'<span class=y>145</span> kilómetros','Distancia aproximada entre Cuba y Florida')],
+[35,cine('drones',1)+tag('a',35)+barra(35,'145 km',100,'Distancia entre Cuba y Florida','#f6f4ee')+barra(35,'100 km',69,'Alcance máximo calculado de esos drones','#ffb703')+src('Fuente: Samuel Bendett, Centro de Análisis Navales, en el New York Times')],
+[37,cine('barco')+tag('a',38)+fr(37,'Pero <span class=y>cuidado</span>','',38)+fr(38,'¿Y si despegan<br><span class=y>de un barco</span>?','Posibilidad que señala el mismo analista')],
+[40,cine('radar:2')+tag('a',40)+fr(40,'<span class=y>4</span> fuentes','Conocen los informes de inteligencia. Reporte de CNN')],
+[41,cine('hangar:2')+tag('a',41)+fr(41,'Drones <span class=y>rudimentarios</span>,<br>de aficionado','Fuentes citadas por CNN')],
+[42,cine('drones:2')+tag('a',42)+fr(42,'Algunos podrían llegar,<br><span class=y>en teoría</span>','Fuentes citadas por CNN',43)+fr(43,'Pero <span class=y>sin apuntar</span> bien','Fuentes citadas por CNN')],
+[44,cine('podio')+tag('a',45)+fr(44,'¿Qué responde <span class=y>Trump</span>?','',46)+fr(46,'“Una <span class=y>amenaza directa</span>”','Donald Trump, 28 de diciembre')],
+[47,cine('jets:3')+tag('a',47)+fr(47,'Armas más avanzadas<br>de <span class=y>otros países</span>','Según Donald Trump')],
+[48,cine('radar:2')+tag('a',49)+fr(48,'Y hay un <span class=y>antecedente</span>','Inteligencia de EE. UU., según Axios, mayo de 2026')],
+[49,cine('drones')+tag('a',49)+fr(49,'Más de <span class=y>300 drones</span><br>de Rusia y de Irán','Inteligencia de EE. UU., según Axios, mayo de 2026'),'',2.2],
+[49,cine('banderas')+tag('a',49)+fr(49,'Hablaba de usarlos contra<br><span class=y>Guantánamo</span>','La base de EE. UU. en Cuba. Según Axios'),'',8.2],
+[50,cine('drones:3')+tag('a',50)+fr(50,'Reuters <span class=y>no pudo</span> verificarlo.<br>Cuba lo <span class=y>niega</span>')],
+[51,cine('fotos')+tag('n',52)+fr(51,'Fotos que el público<br><span class=y>nunca verá</span>','Según Donald Trump',53)+fr(53,'Nadie las ha <span class=y>mostrado</span>')],
+[54,cine('capitolio:2')+fr(54,'Y ahora, <span class=y>lo más fuerte</span>')],
+[55,cine('podio:2')+tag('c',55)+fr(55,'Mark <span class=y>Warner</span> y Jim <span class=y>Himes</span>','Demócratas. Dirigirán los comités de inteligencia')],
+[57,cine('capitolio')+tag('a',57)+fr(57,'Nada sugiere una<br>amenaza <span class=y>inminente</span>','Comunicado de Warner y Himes, 28 de diciembre')],
+[58,cine('banderas:2')+fr(58,'La mayoría republicana<br><span class=y>respalda</span> a Trump','Fuente: CBS News')],
+[59,cine('barco:2')+tag('a',59)+fr(59,'“A <span class=y>90 millas</span>”','El republicano Jim Jordan: Cuba no puede tener esas armas')],
+[60,cine('calle')+fr(60,'¿Qué pasa <span class=y>adentro</span><br>de Cuba?')],
+[61,cine('celda')+tag('a',61)+fr(61,'Al menos <span class=y>4</span> activistas<br>detenidos','Denuncia de la oposición. Fuente: Infobae')],
+[62,cine('calle:2')+tag('a',62)+fr(62,'Manuel <span class=y>Cuesta Morúa</span>','Detenido en su casa, de madrugada, según 14ymedio')],
+[64,cine('reja')+fr(64,'Y hay <span class=y>otra historia</span>')],
+[65,cine('celda:2')+tag('a',65)+fr(65,'Una <span class=y>cazuela</span> y una <span class=y>cuchara</span>','La historia de Ángel Escobedo, expreso político. Fuente: CBS News')],
+[66,cine('celda')+tag('a',66)+fr(66,'<span class=y>2 horas</span> después,<br>arrestado','Relato de su familia a CBS News')],
+[67,cine('apagon')+tag('n',67)+fr(67,'¿<span class=y>Dónde</span> está?','Su familia no lo sabía el lunes por la noche')],
+[68,cine('reja:2')+tag('n',68)+fr(68,'Sin <span class=y>respuesta oficial</span>','No la encontramos al cerrar este video')],
+[69,cine('planeta')+fr(69,'¿Y <span class=y>ahora</span> qué?')],
+[70,cine('onu')+tag('c',70)+fr(70,'Este martes, <span class=y>10 a. m.</span>','Consejo de Seguridad de la ONU. Hora de Nueva York')],
+[71,cine('onu:2')+tag('c',71)+fr(71,'Lo piden <span class=y>Rusia</span> y <span class=y>China</span>','',72)+fr(72,'Estados Unidos<br>tiene <span class=y>veto</span>')],
+[73,cine('planeta:2')+tag('c',73)+fr(73,'México, Brasil y Canadá<br>ofrecen <span class=y>diálogo</span>','Fuente: Univision')],
+[74,cine('telefono')+tag('a',75)+fr(74,'¿Hay <span class=y>diálogo</span>?','',75)+fr(75,'Trump dice que <span class=y>sí</span>','')],
+[76,cine('telefono:2')+tag('a',76)+fr(76,'Díaz-Canel: “Es<br><span class=y>totalmente falso</span>”')],
+[77,cine('capitolio:2')+tag('c',77)+fr(77,'En enero: votación<br>para <span class=y>frenar</span> los ataques','Lo anuncian los demócratas. Fuente: CBS News')],
+[78,cine('jets')+tag('c',78)+fr(78,'“Podemos llegar<br><span class=y>hasta el final</span>”','Donald Trump, 28 de diciembre')],
+[79,cine('satelite:3')+tag('c',80)+fr(79,'¿Qué tenemos?','',81)+fr(81,'Hubo <span class=y>daños</span> y había<br><span class=y>partes de drones</span>')],
+[82,cine('radar')+tag('a',82)+fr(83,'Que eran una<br><span class=y>amenaza directa</span>')],
+[84,cine('fotos')+tag('n',84)+fr(85,'¿Qué muestran<br>las <span class=y>otras fotos</span>?')],
+[86,cine('explosion:2')+fr(86,'Un dron barato<br><span class=y>también</span> hace daño')],
+[87,cine('fotos:2')+fr(87,'Una guerra necesita<br><span class=y>pruebas</span>')],
+[88,cine('banderas')+fr(89,'¿Amenaza real<br>o <span class=y>excusa</span>?','Escríbelo en los comentarios')],
+[91,cine('mapa:2',1)+`<div style="display:flex;gap:60px;align-items:center" data-a=91>${logo(220)}<div><div class=l>Suscríbete</div><div class=s>Lo seguimos paso a paso. Fuentes en la descripción.</div></div></div>`],
+[93,cine('planeta',1)+`<div style="display:flex;gap:70px;align-items:center" data-a=93>${logo(240)}<div class=l style="font-size:160px">Lo Confirmado</div></div>`]];
+const root=document.getElementById('root');scenes.forEach((s,i)=>{const e=document.createElement('div');e.className='sc';e.innerHTML=s[1];root.append(e);s.el=e;s.t=S[s[0]]+(s[3]||0)-(i?.12:0)});
+scenes.forEach((s,i)=>s.end=i<scenes.length-1?scenes[i+1].t:T.total+1);
+const ease=x=>{x=Math.max(0,Math.min(1,x));return 1-Math.pow(1-x,3)};
+window.seek=t=>{for(const s of scenes){const on=t>=s.t&&t<s.end;s.el.style.display=on?'flex':'none';if(!on)continue;
+ document.body.style.background=s[2]==='dark'?'#050b12':'#0d1b2a';
+ s.el.querySelectorAll('[data-a]').forEach(e=>{const a=Math.max(S[+e.dataset.a],s.t)+(+e.dataset.o||0)-.1,z=e.dataset.z!=null?S[+e.dataset.z]:1e9,k=t<=.05&&s===scenes[0]&&e.dataset.a=='0'?1:ease((t-a)/.4);e.style.opacity=t>=z?0:k;e.style.transform=`translateY(${(1-k)*28}px)`});
+ s.el.querySelectorAll('[data-g]').forEach(e=>e.style.transform=`scaleX(${ease((t-S[+e.dataset.g])/1.1)})`);
+ s.el.querySelectorAll('[data-zoom]').forEach(e=>{const[a,b]=e.dataset.zoom.split(',').map(Number),p=(t-s.t)/(s.end-s.t),z=a+(b-a)*(p*p*(3-2*p));e.firstChild.setAttribute('transform',`translate(1130 400) scale(${z}) translate(${-M.hav[0]} ${-M.hav[1]})`);const q=((t-s.t)%1.6)/1.6,c=e.querySelector('.ping');c.setAttribute('r',10+q*60);c.style.opacity=1-q})}
+ document.getElementById('bg').style.transform=`translateX(${-60+t*.35}px) scale(1.12)`;document.getElementById('pr').style.width=(t/T.total*100)+'%'};
+window.starts=scenes.map(s=>[s.t,s.end]);
+window.cineLista=()=>scenes.map((s,i)=>{const e=s.el.querySelector('[data-cine]');return e&&{i,n:e.dataset.cine,t:s.t,d:Math.ceil((s.end-s.t)*25)/25}}).filter(Boolean);
+window.cineAhora=t=>{const i=scenes.findIndex(s=>t>=s.t&&t<s.end),e=i>=0&&scenes[i].el.querySelector('[data-cine]');return e?{i,n:e.dataset.cine,f:Math.floor((t-scenes[i].t)*25+1e-6)}:null};
+window.ponCine=(i,b)=>{const e=scenes[i].el.querySelector('[data-cine]');e.src='data:image/jpeg;base64,'+b;return e.decode()};
+</script>
