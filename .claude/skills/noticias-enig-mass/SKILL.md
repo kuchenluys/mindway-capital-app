@@ -52,6 +52,7 @@ Responde en **español**, corto. Luis se satura con mucho texto: di qué hiciste
    - Antes de calcular: `node render.js cine lista` muestra la duración de cada toma y avisa si alguna pasa de 8.5 segundos; divídela.
    - Voz unida y golpes graves: `python3 audio.py 3 12 31` (números de frase) crea `voz.wav` y `escenas-fx.json`; luego `python3 mezcla.py escenas-fx.json fx fondo.wav`.
    - `node render.js check` guarda una imagen por escena en `chk/`: míralas todas, critícalas y corrige antes de seguir.
+   - Atajo: con `final.wav` listo, `bash arma.sh CUADROS` (segundos x 25) renderiza en 4 procesos, une y agrega el sonido en `video.mp4`. `oye.py` (en `motor/`) transcribe tramos del sonido y los compara con el guion.
    - `node render.js render INICIO FIN segN.mp4` (cuadros, 25 por segundo). Une los segmentos y la voz con ffmpeg (0.55 s de pausa entre partes).
    - **Sonido:** `python3 fx_gratis.py fx` baja grabaciones reales gratuitas (así se hizo el video 3), o usa las de Higgsfield que indica la skill `cinematografia` (nuevas para cada video). Corre `python3 mezcla.py escenas.json fx fondo.wav`. Mézclalo por debajo de la voz: `[fondo]volume=.55[f];[f][voz]sidechaincompress=threshold=.03:ratio=8:release=400[g];[voz2][g]amix=inputs=2:normalize=0,loudnorm=I=-16:TP=-1.5` (usa `asplit` para sacar `voz` y `voz2`). La voz siempre tiene que entenderse.
    - `map.mjs` rehace `map.json` para otro país (necesita d3-geo, topojson-client y world-atlas).
