@@ -1,0 +1,1 @@
+ffmpeg -v error -y -framerate 25 -i cuad/%05d.jpg -framerate 25 -i capa/%05d.png -i audio.wav -filter_complex "[0:v][1:v]overlay=format=auto,format=yuv420p[v]" -map "[v]" -map 2:a -c:v libx264 -preset medium -crf 21 -maxrate 10M -bufsize 20M -c:a aac -b:a 256k -movflags +faststart -t 62.4 -metadata title="" FINAL.mp4
