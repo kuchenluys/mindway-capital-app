@@ -4,6 +4,8 @@
 - Repórtale **siempre en español**, corto y paso a paso (se satura con mucha información).
 - Tiene permiso dado para que Claude **una (merge) los PR a `main`** cuando las pruebas de GitHub pasen; después avisarle.
 - Si dice "continuemos con Mindway", lee la lista de pendientes de abajo y propón el siguiente paso.
+- **Subir reels de Curioso Animado:** YouTube, Facebook y TikTok se suben con el Chrome de su PC (chat "Curioso Animado y Lovemyself content"). Los chats en la nube no tienen Chrome: dilo en el **primer** mensaje, una sola vez, y no le des vueltas. Desde la nube solo sale Instagram @curiosoanimado10 por vidIQ. Revisa antes si vidIQ ya tiene conectado YouTube o Facebook de Curioso Animado (al 28 dic 2026, no; el YouTube conectado es Kuchenluis y el TikTok "Luis Kaolan" no es el del canal).
+- Quiere automatizar: que él solo diga "sí". No le pidas repetir datos ni permisos que ya dio.
 
 ## Cómo corre la app (en su PC con Windows)
 - Doble clic en `INICIAR-WINDOWS.bat` (levanta Postgres y Redis en Docker, instala y arranca). Abre http://localhost:3000
