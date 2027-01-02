@@ -9,7 +9,7 @@ Responde en **español**, corto. Luis se satura con mucho texto: di qué hiciste
 
 ## Acuerdos con Luis (28 dic 2026)
 - **"Crea el siguiente video de enigmas"** o **"CamGen, genera el video de enigmas"** (CamGen es la unidad de IA de Mindway; aquí la frase va dirigida a ti), en este chat o en uno nuevo, significa hacer todo sin más explicaciones: ver el historial y lo último del canal, investigar qué cambió, guion, voz de Jorge, escenas, sonido, miniatura, descripción y revisión. Entrégaselo y pregunta: "¿Lo subo a ENIG-MASS?".
-- La tarea automática de cada 3 horas está en pausa desde el 28 dic 2026, a petición suya. No la actives sin que lo pida.
+- La tarea automática de cada 3 horas ("Noticias ENIG-MASS") está **activa** desde el 2 ene 2027, a petición suya. Crea el video solo si hay algo nuevo y siempre pide su sí antes de subir. Si pide pausarla, apágala; no la borres.
 - **Sonido:** usa siempre grabaciones profesionales de Higgsfield (`search_sound_effects` y `download_sound_effect`) en los momentos clave: explosiones, jets, reja y golpes graves. También cuando no haya créditos, porque esas descargas no gastaron el 28 dic 2026; compara el saldo antes y después. Completa lo demás, o todo si Higgsfield falla, con `fx_gratis.py`. No generes efectos ni música con créditos sin su sí al costo.
 - Después de subir un video, anótalo en el historial de abajo y guarda el cambio.
 - Haz tú todo lo que puedas y pídele solo el sí. Usa también `enig-mass-sin-trabas` y `cinematografia`.
